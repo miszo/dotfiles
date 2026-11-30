@@ -1,0 +1,20 @@
+home/.chezmoiignore
+  s_560feb9c7dad2b::t_ce9b73d3277b3b 119-120
+  s_560feb9c7dad2b::t_5502ca5dd4f386 117-118,121-124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dfb976d8264c64e954b41627347a69782a185f0d",
+  "prompts": {},
+  "sessions": {
+    "s_560feb9c7dad2b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b0419db-28a3-4a3a-a19b-57c9edbff2b6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
