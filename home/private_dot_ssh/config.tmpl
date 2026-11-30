@@ -1,6 +1,9 @@
-{{- if .computer.isWork }}
-{{- onepasswordRead "op://Employee/persistent ssh/notesPlain" .op.work.accountCode -}}
-{{ end }}
+{{- if .computer.isWork -}}
+# BEGIN ops doctor ssh — sft
+# To use ScaleFT proxycommand, add this configuration block to your $HOME/.ssh/config
+{{ onepasswordRead "op://Employee/persistent ssh/notesPlain" .op.work.accountCode | trim }}
+# END ops doctor ssh — sft
+{{- end }}
 
 Include {{ joinPath .chezmoi.homeDir ".config" "colima" "ssh_config" }}
 
