@@ -11,7 +11,8 @@
   "$schema": "https://vicinae.com/schemas/config.json",
   "imports": [
     "applications.json",
-    "scripts.json"
+    "scripts.json",
+    "inkdrop.json"
   ],
   "keybinding": "vim",
   "global_shortcuts": {
