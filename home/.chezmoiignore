@@ -47,6 +47,7 @@ README.md
 
 # Neovim lock files
 .config/nvim/lazy-lock.json
+.config/nvim_lazy/lazy-lock.json
 
 # Yazi plugins
 .config/yazi/plugins
