@@ -35,6 +35,27 @@ function nvim_plugins_update {
   printf "\nUpdated Treesitter parsers!\n"
 }
 
+# Pick a Neovim config from $XDG_CONFIG_HOME and start it through NVIM_APPNAME.
+# Each config keeps separate data, state and cache dirs (~/.local/share/<name>, ...).
+# Usage: nvs [nvim args...]
+function nvs {
+  local config_home=${XDG_CONFIG_HOME:-$HOME/.config}
+  local -a configs=(${config_home}/*/init.{lua,vim}(N:h:t))
+  if (( ${#configs} == 0 )); then
+    echo "nvs: no Neovim configs found in ${config_home}" >&2
+    return 1
+  fi
+
+  local choice
+  choice=$(print -l ${(u)configs} | fzf \
+    --prompt='nvim config> ' \
+    --height=~40% \
+    --layout=reverse \
+    --preview="ls ${config_home}/{}") || return
+
+  NVIM_APPNAME=$choice nvim "$@"
+}
+
 function nvim_lspconfig_drift {
   {{ joinPath .chezmoi.homeDir ".config" "nvim" "scripts" "check-lspconfig-drift" }} "$@"
 }
