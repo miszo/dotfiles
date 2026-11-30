@@ -1,0 +1,41 @@
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_config/autocmds.lua
+  s_560feb9c7dad2b::t_5bba8778c36028 245-246,261,268
+home/dot_config/exact_nvim/dot_luarc.json
+  s_560feb9c7dad2b::t_ff45cd63203126 3-12,22-24
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/lsp.lua
+  s_560feb9c7dad2b::t_60bd9981360bf4 1-125
+home/dot_config/exact_nvim/exact_lsp/tsc.lua
+  s_560feb9c7dad2b::t_d1c71112894fb9 25-30,44-45,47-48
+  s_560feb9c7dad2b::t_12d433e10737cd 1
+home/dot_config/exact_nvim/exact_lsp/oxfmt.lua
+  s_560feb9c7dad2b::t_ff702fc73063dc 36-40
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/completion.lua
+  s_560feb9c7dad2b::t_95dc99929ff4ea 1-75
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/treesitter.lua
+  s_560feb9c7dad2b::t_5a2d55ade7420f 58-62,64
+  s_560feb9c7dad2b::t_541811674695e0 1-6,8-47,49-57,63,65-84,86-94,96-101,103-111,113-146
+  s_560feb9c7dad2b::t_e8eab69f90fd90 7
+  s_560feb9c7dad2b::t_80cbb3f12c62a2 85
+  s_560feb9c7dad2b::t_47da62592aa295 102
+  s_560feb9c7dad2b::t_869ee5774e3237 112
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/build.lua
+  s_560feb9c7dad2b::t_40ef68783e7cfb 16-22,25-47
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/init.lua
+  s_560feb9c7dad2b::t_94870e1bf8c037 16-36,44-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "557abce91f9a9ca465e5c23149a62a0804012143",
+  "prompts": {},
+  "sessions": {
+    "s_560feb9c7dad2b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b0419db-28a3-4a3a-a19b-57c9edbff2b6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
