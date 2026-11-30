@@ -1,0 +1,47 @@
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/editor.lua
+  s_560feb9c7dad2b::t_6f53b2bcf0cbe1 522-524
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/init.lua
+  s_560feb9c7dad2b::t_e5897895c4931c 65-100,103,114-117
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/ui.lua
+  s_560feb9c7dad2b::t_e5897895c4931c 687-712
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/test.lua
+  s_560feb9c7dad2b::t_754401d95751d2 251-261
+  s_560feb9c7dad2b::t_e5897895c4931c 199,212
+  s_560feb9c7dad2b::t_3495976e00999e 9,139-191,193-198,201-211,214-219,221-239,242-248,250,333
+  s_560feb9c7dad2b::t_faf954d4ad5074 1,11-48,51,56,64,67-90,111-112,114-115,120-138,192,200,213,249,262-264,267-332,334-338
+  s_560feb9c7dad2b::t_6227b3b8c9188d 2-6,10,49-50,52-55,57-63,65-66,91,108-110,113,116-119,220,240-241,265-266,339
+  s_560feb9c7dad2b::t_0124605cb1fa5e 7-8,92-107
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/completion.lua
+  s_560feb9c7dad2b::t_e5897895c4931c 9-12,19-22,26-30
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/build.lua
+  s_560feb9c7dad2b::t_7a1027b3c72283 7-8,11-20
+  s_560feb9c7dad2b::t_e5897895c4931c 52-68
+home/dot_config/zsh/dot_zsh_functions.zsh.tmpl
+  s_560feb9c7dad2b::t_5e930c6784652d 26,28,30
+home/dot_config/exact_nvim/README.md
+  s_560feb9c7dad2b::t_2c343143ff6403 3,13,18,21,24,26,30-36,38-39,44-50,55,84-90,96
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/debug.lua
+  s_560feb9c7dad2b::t_faf954d4ad5074 1,127,139-140,146-288
+  s_560feb9c7dad2b::t_3495976e00999e 2-126,128-138,141-145,289
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/lang.lua
+  s_560feb9c7dad2b::t_6f53b2bcf0cbe1 1-59,61-221
+  s_560feb9c7dad2b::t_6823e6d5f468e3 60
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/ai.lua
+  s_560feb9c7dad2b::t_faf954d4ad5074 1-289
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1d0aec5cddac3f9f740ba391148e3bc66bfe640d",
+  "prompts": {},
+  "sessions": {
+    "s_560feb9c7dad2b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b0419db-28a3-4a3a-a19b-57c9edbff2b6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
