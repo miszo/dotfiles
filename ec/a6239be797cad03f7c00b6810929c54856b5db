@@ -1,0 +1,31 @@
+home/dot_config/git/delta.gitconfig
+  s_560feb9c7dad2b::t_ccdf3dcbfe724d 1-8
+  s_560feb9c7dad2b::t_0658f93fe213fc 9
+home/dot_config/git/behavior.gitconfig
+  s_560feb9c7dad2b::t_24121a0a96e23b 1-17
+home/dot_config/git/config.tmpl
+  s_560feb9c7dad2b::t_64d0485a98eb4a 10-14,16
+  s_560feb9c7dad2b::t_b330c700ba81d3 20-21,23
+  s_560feb9c7dad2b::t_4de184aea37028 7-9
+  s_560feb9c7dad2b::t_a46518b7c59215 6
+home/dot_config/git/signing.gitconfig
+  s_560feb9c7dad2b::t_6e64e2e6ae838c 1-10
+home/dot_config/git/aliases.gitconfig
+  s_560feb9c7dad2b::t_de89ad6ee30387 1-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "eca6239be797cad03f7c00b6810929c54856b5db",
+  "prompts": {},
+  "sessions": {
+    "s_560feb9c7dad2b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b0419db-28a3-4a3a-a19b-57c9edbff2b6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
