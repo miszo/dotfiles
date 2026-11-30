@@ -10,6 +10,21 @@ end
 
 -- grug-far: search and replace across files
 require('grug-far').setup({ headerMaxWidth = 80 })
+-- grug-far adds its <localleader> mappings after its buffer is entered, so which-key's cached
+-- trigger list for that buffer misses them and `\` falls back to 'timeoutlen'. Registering a
+-- buffer-local group once setup has finished (FileType fires before the mappings exist) makes
+-- which-key rebuild the buffer's triggers.
+vim.api.nvim_create_autocmd('FileType', {
+  group = vim.api.nvim_create_augroup('miszo.grug_far_which_key', { clear = true }),
+  pattern = 'grug-far',
+  callback = function(ev)
+    vim.schedule(function()
+      if vim.api.nvim_buf_is_valid(ev.buf) then
+        require('which-key').add({ { '<localleader>', group = 'grug-far', buffer = ev.buf } })
+      end
+    end)
+  end,
+})
 set_keys({
   {
     '<leader>sr',
@@ -347,14 +362,20 @@ require('mini.move').setup({
 
 -- oil: directory buffers
 local oil = require('oil')
--- Rows show permissions, size and modification time by default; gd switches to icons only.
-local detail_columns = { 'permissions', 'size', 'mtime', 'icon' }
+-- Rows show icons only; gd toggles permissions, size and modification time,
+-- each coloured with a syntax group from the colorscheme.
+local detail_columns = {
+  { 'permissions', highlight = 'Type' },
+  { 'size', highlight = 'String' },
+  { 'mtime', highlight = 'Keyword' },
+  'icon',
+}
 local compact_columns = { 'icon' }
-local details_visible = true
+local details_visible = false
 
 oil.setup({
   default_file_explorer = true,
-  columns = detail_columns,
+  columns = compact_columns,
   keymaps_help = {
     border = vim.o.winborder,
   },
