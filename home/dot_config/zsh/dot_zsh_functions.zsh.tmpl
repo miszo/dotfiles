@@ -23,11 +23,11 @@ function zinit_update {
 
 function nvim_plugins_update {
   echo "Updating Neovim plugins..."
-  nvim --headless "+Lazy! sync" +qa
+  nvim --headless -c 'lua vim.pack.update(nil, { force = true })' -c 'qa'
   echo "Updated Neovim plugins!"
-  
+
   echo "Updating Mason tools..."
-  nvim --headless -c 'lua require("lazy").load({plugins = {"mason.nvim","mason-tool-installer.nvim"}}); vim.cmd("MasonUpdate"); vim.cmd("MasonToolsUpdateSync"); vim.cmd("qa")'
+  nvim --headless -c 'lua vim.cmd("MasonUpdate"); vim.cmd("MasonToolsUpdateSync"); vim.cmd("qa")'
   echo "Updated Mason tools!"
 
   echo "Updating Treesitter parsers..."

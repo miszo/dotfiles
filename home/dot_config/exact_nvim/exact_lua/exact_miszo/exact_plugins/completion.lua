@@ -1,5 +1,4 @@
 -- blink.cmp with native snippets (vim.snippet); friendly-snippets is picked up from the runtimepath.
--- The dadbod and laravel sources are added with their plugins.
 require('blink.cmp').setup({
   signature = { enabled = true },
   appearance = {
@@ -7,15 +6,27 @@ require('blink.cmp').setup({
     nerd_font_variant = 'normal',
   },
   sources = {
-    default = { 'lazydev', 'lsp', 'path', 'snippets', 'buffer' },
+    default = { 'dadbod', 'laravel', 'lazydev', 'lsp', 'path', 'snippets', 'buffer' },
+    per_filetype = {
+      sql = { 'snippets', 'dadbod', 'buffer' },
+    },
     providers = {
       lazydev = {
         name = 'LazyDev',
         module = 'lazydev.integrations.blink',
         score_offset = 100,
       },
+      laravel = {
+        name = 'Laravel',
+        module = 'laravel.blink_source',
+      },
       cmdline = {
         min_keyword_length = 2,
+      },
+      dadbod = {
+        name = 'Dadbod',
+        module = 'vim_dadbod_completion.blink',
+        score_offset = 100,
       },
     },
   },

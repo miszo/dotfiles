@@ -684,6 +684,32 @@ require('lualine').setup({
           return { fg = Snacks.util.color('Constant') }
         end,
       },
+      'copilot',
+      -- Sidekick CLI sessions
+      {
+        function()
+          local status = require('sidekick.status').cli()
+          return icons.statusline.ai_sidekick .. (#status > 1 and #status or '')
+        end,
+        cond = function()
+          return #require('sidekick.status').cli() > 0
+        end,
+        color = function()
+          return { fg = Snacks.util.color('Special') }
+        end,
+      },
+      -- Debug session
+      {
+        function()
+          return icons.statusline.debugger .. require('dap').status()
+        end,
+        cond = function()
+          return package.loaded['dap'] and require('dap').status() ~= ''
+        end,
+        color = function()
+          return { fg = Snacks.util.color('Debug') }
+        end,
+      },
       {
         'diff',
         symbols = {

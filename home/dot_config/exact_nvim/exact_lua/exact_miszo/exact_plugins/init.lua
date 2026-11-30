@@ -62,8 +62,45 @@ vim.pack.add({
   gh('mfussenegger/nvim-lint'),
   gh('lewis6991/gitsigns.nvim'),
   gh('tpope/vim-fugitive'),
+  -- AI
+  gh('zbirenbaum/copilot.lua'),
+  gh('copilotlsp-nvim/copilot-lsp'),
+  gh('folke/sidekick.nvim'),
+  -- Debugging and testing
+  gh('mfussenegger/nvim-dap'),
+  gh('rcarriga/nvim-dap-ui'),
+  gh('theHamsta/nvim-dap-virtual-text'),
+  gh('jay-babu/mason-nvim-dap.nvim'),
+  gh('leoluz/nvim-dap-go'),
+  gh('nvim-neotest/neotest'),
+  gh('nvim-neotest/nvim-nio'),
+  gh('nvim-neotest/neotest-jest'),
+  gh('marilari88/neotest-vitest'),
+  gh('arthur944/neotest-bun'),
+  gh('AkisArou/neotest-nodejs'),
+  gh('fredrikaverpil/neotest-golang'),
+  gh('olimorris/neotest-rspec'),
+  gh('lawrence-laz/neotest-zig'),
+  -- Languages and tools
+  gh('olexsmir/gopher.nvim'),
+  { src = gh('fredrikaverpil/godoc.nvim'), version = vim.version.range('*') },
+  gh('adibhanna/laravel.nvim'),
+  gh('adibhanna/phprefactoring.nvim'),
+  gh('tpope/vim-rails'),
+  gh('dmmulroy/ts-error-translator.nvim'),
+  gh('typed-rocks/ts-worksheet-neovim'),
+  gh('midoBB/nvim-quicktype'),
+  gh('MeanderingProgrammer/render-markdown.nvim'),
+  gh('selimacerbas/mdkite.nvim'),
+  gh('selimacerbas/kitehost.nvim'),
+  gh('tpope/vim-dadbod'),
+  gh('kristijanhusak/vim-dadbod-completion'),
+  gh('kristijanhusak/vim-dadbod-ui'),
+  gh('miszo/package-info.nvim'),
+  gh('mrjones2014/op.nvim'),
   -- Libraries
   gh('nvim-lua/plenary.nvim'),
+  gh('MunifTanjim/nui.nvim'),
 }, { confirm = false })
 
 require('miszo.plugins.ui')
@@ -74,3 +111,7 @@ require('miszo.plugins.editor')
 require('miszo.plugins.coding')
 require('miszo.plugins.format')
 require('miszo.plugins.git')
+require('miszo.plugins.ai')
+require('miszo.plugins.debug')
+require('miszo.plugins.test')
+require('miszo.plugins.lang')
