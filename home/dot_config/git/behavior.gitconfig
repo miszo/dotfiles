@@ -1,0 +1,17 @@
+# vim: syntax=gitconfig
+[init]
+  defaultBranch = main
+[pull]
+  rebase = false
+[push]
+  autoSetupRemote = true
+  default = current
+[diff]
+  algorithm = histogram
+[rerere]
+  enabled = true
+[filter "lfs"]
+  required = true
+  clean = git-lfs clean -- %f
+  smudge = git-lfs smudge -- %f
+  process = git-lfs filter-process

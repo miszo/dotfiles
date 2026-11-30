@@ -3,73 +3,21 @@
   name = {{ .name }}
   email = {{ .git.personal.email }}
   signingkey = {{ .git.personal.signingkey | trim }}
+[core]
+  excludesfile = ~/.config/git/ignore
+  fsmonitor = true
+  untrackedCache = true
+[include]
+  path = ~/.config/git/aliases.gitconfig
+  path = ~/.config/git/behavior.gitconfig
+  path = ~/.config/git/delta.gitconfig
+  path = ~/.config/git/signing.gitconfig
 {{- if .computer.isWork }}
+# Work identity last, so its user.email and user.signingkey win.
 [includeIf "gitdir:~/dev/work/"]
   path = ~/.config/git/config-work
 {{- end }}
+# Machine-local settings, not managed by chezmoi (for example, tool integrations).
+# Git skips this include when the file does not exist.
 [include]
-	path = ~/.config/delta/themes/catpuccin.gitconfig
-[core]
-  excludesfile = ~/.config/git/ignore
-  pager = delta
-  fsmonitor = true
-  untrackedCache = true
-[alias]
-  aliases = config --get-regexp alias
-  wow = log --all --graph --decorate --oneline --simplify-by-decoration
-  hist = log --pretty=format:"%h %ad | %s%d [%an]" --graph --date=short
-  find-change = name-rev
-  find-change-branch = branch --contains
-  a = add .
-  nb = checkout -b
-  co = checkout
-  coi = !git checkout $(git branch | fzf | xargs)
-  coia = !git checkout $(git branch -a | fzf | xargs)
-  com = checkout master
-  ci = commit
-  cim = commit -m
-  remotes = remote -v
-  s = status -s
-  last = log -1 HEAD
-  ol = log --pretty=oneline
-	l = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
-  stashes = stash list
-  mend = commit --amend
-  branches = branch --format='%(HEAD) %(color:yellow)%(refname:short)%(color:reset) - %(contents:subject) %(color:green)(%(committerdate:relative)) [%(authorname)]' --sort=-committerdate
-  undo = reset HEAD~1 --mixed
-  del = branch -D
-  deli = !git branch -D $(git branch | fzf | xargs)
-  vasc = tag --list --sort=-v:refname
-  vdesc = tag --list --sort=v:refname
-  plrb = pull --rebase
-  rbi = rebase --interactive
-  rbiom = rebase --interactive origin/master
-  pshf = push --force
-  pt = !git tag -l | xargs git tag -d && git fetch -t
-[filter "lfs"]
-  required = true
-  clean = git-lfs clean -- %f
-  smudge = git-lfs smudge -- %f
-  process = git-lfs filter-process
-[pull]
-  rebase = false
-[init]
-  defaultBranch = main
-[interactive]
-  diffFilter = delta --color-only
-[delta]
-  features = catpuccin-mocha
-[push]
-	autoSetupRemote = true
-  default = current
-[gpg]
-  format = ssh
-[gpg "ssh"]
-  allowedSignersFile = ~/.ssh/allowed_signers
-  program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
-[commit]
-  gpgsign = true
-[diff]
-	algorithm = histogram
-[rerere]
-	enabled = true
+  path = ~/.config/git/local.gitconfig

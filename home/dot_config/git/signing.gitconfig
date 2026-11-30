@@ -1,0 +1,10 @@
+# vim: syntax=gitconfig
+# SSH commit signing through 1Password. The signing key is set per identity
+# in config (personal) and config-work (work).
+[gpg]
+  format = ssh
+[gpg "ssh"]
+  allowedSignersFile = ~/.ssh/allowed_signers
+  program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
+[commit]
+  gpgsign = true
