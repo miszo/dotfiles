@@ -114,3 +114,11 @@ Support
 .config/zsh/.zsh_work_functions.zsh
 .ssh/identities/gitlab.pub
 {{ end -}}
+
+# Files that apps create at runtime
+# glab writes its own hosts and token here
+.config/glab-cli/config.yml
+.config/glab-cli/config.lock
+.config/glab-cli/recover
+.config/zed/settings_backup.json
+.config/zed/themes
