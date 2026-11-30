@@ -10,7 +10,6 @@ WATCHED=(
   angularls.lua
   biome.lua
   eslint.lua
-  harper_ls.lua
   jsonls.lua
   lua_ls.lua
   oxlint.lua
