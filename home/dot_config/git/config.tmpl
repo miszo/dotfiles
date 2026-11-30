@@ -17,6 +17,10 @@
 [includeIf "gitdir:~/dev/work/"]
   path = ~/.config/git/config-work
 {{- end }}
+# Neovim plugin checkouts (vim.pack) are small repos where fsmonitor is slower
+# than a plain scan and leaves one background daemon per plugin.
+[includeIf "gitdir:~/.local/share/nvim/site/pack/"]
+  path = ~/.config/git/no-fsmonitor.gitconfig
 # Machine-local settings, not managed by chezmoi (for example, tool integrations).
 # Git skips this include when the file does not exist.
 [include]
