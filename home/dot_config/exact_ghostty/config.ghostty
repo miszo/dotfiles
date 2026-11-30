@@ -44,6 +44,7 @@ keybind=super+shift+r=reload_config
 keybind=super+m=unbind
 keybind=super+enter=unbind
 keybind=super+ctrl+f=unbind
+keybind=alt+shift=unbind
 
 config-file = ?config-zsh.ghostty
 config-file = ?config-tmux.ghostty

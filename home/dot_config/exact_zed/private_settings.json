@@ -7,11 +7,11 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "edit_predictions": {
+    "provider": "copilot"
+  },
   "collaboration_panel": {
     "dock": "left"
-  },
-  "features": {
-    "edit_prediction_provider": "copilot"
   },
   "agent": {
     "dock": "right",

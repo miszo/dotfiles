@@ -1252,6 +1252,10 @@
                         "product_id": 10203,
                         "vendor_id": 5824
                     }
+                },
+                {
+                    "identifiers": { "is_keyboard": true },
+                    "ignore": false
                 }
             ],
             "name": "Default profile",
