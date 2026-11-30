@@ -49,7 +49,7 @@ return {
           ['<C-e>'] = { 'hide', 'fallback' },
           ['<CR>'] = { 'accept', 'fallback' },
           ['<Tab>'] = {
-            UserUtil.cmp.map({ 'snippet_forward', 'ai_nes', 'ai_accept' }),
+            Miszo.util.cmp.map({ 'snippet_forward', 'ai_nes', 'ai_accept' }),
             'fallback',
           },
           ['<S-Tab>'] = {

@@ -65,8 +65,10 @@ map(
   { desc = 'Redraw / Clear hlsearch / Diff Update' }
 )
 
--- lazy
-map('n', '<leader>l', '<cmd>Lazy<cr>', { desc = 'Lazy' })
+-- plugins
+map('n', '<leader>l', function()
+  vim.pack.update()
+end, { desc = 'Update Plugins' })
 
 -- new file
 map('n', '<leader>fn', '<cmd>enew<cr>', { desc = 'New File' })
@@ -121,8 +123,6 @@ map('n', 'sh', '<C-w>h')
 map('n', 'sk', '<C-w>k')
 map('n', 'sj', '<C-w>j')
 map('n', 'sl', '<C-w>l')
-Snacks.toggle.zoom():map('<leader>wm'):map('<leader>uZ')
-Snacks.toggle.zen():map('<leader>uz')
 
 -- tabs
 map('n', '<leader><tab>l', '<cmd>tablast<cr>', { desc = 'Last Tab' })

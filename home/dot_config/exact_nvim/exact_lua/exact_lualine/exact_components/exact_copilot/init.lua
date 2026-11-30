@@ -8,10 +8,10 @@ local default_options = {
   symbols = {
     status = {
       icons = {
-        enabled = UserConfig.icons.statusline.copilot,
-        disabled = UserConfig.icons.statusline.copilot_stopped,
-        warning = UserConfig.icons.statusline.copilot_warning,
-        unknown = UserConfig.icons.statusline.copilot_stopped,
+        enabled = Miszo.config.icons.statusline.copilot,
+        disabled = Miszo.config.icons.statusline.copilot_stopped,
+        warning = Miszo.config.icons.statusline.copilot_warning,
+        unknown = Miszo.config.icons.statusline.copilot_stopped,
       },
       hl = {
         enabled = Snacks.util.color('DiagnosticSignHint', 'fg'),

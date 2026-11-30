@@ -12,7 +12,7 @@ return {
     },
     config = vim.schedule_wrap(function()
       -- setup auto formatting with lsp
-      UserUtil.formatting.register(UserUtil.lsp.formatter())
+      Miszo.util.formatting.register(Miszo.util.lsp.formatter())
 
       vim.diagnostic.config({
         virtual_text = false,
@@ -21,10 +21,10 @@ return {
         severity_sort = true,
         signs = {
           text = {
-            [vim.diagnostic.severity.ERROR] = UserConfig.icons.diagnostics.Error,
-            [vim.diagnostic.severity.WARN] = UserConfig.icons.diagnostics.Warn,
-            [vim.diagnostic.severity.INFO] = UserConfig.icons.diagnostics.Info,
-            [vim.diagnostic.severity.HINT] = UserConfig.icons.diagnostics.Hint,
+            [vim.diagnostic.severity.ERROR] = Miszo.config.icons.diagnostics.Error,
+            [vim.diagnostic.severity.WARN] = Miszo.config.icons.diagnostics.Warn,
+            [vim.diagnostic.severity.INFO] = Miszo.config.icons.diagnostics.Info,
+            [vim.diagnostic.severity.HINT] = Miszo.config.icons.diagnostics.Hint,
           },
           numhl = { [vim.diagnostic.severity.ERROR] = 'ErrorMsg', [vim.diagnostic.severity.WARN] = 'WarningMsg' },
         },
@@ -37,7 +37,7 @@ return {
         end,
       })
 
-      local mason_lsp_spec = UserUtil.plugins.get('mason.nvim') or {}
+      local mason_lsp_spec = Miszo.util.plugins.get('mason.nvim') or {}
       local mason_lsp_enable = type(mason_lsp_spec.lsp_enable) == 'function' and mason_lsp_spec.lsp_enable() or {}
       local non_mason_lsp_enable = { 'ruby_lsp' }
       local enable_lsp = vim.list_extend({}, mason_lsp_enable)
@@ -45,7 +45,7 @@ return {
 
       vim.lsp.enable(enable_lsp, true)
 
-      local typescript_lsp = UserUtil.lsp.get_typescript_server()
+      local typescript_lsp = Miszo.util.lsp.get_typescript_server()
       if vim.lsp.is_enabled and vim.lsp.is_enabled('denols') and vim.lsp.is_enabled(typescript_lsp) then
         ---@param server string
         local resolve = function(server)
@@ -74,13 +74,13 @@ return {
         { desc = 'Show LSP capabilities' }
       )
 
-      local eslint_formatter = UserUtil.lsp.formatter({
+      local eslint_formatter = Miszo.util.lsp.formatter({
         name = 'eslint: lsp',
         primary = false,
         priority = 200,
         filter = 'eslint',
       })
-      UserUtil.formatting.register(eslint_formatter)
+      Miszo.util.formatting.register(eslint_formatter)
     end),
   },
   {
@@ -99,7 +99,7 @@ return {
           trim_whitespaces = true,
           tabstop = 4,
         },
-        format = UserUtil.diagnostics.format,
+        format = Miszo.util.diagnostics.format,
         virt_texts = {
           priority = 5120,
         },
@@ -107,9 +107,9 @@ return {
     },
     config = function(_, opts)
       require('tiny-inline-diagnostic').setup(opts)
-      vim.diagnostic.open_float = UserUtil.diagnostics.open_float
+      vim.diagnostic.open_float = Miszo.util.diagnostics.open_float
 
-      UserUtil.diagnostics.create_rerender_command()
+      Miszo.util.diagnostics.create_rerender_command()
     end,
   },
   {

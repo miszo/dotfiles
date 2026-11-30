@@ -32,12 +32,12 @@ return {
   workspace_required = true,
   root_dir = function(bufnr, on_dir)
     local fname = vim.api.nvim_buf_get_name(bufnr)
-    local root_markers = UserUtil.lsp.insert_package_json(
-      vim.tbl_extend('keep', { '.oxfmtrc.json', '.oxfmtrc.jsonc' }, UserUtil.config_files.js_config_filenames('oxfmt')),
+    local root_markers = Miszo.util.lsp.insert_package_json(
+      vim.tbl_extend('keep', { '.oxfmtrc.json', '.oxfmtrc.jsonc' }, Miszo.util.config_files.js_config_filenames('oxfmt')),
       { 'oxfmt', 'vite%-plus' },
       fname
     )
-    root_markers = UserUtil.lsp.root_markers_with_field(
+    root_markers = Miszo.util.lsp.root_markers_with_field(
       root_markers,
       { 'vite.config.ts' },
       { 'vite%-plus', 'fmt:' },

@@ -17,8 +17,9 @@ function M.register(formatter)
 end
 
 function M.formatexpr()
-  if UserUtil.plugins.has('conform.nvim') then
-    return require('conform').formatexpr()
+  local ok, conform = pcall(require, 'conform')
+  if ok then
+    return conform.formatexpr()
   end
   return vim.lsp.formatexpr({ timeout_ms = 3000 })
 end
@@ -59,7 +60,7 @@ function M.info(buf)
   if not have then
     lines[#lines + 1] = '\n***No formatters available for this buffer.***'
   end
-  UserUtil.lazyCoreUtil.info(table.concat(lines, '\n'), { title = 'Format' })
+  vim.notify(table.concat(lines, '\n'), vim.log.levels.INFO, { title = 'Format' })
 end
 
 ---@param opts? {force?:boolean, buf?:number}
@@ -71,14 +72,19 @@ function M.format(opts)
   for _, formatter in ipairs(M.resolve(buf)) do
     if formatter.active then
       done = true
-      UserUtil.lazyCoreUtil.try(function()
-        return formatter.format(buf)
-      end, { msg = 'Formatter `' .. formatter.name .. '` failed' })
+      local ok, err = pcall(formatter.format, buf)
+      if not ok then
+        vim.notify(
+          'Formatter `' .. formatter.name .. '` failed\n' .. tostring(err),
+          vim.log.levels.ERROR,
+          { title = 'Format' }
+        )
+      end
     end
   end
 
   if not done and opts and opts.force then
-    UserUtil.lazyCoreUtil.warn('No formatter available', { title = 'LazyVim' })
+    vim.notify('No formatter available', vim.log.levels.WARN, { title = 'Format' })
   end
 end
 

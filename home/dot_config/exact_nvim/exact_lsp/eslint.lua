@@ -12,7 +12,7 @@ local eslint_config_files = vim.list_extend({
   '.eslintrc.yaml',
   '.eslintrc.yml',
   '.eslintrc.json',
-}, UserUtil.config_files.js_config_filenames('eslint'))
+}, Miszo.util.config_files.js_config_filenames('eslint'))
 
 ---@type vim.lsp.Config
 return {
@@ -58,7 +58,7 @@ return {
     -- We keep this for backward compatibility.
     local filename = vim.api.nvim_buf_get_name(bufnr)
     local eslint_config_files_with_package_json =
-      UserUtil.lsp.insert_package_json(eslint_config_files, 'eslintConfig', filename)
+      Miszo.util.lsp.insert_package_json(eslint_config_files, 'eslintConfig', filename)
     local is_buffer_using_eslint = vim.fs.find(eslint_config_files_with_package_json, {
       path = filename,
       type = 'file',

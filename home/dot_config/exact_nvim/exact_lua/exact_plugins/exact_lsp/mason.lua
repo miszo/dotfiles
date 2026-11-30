@@ -3,7 +3,7 @@
 return {
   'mason-org/mason.nvim',
   lsp_enable = function()
-    return vim.tbl_keys(UserConfig.mason.lsp_servers)
+    return vim.tbl_keys(Miszo.config.mason.lsp_servers)
   end,
   dependencies = {
     'WhoIsSethDaniel/mason-tool-installer.nvim',
@@ -22,7 +22,7 @@ return {
     })
 
     mason_tool_installer.setup({
-      ensure_installed = UserConfig.mason.ensure_installed,
+      ensure_installed = Miszo.config.mason.ensure_installed,
       run_on_start = true,
       integrations = {
         ['mason-lspconfig'] = false,

@@ -23,7 +23,7 @@ return {
     build = function()
       local TS = require('nvim-treesitter')
       if not TS.get_installed then
-        UserUtil.lazyCoreUtil.error(
+        LAZYCORE_TODO.error(
           'Please restart Neovim and run `:TSUpdate` to use the `nvim-treesitter` **main** branch.'
         )
         return
@@ -36,7 +36,7 @@ return {
         if vim.v.shell_error == 0 then
           vim.notify('tree-sitter CLI installed successfully', vim.log.levels.INFO)
         else
-          UserUtil.lazyCoreUtil.error({
+          LAZYCORE_TODO.error({
             'Failed to install tree-sitter CLI via npm.',
             'Please install manually: npm install -g tree-sitter-cli',
             'Error: ' .. result,
@@ -48,7 +48,7 @@ return {
         if vim.v.shell_error == 0 then
           vim.notify('tree-sitter CLI updated successfully', vim.log.levels.INFO)
         else
-          UserUtil.lazyCoreUtil.error({
+          LAZYCORE_TODO.error({
             'Failed to update tree-sitter CLI via npm.',
             'Please update manually: npm update -g tree-sitter-cli',
             'Error: ' .. result,
@@ -66,7 +66,7 @@ return {
     ---@type TSConfig
     ---@diagnostic disable-next-line: missing-fields
     opts = {
-      ensure_installed = UserConfig.treesitter.ensure_installed,
+      ensure_installed = Miszo.config.treesitter.ensure_installed,
     },
     ---@param opts TSConfig
     config = function(_, opts)
@@ -76,14 +76,14 @@ return {
 
       -- checks for treesitter main branch
       if not TS.get_installed then
-        return UserUtil.lazyCoreUtil.error('Please use `:Lazy` and update `nvim-treesitter`')
+        return LAZYCORE_TODO.error('Please use `:Lazy` and update `nvim-treesitter`')
       elseif vim.fn.executable('tree-sitter') == 0 then
-        UserUtil.lazyCoreUtil.info('Installing tree-sitter CLI via npm...')
+        LAZYCORE_TODO.info('Installing tree-sitter CLI via npm...')
         local result = vim.fn.system('npm install -g tree-sitter-cli')
         if vim.v.shell_error == 0 then
-          UserUtil.lazyCoreUtil.info('tree-sitter CLI installed successfully')
+          LAZYCORE_TODO.info('tree-sitter CLI installed successfully')
         else
-          UserUtil.lazyCoreUtil.error({
+          LAZYCORE_TODO.error({
             'Failed to install tree-sitter CLI via npm.',
             'Please install manually: npm install -g tree-sitter-cli',
             'Error: ' .. result,
@@ -91,21 +91,21 @@ return {
           return
         end
       elseif type(opts.ensure_installed) ~= 'table' then
-        return UserUtil.lazyCoreUtil.error('`nvim-treesitter` opts.ensure_installed must be a table')
+        return LAZYCORE_TODO.error('`nvim-treesitter` opts.ensure_installed must be a table')
       end
 
       -- setup treesitter
       TS.setup(opts)
 
-      UserUtil.treesitter.get_installed(true) -- initialize installed langs
+      Miszo.util.treesitter.get_installed(true) -- initialize installed langs
 
       -- install missing parsers
       local install = vim.tbl_filter(function(lang)
-        return not UserUtil.treesitter.have(lang)
+        return not Miszo.util.treesitter.have(lang)
       end, opts.ensure_installed or {})
       if #install > 0 then
         TS.install(install, { summary = true }):await(function()
-          UserUtil.treesitter.get_installed(true) -- refresh the installed langs
+          Miszo.util.treesitter.get_installed(true) -- refresh the installed langs
         end)
       end
 
@@ -114,7 +114,7 @@ return {
         group = vim.api.nvim_create_augroup('miszo/nvim_treesitter', { clear = true }),
         callback = function(ev)
           local ft, lang = ev.match, vim.treesitter.language.get_lang(ev.match)
-          if not UserUtil.treesitter.have(ft) then
+          if not Miszo.util.treesitter.have(ft) then
             return
           end
 
@@ -124,7 +124,7 @@ return {
             local f = opts[feat] or {} ---@type lazyvim.TSFeat
             return f.enable ~= false
               and not (type(f.disable) == 'table' and vim.tbl_contains(f.disable, lang))
-              and UserUtil.treesitter.have(ft, query)
+              and Miszo.util.treesitter.have(ft, query)
           end
 
           -- highlighting
@@ -134,13 +134,13 @@ return {
 
           -- indents
           if enabled('indent', 'indents') then
-            vim.api.nvim_set_option_value('indentexpr', 'v:lua.UserUtil.treesitter.indentexpr()', { scope = 'local' })
+            vim.api.nvim_set_option_value('indentexpr', 'v:lua.Miszo.util.treesitter.indentexpr()', { scope = 'local' })
           end
 
           -- folds
           if enabled('folds', 'folds') then
             vim.api.nvim_set_option_value('foldmethod', 'expr', { scope = 'local' })
-            vim.api.nvim_set_option_value('foldexpr', 'v:lua.UserUtil.treesitter.foldexpr()', { scope = 'local' })
+            vim.api.nvim_set_option_value('foldexpr', 'v:lua.Miszo.util.treesitter.foldexpr()', { scope = 'local' })
           end
         end,
       })
@@ -211,7 +211,7 @@ return {
     config = function(_, opts)
       local TS = require('nvim-treesitter-textobjects')
       if not TS.setup then
-        UserUtil.lazyCoreUtil.error('Please use `:Lazy` and update `nvim-treesitter`')
+        LAZYCORE_TODO.error('Please use `:Lazy` and update `nvim-treesitter`')
         return
       end
       TS.setup(opts)
@@ -255,7 +255,7 @@ return {
     config = function(_, opts)
       local TS = require('nvim-treesitter-textobjects')
       if not TS.setup then
-        UserUtil.lazyCoreUtil.error('Please use `:Lazy` and update `nvim-treesitter`')
+        LAZYCORE_TODO.error('Please use `:Lazy` and update `nvim-treesitter`')
         return
       end
       TS.setup(opts)

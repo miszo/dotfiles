@@ -1,29 +1,29 @@
 local function is_js_project()
   local js_markers = { 'package.json', 'yarn.lock', 'package-lock.json', 'pnpm-lock.yaml' }
-  return UserUtil.root.find(0, js_markers) ~= nil
+  return Miszo.util.root.find(0, js_markers) ~= nil
 end
 
 local function has_bun_in_project()
   local bun_markers = { 'bun.lockb', 'bun.lock', 'bunfig.toml' }
-  return UserUtil.root.find(0, bun_markers) ~= nil
+  return Miszo.util.root.find(0, bun_markers) ~= nil
 end
 
 local function is_go_project()
   local go_markers = { 'go.mod', 'go.sum' }
-  return UserUtil.root.find(0, go_markers) ~= nil
+  return Miszo.util.root.find(0, go_markers) ~= nil
 end
 
 local function find_jest_config(file_path)
-  return UserUtil.root.find_marker(file_path, UserUtil.config_files.js_config_filenames('jest'))
+  return Miszo.util.root.find_marker(file_path, Miszo.util.config_files.js_config_filenames('jest'))
 end
 
 local function find_vitest_config(file_path)
-  return UserUtil.root.find_marker(
+  return Miszo.util.root.find_marker(
     file_path,
     vim.tbl_extend(
       'keep',
-      UserUtil.config_files.js_config_filenames('vitest'),
-      UserUtil.config_files.js_config_filenames('vite')
+      Miszo.util.config_files.js_config_filenames('vitest'),
+      Miszo.util.config_files.js_config_filenames('vite')
     )
   )
 end
@@ -69,7 +69,7 @@ end
 -- adapter (so one result/watch/summary tree) per workspace package. Key it off
 -- the lockfile instead, so the whole repo shares a single jest adapter.
 local function find_js_root(file_path)
-  return UserUtil.root.find_path(file_path, { 'yarn.lock', 'package-lock.json', 'pnpm-lock.yaml' })
+  return Miszo.util.root.find_path(file_path, { 'yarn.lock', 'package-lock.json', 'pnpm-lock.yaml' })
 end
 
 local function setup_jest_adapter(adapter)
@@ -92,7 +92,7 @@ local function setup_bun_adapter(adapter)
   local original_root = adapter.root
 
   adapter.root = function(dir)
-    local bun_root = UserUtil.root.find_path(dir, { 'bunfig.toml', 'bun.lock', 'bun.lockb' })
+    local bun_root = Miszo.util.root.find_path(dir, { 'bunfig.toml', 'bun.lock', 'bun.lockb' })
     return bun_root or original_root(dir)
   end
 

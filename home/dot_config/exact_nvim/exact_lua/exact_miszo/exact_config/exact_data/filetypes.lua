@@ -1,5 +1,4 @@
 local filetypes_excluded_from_cursorline = {
-  'lazy',
   'snacks_picker_input',
   'snacks_picker_results',
   'snacks_dashboard',
@@ -19,6 +18,7 @@ local filetypes_to_close_with_q = {
   'neotest-output-panel',
   'neotest-summary',
   'notify',
+  'nvim-pack',
   'qf',
   'startuptime',
   'tsplayground',
@@ -26,7 +26,6 @@ local filetypes_to_close_with_q = {
 }
 
 local filetypes_to_skip_line_numbering = {
-  'lazy',
   'mason',
   'snacks_picker_input',
   'snacks_picker_results',

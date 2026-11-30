@@ -2,7 +2,7 @@
 ---@class snacks.bigfile.Config
 local bigfile = { enabled = true }
 
-local dashboard_icons = UserConfig.icons.ui.dashboard
+local dashboard_icons = Miszo.config.icons.ui.dashboard
 
 ---@class snacks.dashboard.Config
 local dashboard = {
@@ -317,8 +317,8 @@ local zen = {
     diagnostics = true,
     inlay_hints = false,
   },
-  on_open = UserUtil.zen.on_zen_open,
-  on_close = UserUtil.zen.on_zen_close,
+  on_open = Miszo.util.zen.on_zen_open,
+  on_close = Miszo.util.zen.on_zen_close,
   show = {
     statusline = false,
     tabline = false,

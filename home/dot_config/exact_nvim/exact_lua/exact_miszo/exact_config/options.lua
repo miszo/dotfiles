@@ -1,3 +1,72 @@
+-- Built-in runtime plugins that are not used.
+for _, plugin in ipairs({
+  'netrw',
+  'netrwPlugin',
+  'netrwSettings',
+  'netrwFileHandlers',
+  'gzip',
+  'zip',
+  'zipPlugin',
+  'tar',
+  'tarPlugin',
+  'getscript',
+  'getscriptPlugin',
+  'vimball',
+  'vimballPlugin',
+  '2html_plugin',
+  'logipat',
+  'rrhelper',
+  'spellfile_plugin',
+  'matchit',
+}) do
+  vim.g['loaded_' .. plugin] = 1
+end
+
+-- Floating cmdline and messages (experimental ui2).
+-- With a targets table, kinds that are not listed fall back to 'cmd'.
+-- 'pager' takes focus, so it is reserved for output that needs scrolling or copying.
+vim.o.cmdheight = 0
+require('vim._core.ui2').enable({
+  enable = true,
+  msg = {
+    targets = {
+      -- Errors and long output: scrollable pager.
+      emsg = 'pager',
+      echoerr = 'pager',
+      lua_error = 'pager',
+      rpc_error = 'pager',
+      shell_cmd = 'pager',
+      shell_err = 'pager',
+      shell_out = 'pager',
+      list_cmd = 'pager',
+      verbose = 'pager',
+      -- Replies to what was just typed: cmdline.
+      typed_cmd = 'cmd',
+      search_cmd = 'cmd',
+      search_count = 'cmd',
+      completion = 'cmd',
+      wildlist = 'cmd',
+      confirm = 'cmd',
+      empty = 'cmd',
+      -- Status messages: ephemeral message window.
+      [''] = 'msg',
+      echo = 'msg',
+      echomsg = 'msg',
+      lua_print = 'msg',
+      bufwrite = 'msg',
+      undo = 'msg',
+      quickfix = 'msg',
+      wmsg = 'msg',
+      shell_ret = 'msg',
+      progress = 'msg',
+    },
+    cmd = { height = 0.5 },
+    dialog = { height = 0.5 },
+    msg = { height = 0.3, timeout = 5000 },
+    pager = { height = 0.5 },
+  },
+})
+
 vim.opt.listchars = {
   space = '·',
   -- eol = '↲',
@@ -83,7 +152,7 @@ vim.o.winborder = 'rounded'
 vim.o.winminwidth = 5 -- Minimum width of a window
 vim.o.wrap = false -- Disable line wrapping
 
-vim.o.formatexpr = 'v:lua.UserUtil.formatting.formatexpr()'
+vim.o.formatexpr = 'v:lua.Miszo.util.formatting.formatexpr()'
 
 -- Undercurl
 vim.cmd([[let &t_Cs = "\e[4:3m"]])

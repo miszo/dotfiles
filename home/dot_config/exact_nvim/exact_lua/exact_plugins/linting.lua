@@ -43,7 +43,7 @@ return {
     golangcilint.ignore_exitcode = true
 
     -- Configure Laravel Pint for linting (using --test mode)
-    local pint_mason_path = UserUtil.mason.get_package_install_path('pint')
+    local pint_mason_path = Miszo.util.mason.get_package_install_path('pint')
     local pint_cmd = vim.fn.executable(pint_mason_path) == 1 and pint_mason_path or 'pint'
 
     lint.linters.pint = {

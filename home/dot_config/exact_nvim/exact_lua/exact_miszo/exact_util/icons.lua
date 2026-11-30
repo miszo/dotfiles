@@ -38,7 +38,7 @@ local hl = {
 }
 
 local get_angular_root = function()
-  return UserUtil.root.find(0, { 'angular.json' })
+  return Miszo.util.root.find(0, { 'angular.json' })
 end
 
 local get_angular_icons = function()

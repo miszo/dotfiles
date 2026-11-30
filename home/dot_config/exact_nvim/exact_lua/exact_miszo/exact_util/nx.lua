@@ -35,7 +35,7 @@ end
 ---@param client vim.lsp.Client
 ---@param bufnr number
 function M.adjust_config_for_nx(client, bufnr)
-  local nx_root = UserUtil.root.find(bufnr, { 'nx.json' })
+  local nx_root = Miszo.util.root.find(bufnr, { 'nx.json' })
   if not nx_root then
     return
   end
@@ -52,7 +52,7 @@ function M.adjust_config_for_nx(client, bufnr)
   local specifier = is_app_or_lib and 'project-relative' or 'non-relative'
 
   -- Honor .vscode/settings.json override if present
-  local vscode_root = UserUtil.root.find(bufnr, { '.vscode' })
+  local vscode_root = Miszo.util.root.find(bufnr, { '.vscode' })
   if vscode_root and vim.startswith(buf_path, vscode_root) then
     local vscode_settings = read_json(vim.fs.joinpath(vscode_root, '.vscode', 'settings.json'))
     if vscode_settings then

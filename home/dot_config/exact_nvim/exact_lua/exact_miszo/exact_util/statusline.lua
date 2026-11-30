@@ -63,8 +63,8 @@ function M.pretty_path(opts)
     modified_hl = 'MatchParen',
     directory_hl = '',
     filename_hl = 'Bold',
-    modified_sign = ' ' .. UserConfig.icons.file.modified:gsub('%s+$', ''),
-    readonly_icon = ' ' .. UserConfig.icons.file.readonly:gsub('%s+$', ''),
+    modified_sign = ' ' .. Miszo.config.icons.file.modified:gsub('%s+$', ''),
+    readonly_icon = ' ' .. Miszo.config.icons.file.readonly:gsub('%s+$', ''),
     length = 4,
   }, opts or {})
 
@@ -74,8 +74,8 @@ function M.pretty_path(opts)
       return ''
     end
 
-    local cwd = UserUtil.root.cwd()
-    local project_root = UserUtil.root.get({ normalize = true })
+    local cwd = Miszo.util.root.cwd()
+    local project_root = Miszo.util.root.get({ normalize = true })
 
     if opts.relative == 'cwd' and cwd ~= '' and path:find(cwd, 1, true) == 1 then
       path = path:sub(#cwd + 2)

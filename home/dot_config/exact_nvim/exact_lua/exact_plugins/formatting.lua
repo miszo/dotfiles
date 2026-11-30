@@ -120,7 +120,7 @@ return {
       vim.api.nvim_create_autocmd('User', {
         pattern = 'VeryLazy',
         callback = function()
-          UserUtil.formatting.register({
+          Miszo.util.formatting.register({
             name = 'conform.nvim',
             priority = 100,
             primary = true,

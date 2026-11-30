@@ -81,7 +81,7 @@ return {
             ---@type string, number
             local color, shade = match:match('[%w-]+%-([a-z%-]+)%-(%d+)')
             shade = tonumber(shade)
-            local bg = vim.tbl_get(UserConfig.tailwind.colors, color, shade)
+            local bg = vim.tbl_get(Miszo.config.tailwind.colors, color, shade)
             if bg then
               local hl = 'MiniHipatternsTailwind' .. color .. shade
               if not M.hl[hl] then

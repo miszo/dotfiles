@@ -15,7 +15,7 @@ return {
     ---@param result any
     ---@param context lsp.HandlerContext
     local function typescriptHandler(_, result, context)
-      local typescript_lsp = UserUtil.lsp.get_typescript_server()
+      local typescript_lsp = Miszo.util.lsp.get_typescript_server()
       local ts_client = vim.lsp.get_clients({ bufnr = context.bufnr, name = typescript_lsp })[1]
 
       if not ts_client then

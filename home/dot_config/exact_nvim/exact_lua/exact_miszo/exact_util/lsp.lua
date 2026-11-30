@@ -36,7 +36,7 @@ end
 
 ---@param opts? lsp.Client.format
 function M.format(opts)
-  opts = vim.tbl_deep_extend('force', {}, opts or {}, UserUtil.plugins.opts('conform.nvim').format or {})
+  opts = vim.tbl_deep_extend('force', {}, opts or {})
   local ok, conform = pcall(require, 'conform')
   -- use conform for formatting with LSP when available,
   -- since it has better format diffing
@@ -58,10 +58,10 @@ function M.formatter(opts)
     primary = true,
     priority = 1,
     format = function(buf)
-      M.format(UserUtil.lazyCoreUtil.merge({}, filter, { bufnr = buf }))
+      M.format(vim.tbl_deep_extend('force', {}, filter, { bufnr = buf }))
     end,
     sources = function(buf)
-      local clients = M.get_clients(UserUtil.lazyCoreUtil.merge({}, filter, { bufnr = buf }))
+      local clients = M.get_clients(vim.tbl_deep_extend('force', {}, filter, { bufnr = buf }))
       ---@param client vim.lsp.Client
       local ret = vim.tbl_filter(function(client)
         return client:supports_method(vim.lsp.protocol.Methods.textDocument_formatting)
@@ -73,7 +73,7 @@ function M.formatter(opts)
       end, ret)
     end,
   }
-  return UserUtil.lazyCoreUtil.merge(ret, opts)
+  return vim.tbl_deep_extend('force', ret, opts)
 end
 
 ---@param path string

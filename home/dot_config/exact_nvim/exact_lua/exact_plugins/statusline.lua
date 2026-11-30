@@ -23,7 +23,7 @@ return {
       local lualine_require = require('lualine_require')
       lualine_require.require = require
 
-      local icons = UserConfig.icons
+      local icons = Miszo.config.icons
       vim.o.laststatus = vim.g.lualine_laststatus
 
       local opts = {
@@ -49,12 +49,12 @@ return {
                 hint = icons.diagnostics.Hint,
               },
             },
-            { UserUtil.statusline.pretty_path() },
+            { Miszo.util.statusline.pretty_path() },
           },
           lualine_x = {
             {
-              UserUtil.statusline.macro_recording,
-              cond = UserUtil.statusline.is_recording_macro,
+              Miszo.util.statusline.macro_recording,
+              cond = Miszo.util.statusline.is_recording_macro,
               color = function()
                 return { fg = Snacks.util.color('Constant') }
               end,
@@ -64,7 +64,7 @@ return {
             {
               function()
                 local status = require('sidekick.status').cli()
-                return UserConfig.icons.statusline.ai_sidekick .. (#status > 1 and #status or '')
+                return Miszo.config.icons.statusline.ai_sidekick .. (#status > 1 and #status or '')
               end,
               cond = function()
                 return #require('sidekick.status').cli() > 0
@@ -75,7 +75,7 @@ return {
             },
             {
               function()
-                return UserConfig.icons.statusline.debugger .. require('dap').status()
+                return Miszo.config.icons.statusline.debugger .. require('dap').status()
               end,
               cond = function()
                 return package.loaded['dap'] and require('dap').status() ~= ''

@@ -42,7 +42,7 @@ return {
       markdown = true,
     },
     config = function(_, opts)
-      UserUtil.mini.pairs(opts)
+      Miszo.util.mini.pairs(opts)
     end,
   },
 
@@ -51,7 +51,7 @@ return {
     event = 'VeryLazy',
     keys = function(_, keys)
       -- Populate the keys based on the user's options
-      local opts = UserUtil.plugins.opts('mini.surround')
+      local opts = Miszo.util.plugins.opts('mini.surround')
       local mappings = {
         { opts.mappings.add, desc = 'Add Surrounding', mode = { 'n', 'v' } },
         { opts.mappings.delete, desc = 'Delete Surrounding' },
@@ -99,7 +99,7 @@ return {
             { '%u[%l%d]+%f[^%l%d]', '%f[%S][%l%d]+%f[^%l%d]', '%f[%P][%l%d]+%f[^%l%d]', '^[%l%d]+%f[^%l%d]' },
             '^().*()$',
           },
-          g = UserUtil.mini.ai_buffer, -- buffer
+          g = Miszo.util.mini.ai_buffer, -- buffer
           u = ai.gen_spec.function_call(), -- u for "Usage"
           U = ai.gen_spec.function_call({ name_pattern = '[%w_]' }), -- without dot in function name
         },
@@ -107,9 +107,9 @@ return {
     end,
     config = function(_, opts)
       require('mini.ai').setup(opts)
-      UserUtil.plugins.on_load('which-key.nvim', function()
+      Miszo.util.plugins.on_load('which-key.nvim', function()
         vim.schedule(function()
-          UserUtil.mini.ai_whichkey(opts)
+          Miszo.util.mini.ai_whichkey(opts)
         end)
       end)
     end,

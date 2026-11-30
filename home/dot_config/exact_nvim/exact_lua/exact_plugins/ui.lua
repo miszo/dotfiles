@@ -31,7 +31,7 @@ return {
     'nvim-mini/mini.icons',
     lazy = true,
     config = function()
-      local icons = UserUtil.icons.get_icons()
+      local icons = Miszo.util.icons.get_icons()
       local mini_icons = require('mini.icons')
       mini_icons.setup(icons)
       mini_icons.mock_nvim_web_devicons()
@@ -41,7 +41,7 @@ return {
     'm4xshen/smartcolumn.nvim',
     opts = {
       colorcolumn = '120',
-      disabled_filetypes = UserConfig.filetypes.excluded_from_smartcolumn,
+      disabled_filetypes = Miszo.config.filetypes.excluded_from_smartcolumn,
     },
   },
 }

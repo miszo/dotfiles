@@ -2,7 +2,7 @@
 local oxlint_config_files = vim.tbl_extend('keep', {
   '.oxlintrc.json',
   '.oxlintrc.jsonc',
-}, UserUtil.config_files.js_config_filenames('oxlint'))
+}, Miszo.util.config_files.js_config_filenames('oxlint'))
 
 local function oxlint_conf_mentions_typescript(root_dir)
   local fn = vim.fs.joinpath(root_dir, '.oxlintrc.json')
@@ -41,7 +41,7 @@ return {
     local project_root = vim.fs.root(bufnr, root_markers) or vim.fn.getcwd()
 
     local filename = vim.api.nvim_buf_get_name(bufnr)
-    local config_files = UserUtil.lsp.insert_package_json(oxlint_config_files, 'oxlint', filename)
+    local config_files = Miszo.util.lsp.insert_package_json(oxlint_config_files, 'oxlint', filename)
     local is_buffer_using_oxlint = vim.fs.find(config_files, {
       path = filename,
       type = 'file',

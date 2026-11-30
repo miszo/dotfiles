@@ -1,4 +1,4 @@
-local markdown_icons = UserConfig.icons.ui.markdown
+local markdown_icons = Miszo.config.icons.ui.markdown
 ---@module 'lazy'
 ---@type LazySpec[]
 return {

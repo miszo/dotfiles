@@ -1,7 +1,7 @@
 ---@diagnostic disable: missing-fields
 ---@module 'lazy'
 ---@type LazySpec[]
-local which_key_icons = UserConfig.icons.ui.which_key
+local which_key_icons = Miszo.config.icons.ui.which_key
 return {
   {
     'folke/which-key.nvim',

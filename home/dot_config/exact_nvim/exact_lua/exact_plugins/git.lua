@@ -9,16 +9,16 @@ return {
     event = 'LazyFile',
     opts = {
       signs = {
-        delete = { text = UserConfig.icons.ui.git_signs.delete },
-        topdelete = { text = UserConfig.icons.ui.git_signs.delete },
+        delete = { text = Miszo.config.icons.ui.git_signs.delete },
+        topdelete = { text = Miszo.config.icons.ui.git_signs.delete },
         add = { text = '▎' },
         change = { text = '▎' },
         changedelete = { text = '▎' },
         untracked = { text = '▎' },
       },
       signs_staged = {
-        delete = { text = UserConfig.icons.ui.git_signs.delete },
-        topdelete = { text = UserConfig.icons.ui.git_signs.delete },
+        delete = { text = Miszo.config.icons.ui.git_signs.delete },
+        topdelete = { text = Miszo.config.icons.ui.git_signs.delete },
         add = { text = '▎' },
         change = { text = '▎' },
         changedelete = { text = '▎' },

@@ -9,7 +9,7 @@ return {
         'angularls',
         'astro',
         'svelte',
-        UserUtil.lsp.get_typescript_server(),
+        Miszo.util.lsp.get_typescript_server(),
         'vue_ls',
       },
     },

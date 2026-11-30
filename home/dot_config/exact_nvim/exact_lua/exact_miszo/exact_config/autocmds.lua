@@ -38,7 +38,7 @@ local group_active_cursorline = augroup('active_cursorline')
 vim.api.nvim_create_autocmd({ 'WinEnter', 'BufEnter' }, {
   group = group_active_cursorline,
   callback = function(args)
-    if not vim.tbl_contains(UserConfig.filetypes.excluded_from_cursorline, vim.bo[args.buf].filetype) then
+    if not vim.tbl_contains(Miszo.config.filetypes.excluded_from_cursorline, vim.bo[args.buf].filetype) then
       vim.opt_local.cursorline = true
     end
   end,
@@ -128,7 +128,7 @@ vim.api.nvim_create_autocmd('BufRead', {
 -- close some filetypes with <q>
 vim.api.nvim_create_autocmd('FileType', {
   group = augroup('close_with_q'),
-  pattern = UserConfig.filetypes.to_close_with_q,
+  pattern = Miszo.config.filetypes.to_close_with_q,
   callback = function(event)
     vim.bo[event.buf].buflisted = false
     vim.schedule(function()
@@ -143,6 +143,47 @@ vim.api.nvim_create_autocmd('FileType', {
         silent = true,
         desc = 'Quit buffer',
       })
+    end)
+  end,
+})
+
+-- Show the vim.pack update confirmation as a float over the current tab instead of a new tabpage.
+-- vim.pack cancels the update when its own window closes, so that window is turned into a float:
+-- a temporary split keeps its tab alive while it floats, then the float moves to the previous tab.
+vim.api.nvim_create_autocmd('FileType', {
+  group = augroup('pack_float'),
+  pattern = 'nvim-pack',
+  callback = function(event)
+    vim.schedule(function()
+      local api = vim.api
+      local win = vim.fn.bufwinid(event.buf)
+      local origin_nr = vim.fn.tabpagenr('#')
+      if win == -1 or origin_nr == 0 or #api.nvim_tabpage_list_wins(api.nvim_win_get_tabpage(win)) ~= 1 then
+        return
+      end
+      local origin_win = api.nvim_tabpage_get_win(api.nvim_list_tabpages()[origin_nr])
+
+      local placeholder_buf = api.nvim_create_buf(false, true)
+      vim.bo[placeholder_buf].bufhidden = 'wipe'
+      local placeholder = api.nvim_open_win(placeholder_buf, false, { split = 'right', win = win })
+
+      local width = math.floor(vim.o.columns * 0.8)
+      local height = math.floor((vim.o.lines - vim.o.cmdheight) * 0.8)
+      local float = {
+        relative = 'editor',
+        row = math.floor((vim.o.lines - height) / 2) - 1,
+        col = math.floor((vim.o.columns - width) / 2),
+        width = width,
+        height = height,
+        title = ' vim.pack update: :w to confirm, q to cancel ',
+        title_pos = 'center',
+      }
+      api.nvim_win_set_config(win, float)
+      -- Anchoring to a window in the origin tab moves the float there; then centre it on the editor.
+      api.nvim_win_set_config(win, { relative = 'win', win = origin_win, row = 0, col = 0 })
+      api.nvim_win_set_config(win, float)
+      api.nvim_win_close(placeholder, true)
+      api.nvim_set_current_win(win)
     end)
   end,
 })
@@ -192,8 +233,8 @@ vim.api.nvim_create_autocmd({ 'BufRead', 'BufNewFile', 'BufEnter' }, {
   callback = function(event)
     local clients = vim.lsp.get_clients({ bufnr = event.buf })
     for _, client in ipairs(clients) do
-      if client.name == UserUtil.lsp.get_typescript_server() then
-        UserUtil.nx.adjust_config_for_nx(client, event.buf)
+      if client.name == Miszo.util.lsp.get_typescript_server() then
+        Miszo.util.nx.adjust_config_for_nx(client, event.buf)
       end
     end
   end,
@@ -254,9 +295,9 @@ vim.api.nvim_create_autocmd('LspAttach', {
       },
     })
 
-    if client and client.name == UserUtil.lsp.get_typescript_server() then
+    if client and client.name == Miszo.util.lsp.get_typescript_server() then
       local function ts_code_action(action)
-        UserUtil.lsp.code_action({
+        Miszo.util.lsp.code_action({
           apply = true,
           context = {
             only = { action },
@@ -265,34 +306,34 @@ vim.api.nvim_create_autocmd('LspAttach', {
         })
       end
 
-      UserUtil.nx.adjust_config_for_nx(client, attach_event.buf)
+      Miszo.util.nx.adjust_config_for_nx(client, attach_event.buf)
 
       wk.add({
         {
           '<leader>cM',
           function()
-            ts_code_action(UserUtil.lsp.get_typescript_source_action('add_missing_imports'))
+            ts_code_action(Miszo.util.lsp.get_typescript_source_action('add_missing_imports'))
           end,
           desc = 'Add missing imports',
         },
         {
           '<leader>cu',
           function()
-            ts_code_action(UserUtil.lsp.get_typescript_source_action('remove_unused_imports'))
+            ts_code_action(Miszo.util.lsp.get_typescript_source_action('remove_unused_imports'))
           end,
           desc = 'Remove unused imports',
         },
         {
           '<leader>cD',
           function()
-            ts_code_action(UserUtil.lsp.get_typescript_source_action('fix_all'))
+            ts_code_action(Miszo.util.lsp.get_typescript_source_action('fix_all'))
           end,
           desc = 'Fix all diagnostics',
         },
       })
     end
 
-    if client and client.name == UserUtil.lsp.get_typescript_server() then
+    if client and client.name == Miszo.util.lsp.get_typescript_server() then
       client.commands['_typescript.moveToFileRefactoring'] = function(command, _ctx)
         ---@type string, string, lsp.Range
         local action, uri, range = unpack(command.arguments)
@@ -375,7 +416,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
         '<leader>ss',
         function()
           Snacks.picker.lsp_symbols({
-            filter = UserConfig.kind_filter,
+            filter = Miszo.config.kind_filter,
             layout = { preset = 'vscode', preview = 'main' },
           })
         end,
@@ -387,7 +428,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
       wk.add({
         '<leader>sS',
         function()
-          Snacks.picker.lsp_workspace_symbols({ filter = UserConfig.kind_filter })
+          Snacks.picker.lsp_workspace_symbols({ filter = Miszo.config.kind_filter })
         end,
         desc = 'LSP Workspace Symbols',
       })
@@ -433,13 +474,13 @@ vim.api.nvim_create_autocmd('LspAttach', {
       wk.add({
         {
           '<leader>ca',
-          UserUtil.lsp.code_action,
+          Miszo.util.lsp.code_action,
           desc = 'Code Action',
         },
         {
           '<leader>cA',
           function()
-            UserUtil.lsp.code_action({
+            Miszo.util.lsp.code_action({
               apply = true,
               context = {
                 only = { 'source.fixAll', 'source', 'source.fixAll.biome', 'source.biome' },
@@ -574,18 +615,18 @@ vim.api.nvim_create_autocmd('FileType', {
 vim.api.nvim_create_autocmd('BufWritePre', {
   group = vim.api.nvim_create_augroup('miszo/format', {}),
   callback = function(event)
-    UserUtil.formatting.format({ buf = event.buf })
+    Miszo.util.formatting.format({ buf = event.buf })
   end,
 })
 
 -- Manual format
 vim.api.nvim_create_user_command('Format', function()
-  UserUtil.formatting.format({ force = true })
+  Miszo.util.formatting.format({ force = true })
 end, { desc = 'Format selection or buffer' })
 
 -- Format info
 vim.api.nvim_create_user_command('FormatInfo', function()
-  UserUtil.formatting.info()
+  Miszo.util.formatting.info()
 end, { desc = 'Show info about the formatters for the current buffer' })
 
 -- Handle file renames for LSP in Oil
@@ -613,12 +654,12 @@ end
 ---@param filetype string|nil
 ---@return boolean
 local function is_excluded_from_linenumber(buftype, filetype)
-  for _, bt in ipairs(UserConfig.buftypes.excluded_from_line_numbering) do
+  for _, bt in ipairs(Miszo.config.buftypes.excluded_from_line_numbering) do
     if buftype == bt then
       return true
     end
   end
-  for _, ft in ipairs(UserConfig.filetypes.excluded_from_line_numbering) do
+  for _, ft in ipairs(Miszo.config.filetypes.excluded_from_line_numbering) do
     if filetype == ft then
       return true
     end

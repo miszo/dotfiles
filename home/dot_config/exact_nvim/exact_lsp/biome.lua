@@ -38,7 +38,7 @@ return {
     -- in its directory tree.
     local filename = vim.api.nvim_buf_get_name(bufnr)
     local biome_config_files = { 'biome.json', 'biome.jsonc' }
-    biome_config_files = UserUtil.lsp.insert_package_json(biome_config_files, 'biomejs', filename)
+    biome_config_files = Miszo.util.lsp.insert_package_json(biome_config_files, 'biomejs', filename)
     local is_buffer_using_biome = vim.fs.find(biome_config_files, {
       path = filename,
       type = 'file',
@@ -55,7 +55,7 @@ return {
   on_attach = function(_, bufnr)
     -- Register a command to fix all issues in the current buffer
     vim.api.nvim_buf_create_user_command(bufnr, 'LspBiomeFixAll', function()
-      UserUtil.lsp.code_action({
+      Miszo.util.lsp.code_action({
         bufnr = bufnr,
         apply = true,
         context = { only = { 'source.fixAll.biome' } },

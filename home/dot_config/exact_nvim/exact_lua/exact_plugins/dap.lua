@@ -39,7 +39,7 @@ return {
       {
         '<leader>da',
         function()
-          require('dap').continue({ before = UserUtil.dap.get_args })
+          require('dap').continue({ before = Miszo.util.dap.get_args })
         end,
         desc = 'Run with Args',
       },
@@ -161,12 +161,12 @@ return {
 
       mason_dap.setup({
         automatic_setup = true,
-        ensure_installed = UserConfig.dap.ensure_installed,
+        ensure_installed = Miszo.config.dap.ensure_installed,
       })
 
       vim.api.nvim_set_hl(0, 'DapStoppedLine', { default = true, link = 'Visual' })
 
-      for name, sign in pairs(UserConfig.icons.dap) do
+      for name, sign in pairs(Miszo.config.icons.dap) do
         sign = type(sign) == 'table' and sign or { sign }
         vim.fn.sign_define(
           'Dap' .. name,
@@ -251,7 +251,7 @@ return {
         end
       end
 
-      local php_dap_path = UserUtil.mason.get_package_install_path('php-debug-adapter')
+      local php_dap_path = Miszo.util.mason.get_package_install_path('php-debug-adapter')
       dap.adapters.php = {
         type = 'executable',
         command = 'node',
@@ -261,7 +261,7 @@ return {
       require('dap-go').setup({
         delve = {
           path = function()
-            return UserUtil.mason.get_package_bin_path('dlv')
+            return Miszo.util.mason.get_package_bin_path('dlv')
           end,
         },
       })
@@ -270,7 +270,7 @@ return {
         type = 'server',
         port = '${port}',
         executable = {
-          command = UserUtil.mason.get_package_bin_path('codelldb'),
+          command = Miszo.util.mason.get_package_bin_path('codelldb'),
           args = { '--port', '${port}' },
         },
       }

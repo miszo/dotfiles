@@ -46,9 +46,9 @@ return {
     config = function(_, opts)
       require('copilot').setup(opts)
       -- Register copilot suggestion accept action for blink.cmp
-      UserUtil.cmp.actions.ai_accept = function()
+      Miszo.util.cmp.actions.ai_accept = function()
         if require('copilot.suggestion').is_visible() then
-          UserUtil.cmp.create_undo()
+          Miszo.util.cmp.create_undo()
           require('copilot.suggestion').accept()
           return true
         end
@@ -80,7 +80,7 @@ return {
       -- Signs configuration
       signs = {
         enabled = true,
-        icon = UserConfig.icons.kinds.Copilot,
+        icon = Miszo.config.icons.kinds.Copilot,
       },
       -- Jump configuration
       jump = {
@@ -173,25 +173,25 @@ return {
       },
       -- UI configuration
       ui = {
-        icons = UserConfig.icons.ai_sidekick,
+        icons = Miszo.config.icons.ai_sidekick,
       },
     },
     config = function(_, opts)
       require('sidekick').setup(opts)
-      UserUtil.cmp.actions.ai_nes = function()
+      Miszo.util.cmp.actions.ai_nes = function()
         local Nes = require('sidekick.nes')
         if Nes.have() and (Nes.jump() or Nes.apply()) then
           return true
         end
       end
-      UserUtil.diagnostics.automatically_disable_diagnostics_for_nes()
+      Miszo.util.diagnostics.automatically_disable_diagnostics_for_nes()
     end,
     -- Keybindings for sidekick
     keys = {
       -- Tab navigation for Next Edit Suggestions
       {
         '<tab>',
-        UserUtil.cmp.map({ 'ai_nes' }, '<tab>'),
+        Miszo.util.cmp.map({ 'ai_nes' }, '<tab>'),
         expr = true,
         desc = 'Sidekick: Goto/Apply Next Edit Suggestion',
         mode = { 'n' },
@@ -217,7 +217,7 @@ return {
         '<leader>ao',
         function()
           if vim.fn.executable('opencode') == 0 then
-            return UserUtil.lazyCoreUtil.info('OpenCode CLI not found')
+            return LAZYCORE_TODO.info('OpenCode CLI not found')
           end
           require('sidekick.cli').toggle({ name = 'opencode', focus = true })
         end,
@@ -227,7 +227,7 @@ return {
         '<leader>ac',
         function()
           if vim.fn.executable('claude') == 0 then
-            return UserUtil.lazyCoreUtil.info('Claude CLI not found')
+            return LAZYCORE_TODO.info('Claude CLI not found')
           end
           require('sidekick.cli').toggle({ name = 'claude', focus = true })
         end,
@@ -237,7 +237,7 @@ return {
         '<leader>aC',
         function()
           if vim.fn.executable('codex') == 0 then
-            return UserUtil.lazyCoreUtil.info('Codex CLI not found')
+            return LAZYCORE_TODO.info('Codex CLI not found')
           end
           require('sidekick.cli').toggle({ name = 'codex', focus = true })
         end,
@@ -247,7 +247,7 @@ return {
         '<leader>ad',
         function()
           if vim.fn.executable('devin') == 0 then
-            return UserUtil.lazyCoreUtil.info('Devin CLI not found')
+            return LAZYCORE_TODO.info('Devin CLI not found')
           end
           require('sidekick.cli').toggle({ name = 'devin', focus = true })
         end,

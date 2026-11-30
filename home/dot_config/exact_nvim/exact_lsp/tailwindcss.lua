@@ -77,8 +77,8 @@ return {
       'theme/static_src/postcss.config.js',
       '.git',
     }
-    root_files = UserUtil.lsp.insert_package_json(root_files, 'tailwindcss', fname)
-    root_files = UserUtil.lsp.root_markers_with_field(root_files, { 'mix.lock', 'Gemfile.lock' }, 'tailwind', fname)
+    root_files = Miszo.util.lsp.insert_package_json(root_files, 'tailwindcss', fname)
+    root_files = Miszo.util.lsp.root_markers_with_field(root_files, { 'mix.lock', 'Gemfile.lock' }, 'tailwind', fname)
     local root_file = vim.fs.find(root_files, { path = fname, upward = true })[1]
     if root_file then
       on_dir(vim.fs.dirname(root_file))
