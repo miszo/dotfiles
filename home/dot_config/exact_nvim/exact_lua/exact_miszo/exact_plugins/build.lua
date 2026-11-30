@@ -39,6 +39,9 @@ local hooks = {
       vim.cmd('TSUpdate')
     end
   end,
+  ['swagger-preview.nvim'] = function(data)
+    run({ 'npm', 'install', '--prefix', data.path }, data.spec.name)
+  end,
   ['mason.nvim'] = function(data)
     if data.kind == 'update' then
       ensure_loaded(data)

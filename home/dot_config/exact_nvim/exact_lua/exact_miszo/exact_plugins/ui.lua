@@ -226,11 +226,12 @@ local explorer = {
 ---@class snacks.picker.Config
 local picker = {
   enabled = true,
-  actions = {
+  -- trouble_open (send picker results to Trouble) comes from trouble.nvim
+  actions = vim.tbl_extend('force', require('trouble.sources.snacks').actions, {
     sidekick_send = function(...)
       return require('sidekick.cli.picker.snacks').send(...)
     end,
-  },
+  }),
   sources = {
     explorer = {
       hidden = true,
@@ -286,6 +287,10 @@ local picker = {
       keys = {
         ['<M-a>'] = {
           'sidekick_send',
+          mode = { 'n', 'i' },
+        },
+        ['<c-t>'] = {
+          'trouble_open',
           mode = { 'n', 'i' },
         },
       },
@@ -641,6 +646,8 @@ require('tiny-cmdline').setup({
   position = {
     y = '20%',
   },
+  -- Keep blink.cmp's cmdline menu attached to the floating cmdline
+  on_reposition = require('tiny-cmdline').adapters.blink,
 })
 
 -- lualine

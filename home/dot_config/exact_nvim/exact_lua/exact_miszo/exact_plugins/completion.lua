@@ -41,7 +41,7 @@ require('blink.cmp').setup({
     ['<C-down>'] = { 'scroll_documentation_down', 'fallback' },
   },
   cmdline = {
-    enabled = false,
+    enabled = true,
     completion = { menu = { auto_show = true } },
     keymap = {
       ['<CR>'] = { 'accept_and_enter', 'fallback' },
