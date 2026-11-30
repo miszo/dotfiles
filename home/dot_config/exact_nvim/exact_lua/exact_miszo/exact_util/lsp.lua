@@ -1,26 +1,8 @@
 local M = {}
 
-local typescript_servers = { 'tsc' }
-
 function M.code_action(...)
   -- vim.lsp.buf.code_action(...)
   require('tiny-code-action').code_action(...)
-end
-
-function M.get_typescript_server()
-  return 'tsc'
-end
-
-function M.is_typescript_server(name)
-  return vim.tbl_contains(typescript_servers, name)
-end
-
-function M.get_typescript_source_action(action)
-  return ({
-    add_missing_imports = 'source.addMissingImports',
-    remove_unused_imports = 'source.removeUnusedImports',
-    fix_all = 'source.fixAll',
-  })[action]
 end
 
 ---@alias lsp.Client.filter {id?: number, bufnr?: number, name?: string, method?: string, filter?:fun(client: vim.lsp.Client):boolean}

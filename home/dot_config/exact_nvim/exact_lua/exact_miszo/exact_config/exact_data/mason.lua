@@ -22,7 +22,6 @@ local lsp_servers = {
   svelte = 'svelte-language-server',
   tailwindcss = 'tailwindcss-language-server',
   tsc = 'tsc',
-  vue_ls = 'vue-language-server',
   yamlls = 'yaml-language-server',
   zls = 'zls',
 }

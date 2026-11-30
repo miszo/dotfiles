@@ -13,8 +13,38 @@ local function run(cmd, name)
   end)
 end
 
+---@param data vim.event.packchanged.data
+local function ensure_loaded(data)
+  if not data.active then
+    vim.cmd.packadd(data.spec.name)
+  end
+end
+
 ---@type table<string, fun(data: vim.event.packchanged.data)>
 local hooks = {
+  -- Parsers are built with the tree-sitter CLI. Install it synchronously: on a fresh machine,
+  -- plugins/treesitter.lua installs the missing parsers right after this hook.
+  ['nvim-treesitter'] = function(data)
+    if vim.fn.executable('npm') ~= 1 then
+      vim.notify('npm is not installed; install tree-sitter-cli manually', vim.log.levels.WARN)
+    else
+      local verb = vim.fn.executable('tree-sitter') == 1 and 'update' or 'install'
+      local res = vim.system({ 'npm', verb, '-g', 'tree-sitter-cli' }, { text = true }):wait()
+      if res.code ~= 0 then
+        vim.notify('tree-sitter-cli ' .. verb .. ' failed:\n' .. (res.stderr or ''), vim.log.levels.ERROR)
+      end
+    end
+    if data.kind == 'update' then
+      ensure_loaded(data)
+      vim.cmd('TSUpdate')
+    end
+  end,
+  ['mason.nvim'] = function(data)
+    if data.kind == 'update' then
+      ensure_loaded(data)
+      pcall(vim.cmd, 'MasonUpdate')
+    end
+  end,
   -- Mermaid CLI renders diagrams for snacks.image.
   ['snacks.nvim'] = function(data)
     if vim.fn.executable('npm') ~= 1 then

@@ -147,47 +147,6 @@ vim.api.nvim_create_autocmd('FileType', {
   end,
 })
 
--- Show the vim.pack update confirmation as a float over the current tab instead of a new tabpage.
--- vim.pack cancels the update when its own window closes, so that window is turned into a float:
--- a temporary split keeps its tab alive while it floats, then the float moves to the previous tab.
-vim.api.nvim_create_autocmd('FileType', {
-  group = augroup('pack_float'),
-  pattern = 'nvim-pack',
-  callback = function(event)
-    vim.schedule(function()
-      local api = vim.api
-      local win = vim.fn.bufwinid(event.buf)
-      local origin_nr = vim.fn.tabpagenr('#')
-      if win == -1 or origin_nr == 0 or #api.nvim_tabpage_list_wins(api.nvim_win_get_tabpage(win)) ~= 1 then
-        return
-      end
-      local origin_win = api.nvim_tabpage_get_win(api.nvim_list_tabpages()[origin_nr])
-
-      local placeholder_buf = api.nvim_create_buf(false, true)
-      vim.bo[placeholder_buf].bufhidden = 'wipe'
-      local placeholder = api.nvim_open_win(placeholder_buf, false, { split = 'right', win = win })
-
-      local width = math.floor(vim.o.columns * 0.8)
-      local height = math.floor((vim.o.lines - vim.o.cmdheight) * 0.8)
-      local float = {
-        relative = 'editor',
-        row = math.floor((vim.o.lines - height) / 2) - 1,
-        col = math.floor((vim.o.columns - width) / 2),
-        width = width,
-        height = height,
-        title = ' vim.pack update: :w to confirm, q to cancel ',
-        title_pos = 'center',
-      }
-      api.nvim_win_set_config(win, float)
-      -- Anchoring to a window in the origin tab moves the float there; then centre it on the editor.
-      api.nvim_win_set_config(win, { relative = 'win', win = origin_win, row = 0, col = 0 })
-      api.nvim_win_set_config(win, float)
-      api.nvim_win_close(placeholder, true)
-      api.nvim_set_current_win(win)
-    end)
-  end,
-})
-
 -- make it easier to close man-files when opened inline
 vim.api.nvim_create_autocmd('FileType', {
   group = augroup('man_unlisted'),
@@ -225,18 +184,6 @@ vim.api.nvim_create_autocmd({ 'BufWritePre' }, {
     end
     local file = vim.uv.fs_realpath(event.match) or event.match
     vim.fn.mkdir(vim.fn.fnamemodify(file, ':p:h'), 'p')
-  end,
-})
-
-vim.api.nvim_create_autocmd({ 'BufRead', 'BufNewFile', 'BufEnter' }, {
-  group = augroup('change_nx_config'),
-  callback = function(event)
-    local clients = vim.lsp.get_clients({ bufnr = event.buf })
-    for _, client in ipairs(clients) do
-      if client.name == Miszo.util.lsp.get_typescript_server() then
-        Miszo.util.nx.adjust_config_for_nx(client, event.buf)
-      end
-    end
   end,
 })
 
@@ -295,7 +242,8 @@ vim.api.nvim_create_autocmd('LspAttach', {
       },
     })
 
-    if client and client.name == Miszo.util.lsp.get_typescript_server() then
+    -- TypeScript 7 (tsc) offers these source actions; it has no executeCommand commands.
+    if client and client.name == 'tsc' then
       local function ts_code_action(action)
         Miszo.util.lsp.code_action({
           apply = true,
@@ -306,93 +254,20 @@ vim.api.nvim_create_autocmd('LspAttach', {
         })
       end
 
-      Miszo.util.nx.adjust_config_for_nx(client, attach_event.buf)
-
       wk.add({
-        {
-          '<leader>cM',
-          function()
-            ts_code_action(Miszo.util.lsp.get_typescript_source_action('add_missing_imports'))
-          end,
-          desc = 'Add missing imports',
-        },
         {
           '<leader>cu',
           function()
-            ts_code_action(Miszo.util.lsp.get_typescript_source_action('remove_unused_imports'))
+            ts_code_action('source.removeUnusedImports')
           end,
           desc = 'Remove unused imports',
         },
         {
           '<leader>cD',
           function()
-            ts_code_action(Miszo.util.lsp.get_typescript_source_action('fix_all'))
+            ts_code_action('source.fixAll')
           end,
           desc = 'Fix all diagnostics',
-        },
-      })
-    end
-
-    if client and client.name == Miszo.util.lsp.get_typescript_server() then
-      client.commands['_typescript.moveToFileRefactoring'] = function(command, _ctx)
-        ---@type string, string, lsp.Range
-        local action, uri, range = unpack(command.arguments)
-
-        local function move(newf)
-          client:request(vim.lsp.protocol.Methods.workspace_executeCommand, {
-            command = command.command,
-            arguments = { action, uri, range, newf },
-          })
-        end
-
-        local fname = vim.uri_to_fname(uri)
-        client:request(vim.lsp.protocol.Methods.workspace_executeCommand, {
-          command = 'typescript.tsserverRequest',
-          arguments = {
-            'getMoveToRefactoringFileSuggestions',
-            {
-              file = fname,
-              startLine = range.start.line + 1,
-              startOffset = range.start.character + 1,
-              endLine = range['end'].line + 1,
-              endOffset = range['end'].character + 1,
-            },
-          },
-        }, function(_, result)
-          ---@type string[]
-          local files = result.body.files
-          table.insert(files, 1, 'Enter new path...')
-          vim.ui.select(files, {
-            prompt = 'Select move destination:',
-            format_item = function(f)
-              return vim.fn.fnamemodify(f, ':~:.')
-            end,
-          }, function(f)
-            if f and f:find('^Enter new path') then
-              vim.ui.input({
-                prompt = 'Enter move destination:',
-                default = vim.fn.fnamemodify(fname, ':h') .. '/',
-                completion = 'file',
-              }, function(newf)
-                return newf and move(newf)
-              end)
-            elseif f then
-              move(f)
-            end
-          end)
-        end)
-      end
-
-      wk.add({
-        {
-          '<leader>cV',
-          function()
-            client:request(
-              vim.lsp.protocol.Methods.workspace_executeCommand,
-              { command = 'typescript.selectTypeScriptVersion' }
-            )
-          end,
-          desc = 'Select TS workspace version',
         },
       })
     end

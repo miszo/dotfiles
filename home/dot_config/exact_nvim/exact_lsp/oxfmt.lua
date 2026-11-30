@@ -33,7 +33,11 @@ return {
   root_dir = function(bufnr, on_dir)
     local fname = vim.api.nvim_buf_get_name(bufnr)
     local root_markers = Miszo.util.lsp.insert_package_json(
-      vim.tbl_extend('keep', { '.oxfmtrc.json', '.oxfmtrc.jsonc' }, Miszo.util.config_files.js_config_filenames('oxfmt')),
+      vim.tbl_extend(
+        'keep',
+        { '.oxfmtrc.json', '.oxfmtrc.jsonc' },
+        Miszo.util.config_files.js_config_filenames('oxfmt')
+      ),
       { 'oxfmt', 'vite%-plus' },
       fname
     )
