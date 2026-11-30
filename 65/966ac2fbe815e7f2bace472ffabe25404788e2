@@ -1,0 +1,245 @@
+home/dot_config/exact_nvim_lazy/exact_lua/exact_core/options.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-99
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/ai.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-303
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/ui.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-47
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/linting.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-136
+home/dot_config/exact_nvim_lazy/exact_lsp/ruby_lsp.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-57
+home/dot_config/exact_nvim_lazy/exact_lsp/vue_ls.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-52
+home/dot_config/exact_nvim_lazy/exact_lua/exact_core/setup_util.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-2
+home/dot_config/exact_nvim_lazy/exact_lua/exact_config/filetypes.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-63
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/codesettings.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-17
+home/dot_config/exact_nvim_lazy/exact_after/exact_queries/exact_html/injections.scm
+  s_560feb9c7dad2b::t_fd759df934a671 1-36
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/dap.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-279
+home/dot_config/exact_nvim_lazy/exact_lsp/angularls.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-125
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/showkeys.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-14
+home/dot_config/exact_nvim_lazy/dot_luarc.json
+  s_560feb9c7dad2b::t_fd759df934a671 1-14
+home/dot_config/exact_nvim_lazy/exact_lua/exact_util/config_files.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-23
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/neotest.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-338
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/exact_lsp/lsp.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-144
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/git.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-93
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/completions.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-103
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/treesitter.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-303
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/sql.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-60
+home/dot_config/exact_nvim_lazy/exact_after/exact_ftplugin/markdown_inline.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1
+home/dot_config/exact_nvim_lazy/exact_lsp/intelephense.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-11
+home/dot_config/exact_nvim_lazy/exact_lsp/svelte.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-34
+home/dot_config/exact_nvim_lazy/exact_lua/exact_util/treesitter.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-53
+home/dot_config/exact_nvim_lazy/exact_after/exact_ftplugin/php.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1
+home/dot_config/exact_nvim_lazy/exact_lua/exact_core/keymaps.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-134
+home/dot_config/exact_nvim_lazy/init.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-19
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/hipatterns.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-102
+home/dot_config/exact_nvim_lazy/exact_lua/exact_config/mason.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-68
+home/.chezmoiignore
+  s_560feb9c7dad2b::t_9740f3d7497430 50
+home/dot_config/exact_nvim_lazy/exact_lsp/biome.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-65
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/package-info.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-70
+home/dot_config/exact_nvim_lazy/exact_lua/exact_util/plugins.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-46
+home/dot_config/exact_nvim_lazy/codesettings.json
+  s_560feb9c7dad2b::t_fd759df934a671 1-27
+home/dot_config/exact_nvim_lazy/exact_lsp/oxlint.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-83
+home/dot_config/exact_nvim_lazy/exact_lsp/cssls.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-12
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/undotree.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-11
+home/dot_config/exact_nvim_lazy/exact_lua/exact_util/mason.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-16
+home/dot_config/exact_nvim_lazy/exact_lsp/astro.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-15
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/oil.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-88
+home/dot_config/exact_nvim_lazy/exact_lua/exact_lualine/exact_components/exact_copilot/util.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-43
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/which-key.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-76
+home/dot_config/exact_nvim_lazy/exact_after/exact_ftplugin/markdown.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1
+home/dot_config/exact_nvim_lazy/exact_lua/exact_util/root.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-160
+home/dot_config/exact_nvim_lazy/exact_lsp/prismals.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-11
+home/dot_config/exact_nvim_lazy/exact_lsp/eslint.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-179
+home/dot_config/exact_nvim_lazy/README.md
+  s_560feb9c7dad2b::t_fd759df934a671 1-85
+home/dot_config/exact_nvim_lazy/exact_lsp/tsc.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-106
+home/dot_config/exact_nvim_lazy/exact_lsp/cssmodules_ls.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-6
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/misc.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-19
+home/dot_config/exact_nvim_lazy/exact_lua/exact_util/statusline.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-121
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/refactoring.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-100
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/navigator.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-40
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/dial.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-206
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/typescript.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-29
+home/dot_config/exact_nvim_lazy/exact_lsp/css_variables.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-29
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/markdown.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-96
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/coding.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-170
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/snacks.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-508
+home/dot_config/exact_nvim_lazy/exact_lsp/bashls.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-11
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/modicator.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-14
+home/dot_config/exact_nvim_lazy/exact_lsp/tailwindcss.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-87
+home/dot_config/exact_nvim_lazy/exact_lua/exact_util/icons.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-141
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/sessions.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-42
+home/dot_config/exact_nvim_lazy/exact_lua/exact_config/kind_filter.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-40
+home/dot_config/exact_nvim_lazy/exact_lsp/phpactor.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-7
+home/dot_config/exact_nvim_lazy/exact_lsp/marksman.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-6
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/exact_lsp/lazydev.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-21
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/ghostty.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-9
+home/dot_config/exact_nvim_lazy/exact_after/exact_ftplugin/blade.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1
+home/dot_config/exact_nvim_lazy/exact_lua/exact_lualine/exact_components/exact_copilot/init.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-94
+home/dot_config/exact_nvim_lazy/exact_lua/exact_util/zen.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-13
+home/dot_config/exact_nvim_lazy/exact_lua/exact_core/lazy.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-72
+home/dot_config/exact_nvim_lazy/exact_lua/exact_core/autocmds.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-669
+home/dot_config/exact_nvim_lazy/exact_lua/exact_config/treesitter.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-111
+home/dot_config/exact_nvim_lazy/exact_lsp/yamlls.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-22
+home/dot_config/exact_nvim_lazy/exact_lua/exact_util/init.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-39
+home/dot_config/exact_nvim_lazy/exact_lsp/dockerls.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-6
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/golang.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-36
+home/dot_config/exact_nvim_lazy/exact_lua/exact_config/icons.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-108
+home/dot_config/exact_nvim_lazy/exact_lsp/oxfmt.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-52
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/quicktype.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-37
+home/dot_config/exact_nvim_lazy/exact_lua/exact_lsp-capabilities/health.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-94
+home/dot_config/exact_nvim_lazy/exact_scripts/executable_check-lspconfig-drift
+  s_560feb9c7dad2b::t_fd759df934a671 1-173
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/colorscheme.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-98
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/op.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-24
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/laravel.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-29
+home/dot_config/exact_nvim_lazy/exact_lsp/jsonls.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-19
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/urls.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-15
+home/dot_config/exact_nvim_lazy/exact_lua/exact_config/init.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-22
+home/dot_config/exact_nvim_lazy/exact_lsp/gopls.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-116
+home/dot_config/exact_nvim_lazy/exact_lua/exact_util/lsp.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-171
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/local_plugins.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-10
+home/dot_config/exact_nvim_lazy/selene.toml
+  s_560feb9c7dad2b::t_fd759df934a671 1
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/editor.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-424
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/statusline.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-124
+home/dot_config/exact_nvim_lazy/stylua.toml
+  s_560feb9c7dad2b::t_fd759df934a671 1-4
+home/dot_config/exact_nvim_lazy/exact_lua/exact_util/cmp.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-46
+home/dot_config/exact_nvim_lazy/exact_lua/exact_util/formatting.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-85
+home/dot_config/exact_nvim_lazy/exact_lua/exact_local_plugins/exact_yank-filepath/init.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-20
+home/dot_config/exact_nvim_lazy/exact_lua/exact_util/nx.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-82
+home/dot_config/exact_nvim_lazy/exact_lua/exact_config/dap.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-10
+home/dot_config/exact_nvim_lazy/exact_lsp/docker_compose_language_service.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-6
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/formatting.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-188
+home/dot_config/exact_nvim_lazy/exact_lua/exact_util/dap.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-21
+home/dot_config/exact_nvim_lazy/exact_lua/exact_util/mini.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-120
+home/dot_config/exact_nvim_lazy/exact_lsp/zls.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-7
+home/dot_config/exact_nvim_lazy/exact_after/exact_ftplugin/vue.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1
+home/dot_config/exact_nvim_lazy/exact_lua/exact_config/tailwind.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-292
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/exact_lsp/mason.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-34
+home/dot_config/exact_nvim_lazy/exact_lua/exact_util/diagnostics.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-96
+home/dot_config/exact_nvim_lazy/exact_lsp/lua_ls.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-56
+home/dot_config/exact_nvim_lazy/exact_lua/exact_plugins/exact_lsp/rails.lua
+  s_560feb9c7dad2b::t_fd759df934a671 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "65966ac2fbe815e7f2bace472ffabe25404788e2",
+  "prompts": {},
+  "sessions": {
+    "s_560feb9c7dad2b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b0419db-28a3-4a3a-a19b-57c9edbff2b6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
