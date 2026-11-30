@@ -1,0 +1,21 @@
+home/dot_config/git/config.tmpl
+  s_560feb9c7dad2b::t_97e94e39c574eb 20-23
+home/dot_config/git/no-fsmonitor.gitconfig
+  s_560feb9c7dad2b::t_d54da9f2092d93 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3944de4ad2216af3997c1daf5ae4b45456b5a4c4",
+  "prompts": {},
+  "sessions": {
+    "s_560feb9c7dad2b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b0419db-28a3-4a3a-a19b-57c9edbff2b6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
