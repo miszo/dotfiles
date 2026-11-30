@@ -1,0 +1,43 @@
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/coding.lua
+  s_560feb9c7dad2b::t_5fac7c1bb54c8d 1-467
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/completion.lua
+  s_560feb9c7dad2b::t_cfe16f781c8b54 44
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/editor.lua
+  s_560feb9c7dad2b::t_983fc49c384872 350-353,357
+  s_560feb9c7dad2b::t_2fe12ec187b54b 1-240,244,252,260,266,314,318-349,354-356,358-380,383-397,399-500
+  s_560feb9c7dad2b::t_16362a90f888ce 381-382
+  s_560feb9c7dad2b::t_5fac7c1bb54c8d 241-243,245-251,253-259,261-265,267-313,315-317
+  s_560feb9c7dad2b::t_75af10364c30ff 398
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/init.lua
+  s_560feb9c7dad2b::t_5fac7c1bb54c8d 35-64,77-80
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/format.lua
+  s_560feb9c7dad2b::t_5ea15437c3dc17 136
+  s_560feb9c7dad2b::t_f89be756591bc3 31-32,34-37,40-44,90-92,110,113,137
+  s_560feb9c7dad2b::t_938a99459cd3ad 201-204,209
+  s_560feb9c7dad2b::t_817f9fa87c3406 205-208
+  s_560feb9c7dad2b::t_2fe12ec187b54b 1-30,33,38-39,45-89,93-109,111-112,114-135,138-200,210-300
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/git.lua
+  s_560feb9c7dad2b::t_2fe12ec187b54b 1-80
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/ui.lua
+  s_560feb9c7dad2b::t_8844d62c3d5114 229-230,234,292-293
+  s_560feb9c7dad2b::t_cfe16f781c8b54 649-650
+  s_560feb9c7dad2b::t_7aa61c2a0d34a0 294-295
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/build.lua
+  s_560feb9c7dad2b::t_5fac7c1bb54c8d 42-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "75e298e155bf62f3b348045a1c53449f81dd1b23",
+  "prompts": {},
+  "sessions": {
+    "s_560feb9c7dad2b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b0419db-28a3-4a3a-a19b-57c9edbff2b6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
