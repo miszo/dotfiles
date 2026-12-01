@@ -69,6 +69,15 @@ map(
 map('n', '<leader>l', function()
   vim.pack.update()
 end, { desc = 'Update Plugins' })
+vim.api.nvim_create_user_command('PackList', function()
+  Miszo.util.pack.picker()
+end, { desc = 'List vim.pack plugins' })
+vim.api.nvim_create_user_command('PackClean', function()
+  Miszo.util.pack.clean()
+end, { desc = 'Delete plugins the config no longer declares' })
+vim.api.nvim_create_user_command('PackSync', function()
+  Miszo.util.pack.sync()
+end, { desc = 'Delete orphaned plugins, then update all' })
 
 -- new file
 map('n', '<leader>fn', '<cmd>enew<cr>', { desc = 'New File' })

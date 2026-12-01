@@ -149,7 +149,7 @@ local dashboard = {
           return vim.v.shell_error == 0 and vim.trim(output) == 'true'
         end,
       },
-      { icon = dashboard_icons.lazy, key = 'l', desc = 'Update Plugins', action = ':lua vim.pack.update()' },
+      { icon = dashboard_icons.lazy, key = 'p', desc = 'Plugins', action = ':PackList' },
       { icon = dashboard_icons.mason, key = 'm', desc = 'Mason', action = ":lua require('mason.ui').open()" },
       {
         icon = dashboard_icons.treesitter,
@@ -525,7 +525,7 @@ local snacks_keys = {
   {'<leader>sl', function() Snacks.picker.loclist() end, desc = 'Location List'},
   {'<leader>sm', function() Snacks.picker.marks() end, desc = 'Marks'},
   {'<leader>sM', function() Snacks.picker.man() end, desc = 'Man Pages'},
-  {'<leader>sp', function() Snacks.picker.files({ cwd = vim.fn.stdpath('data') .. '/site/pack/core/opt' }) end, desc = 'Find Plugin File'},
+  {'<leader>sp', function() Miszo.util.pack.picker() end, desc = 'Plugins'},
   {'<leader>sq', function() Snacks.picker.qflist() end, desc = 'Quickfix List'},
   {'<leader>su', function() Snacks.picker.undo() end, desc = 'Undo History'},
   {'<leader>uC', function() Snacks.picker.colorschemes() end, desc = 'Colorschemes'},
