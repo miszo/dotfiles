@@ -1,4 +1,5 @@
 alias vim="nvim"
+alias nvim-nightly='XDG_STATE_HOME=~/.local/state/nvim-nightly ~/.local/opt/nvim-macos-arm64/bin/nvim'
 alias asdf="mise"
 alias npmplease="rm -rf node_modules/ && rm -f package-lock.json && npm install"
 alias pnpmplease="rm -rf node_modules/ && rm -f pnpm-lock.yaml && pnpm install"
