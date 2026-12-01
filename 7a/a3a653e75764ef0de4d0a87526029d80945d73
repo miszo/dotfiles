@@ -1,0 +1,29 @@
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/ui.lua
+  s_560feb9c7dad2b::t_9b64507aaf9c9e 528
+  s_560feb9c7dad2b::t_1b0b5f0e540c42 152
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_config/keymaps.lua
+  s_560feb9c7dad2b::t_1b0b5f0e540c42 78-80
+  s_560feb9c7dad2b::t_9b64507aaf9c9e 72-77
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_util/init.lua
+  s_560feb9c7dad2b::t_9b64507aaf9c9e 10,26
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_util/pack.lua
+  s_560feb9c7dad2b::t_0c144512184ace 2-3,8-11,13-16,18-20,22-34,49-50,52-58,60-63,66-68,71-74,103-104,107-109,115-118,126-127,129-132,135,138,173-174,177-194,197,203-209,211-232,242,244-246,250,254,260-264,271-277
+  s_560feb9c7dad2b::t_0055f43b450c46 1,4-5,7,12,17,21,35-48,59,64-65,69-70,78,87-102,105-106,114,119-125,128,133-134,136-137,139-172,175-176,195-196,198-202,210,233-241,243,247-249,251-253,255-259,265-270
+  s_560feb9c7dad2b::t_91d8fcb7d546d2 6,51,75-77,79-86,110-113
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7aa3a653e75764ef0de4d0a87526029d80945d73",
+  "prompts": {},
+  "sessions": {
+    "s_560feb9c7dad2b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b0419db-28a3-4a3a-a19b-57c9edbff2b6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
