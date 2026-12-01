@@ -655,115 +655,42 @@ require('tiny-cmdline').setup({
   on_reposition = require('tiny-cmdline').adapters.blink,
 })
 
--- lualine
-local icons = Miszo.config.icons
+-- Statusline: mini.statusline (catppuccin themes the MiniStatusline* groups). Global statusline
+-- comes from laststatus = 3 in options.lua. Sections live in util/statusline.lua.
+local statusline = Miszo.util.statusline
+statusline.set_highlights()
+vim.api.nvim_create_autocmd('ColorScheme', {
+  group = vim.api.nvim_create_augroup('miszo/statusline-colors', { clear = true }),
+  callback = statusline.set_highlights,
+})
 
--- Copilot status for the current buffer from sidekick (it handles the server's didChangeStatus).
--- nil when no Copilot client is attached.
----@return { icon: string, hl: string }?
-local function copilot_status()
-  local status = package.loaded['sidekick'] and require('sidekick.status').get()
-  if not status then
-    return nil
-  end
-  if status.kind == 'Error' or status.kind == 'Warning' then
-    return { icon = icons.statusline.copilot_warning, hl = 'Constant' }
-  elseif status.kind == 'Inactive' then
-    return { icon = icons.statusline.copilot_stopped, hl = 'Comment' }
-  end
-  return { icon = icons.statusline.copilot, hl = 'DiagnosticSignHint' }
-end
-require('lualine').setup({
-  options = {
-    globalstatus = true,
-    theme = 'catppuccin-mocha',
-    icons_enabled = true,
-    component_separators = { left = '', right = '' },
-    section_separators = { left = '', right = '' },
-    disabled_filetypes = { 'snacks_dashboard' },
-  },
-  sections = {
-    lualine_a = { 'mode' },
-    lualine_b = { 'branch' },
-    lualine_c = {
-      {
-        'diagnostics',
-        symbols = {
-          error = icons.diagnostics.Error,
-          warn = icons.diagnostics.Warn,
-          info = icons.diagnostics.Info,
-          hint = icons.diagnostics.Hint,
+local MiniStatusline = require('mini.statusline')
+MiniStatusline.setup({
+  content = {
+    active = function()
+      if vim.bo.filetype == 'snacks_dashboard' then
+        return ''
+      end
+      local mode, mode_hl = MiniStatusline.section_mode({ trunc_width = 120 })
+      return MiniStatusline.combine_groups({
+        { hl = mode_hl, strings = { mode:upper() } },
+        { hl = statusline.sub_hl(mode_hl), strings = { MiniStatusline.section_git({ trunc_width = 40 }) } },
+        '%<',
+        { hl = 'MiniStatuslineFilename', strings = { statusline.diagnostics(), statusline.pretty_path() } },
+        '%=',
+        {
+          hl = 'MiniStatuslineFilename',
+          strings = {
+            statusline.macro_recording(),
+            statusline.copilot(),
+            statusline.sidekick(),
+            statusline.dap(),
+            statusline.diff(),
+          },
         },
-      },
-      { Miszo.util.statusline.pretty_path() },
-    },
-    lualine_x = {
-      {
-        Miszo.util.statusline.macro_recording,
-        cond = Miszo.util.statusline.is_recording_macro,
-        color = function()
-          return { fg = Snacks.util.color('Constant') }
-        end,
-      },
-      -- Copilot language server status, as tracked by sidekick
-      {
-        function()
-          return copilot_status().icon
-        end,
-        cond = function()
-          return copilot_status() ~= nil
-        end,
-        color = function()
-          -- lualine also calls this once during setup, before sidekick is loaded
-          local status = copilot_status()
-          return { fg = Snacks.util.color(status and status.hl or 'Comment') }
-        end,
-      },
-      -- Sidekick CLI sessions
-      {
-        function()
-          local status = require('sidekick.status').cli()
-          return icons.statusline.ai_sidekick .. (#status > 1 and #status or '')
-        end,
-        cond = function()
-          return #require('sidekick.status').cli() > 0
-        end,
-        color = function()
-          return { fg = Snacks.util.color('Special') }
-        end,
-      },
-      -- Debug session
-      {
-        function()
-          return icons.statusline.debugger .. require('dap').status()
-        end,
-        cond = function()
-          return package.loaded['dap'] and require('dap').status() ~= ''
-        end,
-        color = function()
-          return { fg = Snacks.util.color('Debug') }
-        end,
-      },
-      {
-        'diff',
-        symbols = {
-          added = icons.git.added,
-          modified = icons.git.modified,
-          removed = icons.git.removed,
-        },
-        source = function()
-          local gitsigns = vim.b.gitsigns_status_dict
-          if gitsigns then
-            return {
-              added = gitsigns.added,
-              modified = gitsigns.changed,
-              removed = gitsigns.removed,
-            }
-          end
-        end,
-      },
-    },
-    lualine_y = { 'progress' },
-    lualine_z = { 'location' },
+        { hl = statusline.sub_hl(mode_hl), strings = { '%3P' } },
+        { hl = mode_hl, strings = { '%3l:%-2v' } },
+      })
+    end,
   },
 })

@@ -10,7 +10,6 @@ vim.pack.add({
   { src = gh('catppuccin/nvim'), name = 'catppuccin' },
   gh('nvim-mini/mini.nvim'), -- mini.icons here; mini.* editing modules in editor/coding
   gh('folke/snacks.nvim'),
-  gh('nvim-lualine/lualine.nvim'),
   gh('folke/which-key.nvim'),
   gh('rachartier/tiny-cmdline.nvim'),
   -- Treesitter
