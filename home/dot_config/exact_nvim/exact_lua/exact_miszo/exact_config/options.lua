@@ -23,49 +23,98 @@ for _, plugin in ipairs({
 end
 
 -- Floating cmdline and messages (experimental ui2).
--- With a targets table, kinds that are not listed fall back to 'cmd'.
--- 'pager' takes focus, so it is reserved for output that needs scrolling or copying.
+-- ui2 looks up the trigger before the kind, so 'typed_cmd' decides where replies to typed commands
+-- go, and the kind targets apply to every other message. Do not add a '' key: it would match the
+-- empty trigger of every non-typed message and override all kind targets.
+-- Kinds that are not listed fall back to 'cmd'. 'pager' takes focus, so it is reserved for output
+-- that needs scrolling or copying.
 vim.o.cmdheight = 0
-require('vim._core.ui2').enable({
-  enable = true,
-  msg = {
-    targets = {
-      -- Errors and long output: scrollable pager.
-      emsg = 'pager',
-      echoerr = 'pager',
-      lua_error = 'pager',
-      rpc_error = 'pager',
-      shell_cmd = 'pager',
-      shell_err = 'pager',
-      shell_out = 'pager',
-      list_cmd = 'pager',
-      verbose = 'pager',
-      -- Replies to what was just typed: cmdline.
-      typed_cmd = 'cmd',
-      search_cmd = 'cmd',
-      search_count = 'cmd',
-      completion = 'cmd',
-      wildlist = 'cmd',
-      confirm = 'cmd',
-      empty = 'cmd',
-      -- Status messages: ephemeral message window.
-      [''] = 'msg',
-      echo = 'msg',
-      echomsg = 'msg',
-      lua_print = 'msg',
-      bufwrite = 'msg',
-      undo = 'msg',
-      quickfix = 'msg',
-      wmsg = 'msg',
-      shell_ret = 'msg',
-      progress = 'msg',
+if vim.fn.has('nvim-0.13') == 1 then
+  -- 0.13 moves the cmdline height, the message timeout and the pager key to 'messagesopt', and
+  -- raises an error on the old ui2 config keys. Completion messages arrive as 'progress'.
+  vim.opt.messagesopt:append({ 'maxheight:50', 'timeout:5000', 'pager:<CR>' })
+  require('vim._core.ui2').enable({
+    enable = true,
+    msg = {
+      targets = {
+        -- Errors and long output: scrollable pager.
+        emsg = 'pager',
+        echoerr = 'pager',
+        lua_error = 'pager',
+        rpc_error = 'pager',
+        shell_cmd = 'pager',
+        shell_err = 'pager',
+        shell_out = 'pager',
+        list_cmd = 'pager',
+        verbose = 'pager',
+        -- Trigger: replies to typed commands stay in the cmdline. Long output is collapsed there,
+        -- and <CR> opens it in the pager.
+        typed_cmd = 'cmd',
+        -- Short status replies: cmdline.
+        search_cmd = 'cmd',
+        search_count = 'cmd',
+        wildlist = 'cmd',
+        confirm = 'cmd',
+        empty = 'cmd',
+        -- Status messages: ephemeral message window.
+        echo = 'msg',
+        echomsg = 'msg',
+        lua_print = 'msg',
+        bufwrite = 'msg',
+        undo = 'msg',
+        quickfix = 'msg',
+        wmsg = 'msg',
+        shell_ret = 'msg',
+        progress = 'msg',
+      },
+      dialog = { height = 0.5 },
+      msg = { height = 0.3 },
+      pager = { height = 0.5 },
     },
-    cmd = { height = 0.5 },
-    dialog = { height = 0.5 },
-    msg = { height = 0.3, timeout = 5000 },
-    pager = { height = 0.5 },
-  },
-})
+  })
+else
+  require('vim._core.ui2').enable({
+    enable = true,
+    msg = {
+      targets = {
+        -- Errors and long output: scrollable pager.
+        emsg = 'pager',
+        echoerr = 'pager',
+        lua_error = 'pager',
+        rpc_error = 'pager',
+        shell_cmd = 'pager',
+        shell_err = 'pager',
+        shell_out = 'pager',
+        list_cmd = 'pager',
+        verbose = 'pager',
+        -- Trigger: replies to typed commands stay in the cmdline. Long output is collapsed there,
+        -- and <CR> opens it in the pager.
+        typed_cmd = 'cmd',
+        -- Short status replies: cmdline.
+        search_cmd = 'cmd',
+        search_count = 'cmd',
+        completion = 'cmd',
+        wildlist = 'cmd',
+        confirm = 'cmd',
+        empty = 'cmd',
+        -- Status messages: ephemeral message window.
+        echo = 'msg',
+        echomsg = 'msg',
+        lua_print = 'msg',
+        bufwrite = 'msg',
+        undo = 'msg',
+        quickfix = 'msg',
+        wmsg = 'msg',
+        shell_ret = 'msg',
+        progress = 'msg',
+      },
+      cmd = { height = 0.5 },
+      dialog = { height = 0.5 },
+      msg = { height = 0.3, timeout = 5000 },
+      pager = { height = 0.5 },
+    },
+  })
+end
 
 vim.opt.listchars = {
   space = '·',
