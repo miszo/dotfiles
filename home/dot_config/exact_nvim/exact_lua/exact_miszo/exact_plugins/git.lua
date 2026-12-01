@@ -1,4 +1,4 @@
--- Git: gitsigns for hunks and blame, fugitive for :Git (no setup needed)
+-- Git: gitsigns for hunks and blame. Everything else goes through lazygit (Snacks.lazygit).
 local gs = require('gitsigns')
 gs.setup({
   signs = {

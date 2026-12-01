@@ -52,7 +52,6 @@ vim.pack.add({
   gh('stevearc/conform.nvim'),
   gh('mfussenegger/nvim-lint'),
   gh('lewis6991/gitsigns.nvim'),
-  gh('tpope/vim-fugitive'),
   -- AI
   gh('folke/sidekick.nvim'),
   -- Debugging and testing
