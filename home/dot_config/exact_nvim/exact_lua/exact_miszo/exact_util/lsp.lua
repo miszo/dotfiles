@@ -89,7 +89,8 @@ end
 function M.insert_package_json(config_files, field, fname)
   local ret = vim.deepcopy(config_files)
   local root = vim.fs.dirname(fname)
-  local package_json = vim.fs.find('package.json', { path = root, upward = true, type = 'file' })[1]
+  -- follow = true: from 0.13, type filters no longer follow symlinks (linked workspace packages).
+  local package_json = vim.fs.find('package.json', { path = root, upward = true, type = 'file', follow = true })[1]
 
   if package_json and package_json_has_field(package_json, field) then
     table.insert(ret, 'package.json')
@@ -110,7 +111,7 @@ function M.root_markers_with_field(root_markers, files, fields, fname, mode)
   fields = type(fields) == 'table' and fields or { fields }
 
   for _, file in ipairs(files) do
-    local found = vim.fs.find(file, { path = path, upward = true, type = 'file' })[1]
+    local found = vim.fs.find(file, { path = path, upward = true, type = 'file', follow = true })[1]
     if found then
       local ok, lines = pcall(vim.fn.readfile, found)
       if ok then
