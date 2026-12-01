@@ -73,6 +73,8 @@ require('blink.cmp').setup({
       -- Left/Right edit the command line instead of selecting items (preset default).
       ['<Left>'] = {},
       ['<Right>'] = {},
+      ['<C-e>'] = { 'hide' },
+      ['<C-y>'] = { 'accept', 'fallback' },
     },
   },
   completion = {
