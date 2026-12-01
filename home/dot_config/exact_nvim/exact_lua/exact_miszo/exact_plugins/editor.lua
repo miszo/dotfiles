@@ -448,37 +448,15 @@ vim.keymap.set('n', '<leader>fu', function()
   require('undotree').open()
 end, { desc = 'Undo tree' })
 
--- persistence: sessions
-require('persistence').setup({})
+-- Sessions: mini.sessions with automatic saving per directory and branch (util/session.lua)
+local session = Miszo.util.session
+session.setup()
 set_keys({
-  {
-    '<leader>qs',
-    function()
-      require('persistence').load()
-    end,
-    desc = 'Restore Session',
-  },
-  {
-    '<leader>qS',
-    function()
-      require('persistence').select()
-    end,
-    desc = 'Select Session',
-  },
-  {
-    '<leader>ql',
-    function()
-      require('persistence').load({ last = true })
-    end,
-    desc = 'Restore Last Session',
-  },
-  {
-    '<leader>qd',
-    function()
-      require('persistence').stop()
-    end,
-    desc = "Don't Save Current Session",
-  },
+  { '<leader>qs', session.load, desc = 'Restore Session' },
+  { '<leader>qS', session.select, desc = 'Select Session' },
+  { '<leader>ql', session.load_last, desc = 'Restore Last Session' },
+  { '<leader>qw', session.save, desc = 'Save Session' },
+  { '<leader>qd', session.stop, desc = "Don't Save Current Session" },
 })
 
 -- Navigator: move between Neovim and tmux panes

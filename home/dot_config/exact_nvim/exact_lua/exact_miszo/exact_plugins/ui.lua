@@ -128,7 +128,12 @@ local dashboard = {
         desc = 'Recent Files',
         action = ":lua Snacks.dashboard.pick('oldfiles')",
       },
-      { icon = dashboard_icons.session, key = 's', desc = 'Restore Session', section = 'session' },
+      {
+        icon = dashboard_icons.session,
+        key = 's',
+        desc = 'Restore Session',
+        action = ':lua Miszo.util.session.load()',
+      },
       {
         icon = dashboard_icons.config,
         key = 'c',

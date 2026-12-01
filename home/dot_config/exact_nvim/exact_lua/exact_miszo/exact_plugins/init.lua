@@ -42,7 +42,6 @@ vim.pack.add({
   gh('vinnymeller/swagger-preview.nvim'),
   gh('rgroli/other.nvim'),
   gh('stevearc/oil.nvim'),
-  gh('folke/persistence.nvim'),
   gh('numToStr/Navigator.nvim'),
   -- Coding
   gh('gbprod/yanky.nvim'),
