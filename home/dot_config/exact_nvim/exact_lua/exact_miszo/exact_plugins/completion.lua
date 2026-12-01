@@ -21,7 +21,14 @@ require('blink.cmp').setup({
         module = 'laravel.blink_source',
       },
       cmdline = {
-        min_keyword_length = 2,
+        -- Require 2 characters only for the command name itself; after a space or a trigger
+        -- character such as `.` (`:lua vim.`), show completions straight away.
+        min_keyword_length = function(ctx)
+          if ctx.mode == 'cmdline' and not ctx.line:find(' ') then
+            return 2
+          end
+          return 0
+        end,
       },
       dadbod = {
         name = 'Dadbod',
@@ -54,8 +61,18 @@ require('blink.cmp').setup({
   cmdline = {
     enabled = true,
     completion = { menu = { auto_show = true } },
+    -- The 'cmdline' preset stays (Tab/S-Tab, C-n/C-p, C-y, C-e); the insert-mode keymap is not
+    -- inherited because its Tab runs snippet and AI actions.
     keymap = {
+      preset = 'cmdline',
       ['<CR>'] = { 'accept_and_enter', 'fallback' },
+      ['<C-space>'] = { 'show', 'hide' },
+      -- Arrows move through the menu while it is open, and recall history otherwise.
+      ['<Up>'] = { 'select_prev', 'fallback' },
+      ['<Down>'] = { 'select_next', 'fallback' },
+      -- Left/Right edit the command line instead of selecting items (preset default).
+      ['<Left>'] = {},
+      ['<Right>'] = {},
     },
   },
   completion = {
