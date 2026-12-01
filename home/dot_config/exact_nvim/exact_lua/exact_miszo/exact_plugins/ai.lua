@@ -1,6 +1,6 @@
 ---@diagnostic disable: missing-fields
--- AI: Copilot (inline suggestions and the LSP that sidekick needs) and sidekick (NES and AI CLIs)
--- One-time setup after install: run :Copilot auth.
+-- AI: Copilot language server (inline suggestions; the LSP that sidekick needs) and sidekick
+-- (NES and AI CLIs). One-time sign-in after install: :LspCopilotSignIn in a buffer Copilot attached to.
 
 ---@param keys table[] lazy-style key specs: { lhs, rhs, desc = ..., mode = ..., expr = ... }
 local function set_keys(keys)
@@ -9,41 +9,20 @@ local function set_keys(keys)
   end
 end
 
----@type CopilotConfig
-require('copilot').setup({
-  suggestion = {
-    enabled = true,
-    auto_trigger = true,
-    hide_during_completion = false,
-    keymap = {
-      accept = false, -- handled by completion plugin
-      next = '<M-]>',
-      prev = '<M-[>',
-    },
-  },
-  -- NES UI is handled by sidekick.nvim for better visualization
-  -- copilot.lua keeps the LSP running (required by sidekick)
-  nes = {
-    enabled = false, -- sidekick.nvim handles NES UI
-    keymap = {
-      accept_and_goto = false, -- use sidekick's Tab-based navigation
-      accept = false,
-      dismiss = false,
-    },
-  },
-  panel = { enabled = false },
-  filetypes = {
-    markdown = true,
-    help = true,
-  },
-})
--- Register copilot suggestion accept action for blink.cmp
+-- Inline suggestions: Neovim's native LSP inline completion with the Copilot language server
+-- (lsp/copilot.lua, installed by Mason). sidekick reads the same client for NES and status.
+vim.lsp.inline_completion.enable()
+vim.keymap.set('i', '<M-]>', function()
+  vim.lsp.inline_completion.select({ count = 1 })
+end, { desc = 'Copilot: next suggestion' })
+vim.keymap.set('i', '<M-[>', function()
+  vim.lsp.inline_completion.select({ count = -1 })
+end, { desc = 'Copilot: previous suggestion' })
+
+-- Register the inline suggestion accept action for blink.cmp's <Tab>
 Miszo.util.cmp.actions.ai_accept = function()
-  if require('copilot.suggestion').is_visible() then
-    Miszo.util.cmp.create_undo()
-    require('copilot.suggestion').accept()
-    return true
-  end
+  Miszo.util.cmp.create_undo()
+  return vim.lsp.inline_completion.get()
 end
 
 ---@type sidekick.Config

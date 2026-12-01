@@ -652,6 +652,22 @@ require('tiny-cmdline').setup({
 
 -- lualine
 local icons = Miszo.config.icons
+
+-- Copilot status for the current buffer from sidekick (it handles the server's didChangeStatus).
+-- nil when no Copilot client is attached.
+---@return { icon: string, hl: string }?
+local function copilot_status()
+  local status = package.loaded['sidekick'] and require('sidekick.status').get()
+  if not status then
+    return nil
+  end
+  if status.kind == 'Error' or status.kind == 'Warning' then
+    return { icon = icons.statusline.copilot_warning, hl = 'Constant' }
+  elseif status.kind == 'Inactive' then
+    return { icon = icons.statusline.copilot_stopped, hl = 'Comment' }
+  end
+  return { icon = icons.statusline.copilot, hl = 'DiagnosticSignHint' }
+end
 require('lualine').setup({
   options = {
     globalstatus = true,
@@ -684,7 +700,20 @@ require('lualine').setup({
           return { fg = Snacks.util.color('Constant') }
         end,
       },
-      'copilot',
+      -- Copilot language server status, as tracked by sidekick
+      {
+        function()
+          return copilot_status().icon
+        end,
+        cond = function()
+          return copilot_status() ~= nil
+        end,
+        color = function()
+          -- lualine also calls this once during setup, before sidekick is loaded
+          local status = copilot_status()
+          return { fg = Snacks.util.color(status and status.hl or 'Comment') }
+        end,
+      },
       -- Sidekick CLI sessions
       {
         function()

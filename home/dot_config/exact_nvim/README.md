@@ -23,7 +23,7 @@ chezmoi apply ~/.config/nvim
 
 The chezmoi source directory cannot be used directly with `NVIM_APPNAME`, because its directories carry chezmoi prefixes (`exact_lua`).
 
-On the first start, `vim.pack` installs every plugin declared in `lua/miszo/plugins/init.lua` and runs the build steps in `lua/miszo/plugins/build.lua`. Mason tools are installed by `mason-tool-installer.nvim` on startup. Copilot needs a one-time `:Copilot auth`.
+On the first start, `vim.pack` installs every plugin declared in `lua/miszo/plugins/init.lua` and runs the build steps in `lua/miszo/plugins/build.lua`. Mason tools are installed by `mason-tool-installer.nvim` on startup. Copilot needs a one-time `:LspCopilotSignIn`, run in a buffer the Copilot language server is attached to.
 
 ## Structure
 
@@ -35,7 +35,6 @@ On the first start, `vim.pack` installs every plugin declared in `lua/miszo/plug
 + `lua/miszo/plugins/build.lua` runs build steps from a `PackChanged` autocmd.
 + `lua/miszo/util/` contains shared helpers exposed through `Miszo.util`.
 + `lsp/` contains native Neovim LSP server configs.
-+ `lua/lualine/components/` contains the custom Copilot statusline component.
 + `lua/local_plugins/` contains local plugins (`yank-filepath`).
 + `scripts/` contains maintenance scripts.
 

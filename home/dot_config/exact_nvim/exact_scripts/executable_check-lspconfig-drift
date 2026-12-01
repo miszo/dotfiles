@@ -9,6 +9,7 @@ TMP_DIR="${TMP_ROOT%/}/nvim-lspconfig-drift"
 WATCHED=(
   angularls.lua
   biome.lua
+  copilot.lua
   eslint.lua
   jsonls.lua
   lua_ls.lua

@@ -3,6 +3,7 @@ local lsp_servers = {
   angularls = 'angular-language-server',
   astro = 'astro-language-server',
   bashls = 'bash-language-server',
+  copilot = 'copilot-language-server',
   biome = 'biome',
   css_variables = 'css-variables-language-server',
   cssls = 'css-lsp',
