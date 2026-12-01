@@ -9,9 +9,6 @@ local function set_keys(keys)
   end
 end
 
--- copilot-lsp reads this when it loads
-vim.g.copilot_nes_debounce = 100
-
 ---@type CopilotConfig
 require('copilot').setup({
   suggestion = {

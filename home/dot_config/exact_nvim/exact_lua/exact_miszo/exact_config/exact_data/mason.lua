@@ -58,6 +58,8 @@ local formatters_ensure_installed = {
 local ensure_installed = vim.list_extend({}, lsp_ensure_installed)
 vim.list_extend(ensure_installed, linters_ensure_installed)
 vim.list_extend(ensure_installed, formatters_ensure_installed)
+-- Debug adapters (configured by hand in plugins/debug.lua)
+vim.list_extend(ensure_installed, require('miszo.config.data.dap').ensure_installed)
 
 local M = {
   lsp_servers = lsp_servers,

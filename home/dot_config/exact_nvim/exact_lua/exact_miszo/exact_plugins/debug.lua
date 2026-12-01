@@ -14,14 +14,8 @@ function M.setup()
   local dap = require('dap')
   local dapui = require('dapui')
   local dapvt = require('nvim-dap-virtual-text')
-  local mason_dap = require('mason-nvim-dap')
 
   dapui.setup()
-
-  mason_dap.setup({
-    automatic_setup = true,
-    ensure_installed = Miszo.config.dap.ensure_installed,
-  })
 
   vim.api.nvim_set_hl(0, 'DapStoppedLine', { default = true, link = 'Visual' })
 

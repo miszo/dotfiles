@@ -12,7 +12,6 @@ require('mason-tool-installer').setup({
   integrations = {
     ['mason-lspconfig'] = false,
     ['mason-null-ls'] = false,
-    ['mason-nvim-dap'] = false,
   },
 })
 vim.keymap.set('n', '<leader>cm', '<cmd>Mason<cr>', { desc = 'Mason' })

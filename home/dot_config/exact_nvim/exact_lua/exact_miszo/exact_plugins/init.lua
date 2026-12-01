@@ -8,7 +8,7 @@ require('miszo.plugins.build')
 vim.pack.add({
   -- UI
   { src = gh('catppuccin/nvim'), name = 'catppuccin' },
-  gh('nvim-mini/mini.icons'),
+  gh('nvim-mini/mini.nvim'), -- mini.icons here; mini.* editing modules in editor/coding
   gh('folke/snacks.nvim'),
   gh('nvim-lualine/lualine.nvim'),
   gh('folke/which-key.nvim'),
@@ -41,17 +41,10 @@ vim.pack.add({
   gh('chaoren/vim-wordmotion'),
   gh('vinnymeller/swagger-preview.nvim'),
   gh('rgroli/other.nvim'),
-  gh('nvim-mini/mini.bracketed'),
-  gh('nvim-mini/mini.move'),
   gh('stevearc/oil.nvim'),
-  gh('mbbill/undotree'),
   gh('folke/persistence.nvim'),
   gh('numToStr/Navigator.nvim'),
   -- Coding
-  gh('nvim-mini/mini.pairs'),
-  gh('nvim-mini/mini.surround'),
-  gh('nvim-mini/mini.ai'),
-  gh('nvim-mini/mini.hipatterns'),
   gh('gbprod/yanky.nvim'),
   gh('danymat/neogen'),
   gh('monaqa/dial.nvim'),
@@ -64,13 +57,11 @@ vim.pack.add({
   gh('tpope/vim-fugitive'),
   -- AI
   gh('zbirenbaum/copilot.lua'),
-  gh('copilotlsp-nvim/copilot-lsp'),
   gh('folke/sidekick.nvim'),
   -- Debugging and testing
   gh('mfussenegger/nvim-dap'),
   gh('rcarriga/nvim-dap-ui'),
   gh('theHamsta/nvim-dap-virtual-text'),
-  gh('jay-babu/mason-nvim-dap.nvim'),
   gh('leoluz/nvim-dap-go'),
   gh('nvim-neotest/neotest'),
   gh('nvim-neotest/nvim-nio'),

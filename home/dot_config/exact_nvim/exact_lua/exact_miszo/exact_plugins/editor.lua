@@ -442,8 +442,11 @@ vim.keymap.set('n', '-', '<cmd>Oil<cr>', { desc = 'Open parent directory' })
 -- Use the FreeDesktop trash adapter for trash functionality
 package.loaded['oil.adapters.trash'] = require('oil.adapters.trash.freedesktop')
 
--- undotree
-vim.keymap.set('n', '<leader>fu', '<cmd>UndotreeToggle<cr>', { desc = 'Undo tree' })
+-- Undo tree: Neovim's bundled nvim.undotree, loaded on first use. open() toggles the window.
+vim.keymap.set('n', '<leader>fu', function()
+  vim.cmd.packadd('nvim.undotree')
+  require('undotree').open()
+end, { desc = 'Undo tree' })
 
 -- persistence: sessions
 require('persistence').setup({})
