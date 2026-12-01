@@ -35,6 +35,79 @@ function nvim_plugins_update {
   printf "\nUpdated Treesitter parsers!\n"
 }
 
+# Print the Neovim release archive name for this machine, e.g. nvim-macos-arm64.
+function _nvim_nightly_name {
+  local os arch
+  case $(uname -s) in
+    Darwin) os=macos ;;
+    Linux) os=linux ;;
+    *) echo "unsupported OS $(uname -s)" >&2; return 1 ;;
+  esac
+  case $(uname -m) in
+    arm64|aarch64) arch=arm64 ;;
+    x86_64) arch=x86_64 ;;
+    *) echo "unsupported architecture $(uname -m)" >&2; return 1 ;;
+  esac
+  echo "nvim-${os}-${arch}"
+}
+
+# Download the latest Neovim nightly into ~/.local/opt (used by the nvim-nightly alias).
+# The previous build is kept as <dir>.prev; nvim_nightly_rollback switches back to it.
+function nvim_nightly_update {
+  local name
+  name=$(_nvim_nightly_name) || return 1
+  local opt_dir=$HOME/.local/opt
+  local tmp
+  tmp=$(mktemp -d) || return 1
+
+  echo "Downloading ${name} nightly..."
+  if ! curl -fsSL -o "$tmp/nvim.tar.gz" \
+    "https://github.com/neovim/neovim/releases/download/nightly/${name}.tar.gz" ||
+    ! tar -xzf "$tmp/nvim.tar.gz" -C "$tmp" ||
+    ! "$tmp/$name/bin/nvim" --version >/dev/null; then
+    echo "nvim_nightly_update: download or extraction failed; current build unchanged" >&2
+    rm -rf "$tmp"
+    return 1
+  fi
+
+  mkdir -p "$opt_dir"
+  if [[ -d $opt_dir/$name ]]; then
+    echo "Previous: $("$opt_dir/$name/bin/nvim" --version | head -1)"
+    rm -rf "$opt_dir/$name.prev"
+    mv "$opt_dir/$name" "$opt_dir/$name.prev"
+  fi
+  mv "$tmp/$name" "$opt_dir/$name"
+  rm -rf "$tmp"
+  echo "Installed: $("$opt_dir/$name/bin/nvim" --version | head -1)"
+  echo "Breaking changes: nvim-nightly +'help news-breaking-dev'"
+}
+
+# Swap the current Neovim nightly with the previous build. Running it again swaps them back.
+function nvim_nightly_rollback {
+  local name
+  name=$(_nvim_nightly_name) || return 1
+  local current=$HOME/.local/opt/$name
+  local prev=$current.prev
+  if [[ ! -d $prev ]]; then
+    echo "nvim_nightly_rollback: no previous build at $prev" >&2
+    return 1
+  fi
+
+  local swap=$current.swap
+  rm -rf "$swap"
+  if [[ -d $current ]]; then
+    mv "$current" "$swap" || return 1
+  fi
+  mv "$prev" "$current" || return 1
+  if [[ -d $swap ]]; then
+    mv "$swap" "$prev"
+  fi
+  echo "Active: $("$current/bin/nvim" --version | head -1)"
+  if [[ -d $prev ]]; then
+    echo "Previous: $("$prev/bin/nvim" --version | head -1)"
+  fi
+}
+
 # Pick a Neovim config from $XDG_CONFIG_HOME and start it through NVIM_APPNAME.
 # Each config keeps separate data, state and cache dirs (~/.local/share/<name>, ...).
 # Usage: nvs [nvim args...]
