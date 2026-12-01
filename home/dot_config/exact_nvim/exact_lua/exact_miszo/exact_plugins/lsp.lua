@@ -19,6 +19,9 @@ vim.keymap.set('n', '<leader>cm', '<cmd>Mason<cr>', { desc = 'Mason' })
 
 -- Neovim Lua API types for lua_ls. lua_ls ships the luv types under ${3rd}.
 require('lazydev').setup({
+  integrations = {
+    cmp = false,
+  },
   library = {
     { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
     { path = '${3rd}/luassert/library', words = { 'assert' } },
