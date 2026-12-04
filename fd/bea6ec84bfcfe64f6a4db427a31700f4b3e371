@@ -1,0 +1,50 @@
+home/dot_config/rex/options.lua
+  s_1cc4cf9510d688::t_4114047aaaf497 23-24
+  s_1cc4cf9510d688::t_ff93d1fd0773ce 20-22
+  s_1cc4cf9510d688::t_30791735626a40 25-27
+  s_1cc4cf9510d688::t_49184ada4903b0 1-19,28-87
+home/dot_config/rex/actions.lua
+  s_1cc4cf9510d688::t_96ecc1b3d67544 1-36
+home/dot_config/rex/config_reader.lua
+  s_1cc4cf9510d688::t_390b79767b3548 1-176
+home/dot_config/rex/init.lua
+  s_1cc4cf9510d688::t_79a009f3201c89 1-25
+home/dot_config/rex/keys.lua
+  s_1cc4cf9510d688::t_740eb15105f9f4 1-75
+home/dot_config/rex/navigation.lua
+  s_1cc4cf9510d688::t_a6494e0cdebc58 1-47
+home/dot_config/rex/pickers.lua
+  s_1cc4cf9510d688::t_ff553567d37c2e 1-126
+home/dot_config/rex/projects.lua
+  s_1cc4cf9510d688::t_01ba43c5b439fd 1-141
+home/dot_config/rex/sessions.lua
+  s_1cc4cf9510d688::t_14a7dee150bdc0 1-174
+home/dot_config/rex/stylua.toml
+  s_1cc4cf9510d688::t_c891f1eb1178e8 1-4
+"home/dot_config/rex/themes/Catppuccin Latte"
+  s_1cc4cf9510d688::t_a1c795ab451e3d 1-22
+"home/dot_config/rex/themes/Catppuccin Mocha"
+  s_1cc4cf9510d688::t_c3910fde5950da 1-22
+home/dot_config/rex/types/rex.lua
+  s_1cc4cf9510d688::t_93f02925ea391c 1-353
+home/dot_config/rex/util.lua
+  s_1cc4cf9510d688::t_1391ffcd790632 1-171
+home/dot_config/rex/worktrees.lua
+  s_1cc4cf9510d688::t_a3022058df59c2 1-501
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fdbea6ec84bfcfe64f6a4db427a31700f4b3e371",
+  "prompts": {},
+  "sessions": {
+    "s_1cc4cf9510d688": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7417e722-cac6-4ad2-8e9b-9d2212ed8221",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
