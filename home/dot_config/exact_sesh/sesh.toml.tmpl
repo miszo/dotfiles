@@ -7,36 +7,23 @@ preview_command = "eza -l --color always -a -s type --icons --no-permissions {}"
 [[session]]
 name = "config"
 path = "~/.config"
-startup_command = "tmux rename-window editor && nvim"
-windows = ["shell"]
+startup_command = "dev_layout shell"
 
 [[session]]
 name = "chezmoi"
 path = "~/.local/share/chezmoi"
-startup_command = "tmux rename-window editor && nvim"
-windows = ["shell"]
+startup_command = "dev_layout shell"
 
 [[session]]
 name = "miszo-readme"
 path = "~/dev/miszo/miszo"
-startup_command = "tmux rename-window editor && nvim"
-windows = ["shell"]
+startup_command = "dev_layout shell"
 
 [[session]]
 name = "package-info"
 path = "~/dev/miszo/package-info.nvim"
-startup_command = "tmux rename-window editor && nvim"
-windows = ["shell"]
+startup_command = "dev_layout shell"
 
-[[window]]
-name = "shell"
-
-[[window]]
-name = "server"
-
-[[window]]
-name = "servers"
-startup_script = "tmux split-window -h -t :servers && tmux split-window -v -t :servers"
 
 {{ onepasswordRead "op://dev/sesh/notesPlain" .op.personal.accountCode }}
 
