@@ -8,7 +8,7 @@ map({ 'n', 'x' }, 'k', "v:count == 0 ? 'gk' : 'k'", { desc = 'Up', expr = true, 
 map({ 'n', 'x' }, '<Up>', "v:count == 0 ? 'gk' : 'k'", { desc = 'Up', expr = true, silent = true })
 
 map('n', '<leader>dd', function()
-  Snacks.terminal({ 'lazydocker' }, { cwd = vim.fn.getcwd() })
+  Miszo.util.mux.lazydocker()
 end, { desc = 'Lazydocker' })
 
 map('n', '<leader>R', function()

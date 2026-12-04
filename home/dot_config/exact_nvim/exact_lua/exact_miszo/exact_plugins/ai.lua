@@ -25,6 +25,24 @@ Miszo.util.cmp.actions.ai_accept = function()
   return vim.lsp.inline_completion.get()
 end
 
+-- Rex backend: inside a Rex terminal (and not inside tmux), sidekick runs AI CLIs in a Rex split.
+local in_rex = vim.env.REX_BLOCK ~= nil and vim.env.TMUX == nil
+require('sidekick-rex').setup()
+if in_rex then
+  -- Claude Code, OpenCode and Codex submit on alt+enter and insert a newline on Enter
+  -- (see their keybinding configs), so sidekick's submit sends alt+enter to them.
+  local rex_backend = require('sidekick-rex.backend')
+  local submit_with_enter = rex_backend.submit
+  local submits_with_alt_enter = { claude = true, opencode = true, codex = true }
+  function rex_backend:submit()
+    if not submits_with_alt_enter[self.tool.name] then
+      return submit_with_enter(self)
+    end
+    local rex = vim.env.REX_BIN_DIR and vim.fs.joinpath(vim.env.REX_BIN_DIR, 'rex') or 'rex'
+    vim.system({ rex, '-s', vim.env.REX_BLOCK, 'send-key', '-b', self.rex_block_id, 'alt+enter' }):wait()
+  end
+end
+
 ---@type sidekick.Config
 require('sidekick').setup({
   -- Next Edit Suggestions configuration
@@ -81,11 +99,11 @@ require('sidekick').setup({
         nav_right = { '<c-l>', 'nav_right', expr = true, desc = 'navigate to the right window' },
       },
     },
-    -- Tmux multiplexer for persistent sessions
+    -- Multiplexer for persistent sessions: Rex inside Rex, tmux otherwise
     mux = {
-      backend = 'tmux',
+      backend = in_rex and 'rex' or 'tmux',
       enabled = true,
-      create = 'split', -- create sessions in a tmux split
+      create = 'split', -- create sessions in a split beside Neovim
       split = {
         vertical = true, -- vertical or horizontal split
         size = 0.4, -- size of the split (0-1 for percentage)

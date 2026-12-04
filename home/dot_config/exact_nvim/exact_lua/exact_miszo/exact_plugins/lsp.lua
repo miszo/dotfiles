@@ -26,6 +26,8 @@ require('lazydev').setup({
     { path = '${3rd}/luassert/library', words = { 'assert' } },
     { path = '${3rd}/busted/library', words = { 'describe' } },
     { path = 'snacks.nvim', words = { 'Snacks' } },
+    -- Rex terminal config API types (~/.config/rex/types), loaded only in buffers that call it.
+    { path = vim.fs.joinpath(vim.env.XDG_CONFIG_HOME or vim.fn.expand('~/.config'), 'rex', 'types'), words = { '%f[%w_]rex%.' } },
   },
 })
 

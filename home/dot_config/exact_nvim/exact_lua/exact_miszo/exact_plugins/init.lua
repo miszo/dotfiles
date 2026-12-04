@@ -54,6 +54,8 @@ vim.pack.add({
   gh('lewis6991/gitsigns.nvim'),
   -- AI
   gh('folke/sidekick.nvim'),
+  -- Rex backend for sidekick. Pinned to the reviewed commit: no license, and it relies on sidekick internals.
+  { src = gh('willian/sidekick-rex.nvim'), version = '32d7e61228e433f737fd6f374e5feac391a738d1' },
   -- Debugging and testing
   gh('mfussenegger/nvim-dap'),
   gh('rcarriga/nvim-dap-ui'),

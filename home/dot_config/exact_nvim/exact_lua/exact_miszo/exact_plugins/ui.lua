@@ -144,7 +144,7 @@ local dashboard = {
         icon = dashboard_icons.git,
         key = 'g',
         desc = 'Lazygit',
-        action = ':lua Snacks.lazygit()',
+        action = ':lua Miszo.util.mux.lazygit()',
         enabled = function()
           local has_lazygit = vim.fn.executable('lazygit') == 1
           if not has_lazygit or vim.fn.executable('git') ~= 1 then
@@ -557,7 +557,7 @@ local snacks_keys = {
     desc = 'Copy Git File Permalink',
     mode = {'n', 'v'},
   },
-  {'<leader>gg', function() Snacks.lazygit() end, desc = 'Lazygit'},
+  {'<leader>gg', function() Miszo.util.mux.lazygit() end, desc = 'Lazygit'},
   {'<leader>un', function() Snacks.notifier.hide() end, desc = 'Dismiss All Notifications'},
   {'<c-/>', function() Snacks.terminal(nil, terminal) end, desc = 'Toggle Terminal'},
   {'<c-_>', function() Snacks.terminal(nil, terminal) end, desc = 'which_key_ignore'},

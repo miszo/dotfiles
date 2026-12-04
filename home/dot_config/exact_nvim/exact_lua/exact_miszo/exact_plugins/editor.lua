@@ -343,22 +343,32 @@ require('mini.bracketed').setup({
   treesitter = { suffix = 'n' },
 })
 
--- mini.move: move lines and selections with Alt+hjkl
+-- mini.move: move lines and selections with Option+hjkl.
+-- With the Polish Pro layout, Option+h/j/k/l types ķ ∆ Ż ł instead of sending Alt,
+-- so those characters are the mappings; <M-hjkl> is kept for terminals that send Alt.
 require('mini.move').setup({
   mappings = {
-    left = '<M-h>',
-    right = '<M-l>',
-    down = '<M-j>',
-    up = '<M-k>',
-    line_left = '<M-h>',
-    line_right = '<M-l>',
-    line_down = '<M-j>',
-    line_up = '<M-k>',
+    left = 'ķ',
+    right = 'ł',
+    down = '∆',
+    up = 'Ż',
+    line_left = 'ķ',
+    line_right = 'ł',
+    line_down = '∆',
+    line_up = 'Ż',
   },
   options = {
     reindent_linewise = true,
   },
 })
+for key, direction in pairs({ h = 'left', j = 'down', k = 'up', l = 'right' }) do
+  vim.keymap.set('x', '<M-' .. key .. '>', function()
+    MiniMove.move_selection(direction)
+  end, { desc = 'Move selection ' .. direction })
+  vim.keymap.set('n', '<M-' .. key .. '>', function()
+    MiniMove.move_line(direction)
+  end, { desc = 'Move line ' .. direction })
+end
 
 -- oil: directory buffers
 local oil = require('oil')
@@ -459,8 +469,29 @@ set_keys({
   { '<leader>qd', session.stop, desc = "Don't Save Current Session" },
 })
 
--- Navigator: move between Neovim and tmux panes
-require('Navigator').setup({})
+-- Navigator: move between Neovim and tmux or Rex panes.
+-- Navigator detects tmux and WezTerm itself; Rex needs a custom mux that moves
+-- focus to the neighbouring Rex pane once Neovim reaches its edge.
+local function rex_navigator_mux()
+  local block = vim.env.REX_BLOCK
+  if vim.env.TMUX or not block or block == '' then
+    return nil
+  end
+  local rex = vim.env.REX_BIN_DIR and vim.fs.joinpath(vim.env.REX_BIN_DIR, 'rex') or 'rex'
+  local directions = { h = 'left', j = 'down', k = 'up', l = 'right' }
+  local mux = require('Navigator.mux.vi'):new()
+  function mux:navigate(direction)
+    local rex_direction = directions[direction]
+    if rex_direction then
+      local args = vim.json.encode({ direction = rex_direction, wrap = true })
+      vim.system({ rex, 'api', 'call', '-s', block, 'session.focus_direction', args })
+    end
+    return self
+  end
+  return mux
+end
+
+require('Navigator').setup({ mux = rex_navigator_mux() or 'auto' })
 set_keys({
   {
     '<C-w>h',
