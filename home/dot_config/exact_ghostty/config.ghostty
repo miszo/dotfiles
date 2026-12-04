@@ -31,7 +31,7 @@ macos-titlebar-style = hidden
 copy-on-select = clipboard
 shell-integration = zsh
 shell-integration-features = cursor,sudo,title
-macos-option-as-alt = true
+macos-option-as-alt = false
 macos-auto-secure-input = true
 
 # keybindings

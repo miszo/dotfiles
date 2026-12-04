@@ -17,3 +17,10 @@ keybind=super+d=text:\x02\x5c
 
 # ctrl+b then -
 keybind=super+shift+d=text:\x02\x2d
+
+# tmux root bindings M-S-H / M-S-L (tmux pickers.conf). With macos-option-as-alt = false,
+# Option types Polish Pro characters, so send these two chords as extended keys
+# (xterm modifyOtherKeys: modifier 4 = alt+shift; 72 = H, 76 = L). tmux matches
+# M-S-H and M-S-L only in this form, not as a plain ESC H.
+keybind=alt+shift+h=text:\x1b[27;4;72~
+keybind=alt+shift+l=text:\x1b[27;4;76~
