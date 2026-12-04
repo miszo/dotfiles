@@ -455,10 +455,29 @@ function _wt_start() (
   tmux display-message -c "$client" "WorkMux setup started: $task — logs in $setup_session"
 )
 
+# In a Rex terminal (outside tmux), wt and wtd use the Rex worktree actions from
+# ~/.config/rex/worktrees.lua; inside tmux they keep the workmux flow above.
+function _wt_rex {
+  local action="$1" rex="${REX_BIN_DIR:+$REX_BIN_DIR/}rex" out
+  shift
+  if (( $# == 0 )); then
+    print "In Rex: prefix w opens or creates a worktree; prefix shift+w creates one with the dependencies profile."
+    return 0
+  fi
+  # select=false: switching the app's session from a shell needs Remote Control.
+  out=$("$rex" do "$action" branch="$1" cwd="$PWD" select=false --json) || return
+  print -r -- "$(jq -r 'if .info then .info elif .created then "Created " + .label + " (switch with cmd+k)" else "Opened " + .label end' <<<"$out")"
+}
+
 function wt() (
   if (( $# > 1 )); then
     print -u2 "Usage: wt [task-branch]"
     return 1
+  fi
+
+  if [[ -n "$REX_BLOCK" && -z "$TMUX" ]]; then
+    _wt_rex worktree_new "$@"
+    return
   fi
 
   if (( $# == 0 )); then
@@ -522,6 +541,11 @@ function wtd {
   if (( $# > 1 )); then
     print -u2 "Usage: wtd [task-branch]"
     return 1
+  fi
+
+  if [[ -n "$REX_BLOCK" && -z "$TMUX" ]]; then
+    _wt_rex worktree_new_dependencies "$@"
+    return
   fi
 
   _wt_start dependencies "${1:-}"
