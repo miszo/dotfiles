@@ -1,4 +1,5 @@
-if [[ -z "$TMUX" && $- == *i* ]]; then
+# Rex is its own multiplexer: do not start tmux inside a Rex terminal.
+if [[ -z "$TMUX" && -z "$REX_BLOCK" && $- == *i* ]]; then
   if tmux has-session 2>/dev/null; then
     exec tmux attach-session
   else
