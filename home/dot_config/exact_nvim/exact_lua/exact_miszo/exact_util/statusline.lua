@@ -63,11 +63,13 @@ local group = vim.api.nvim_create_augroup('miszo/statusline', { clear = true })
 
 -- Neovim does not redraw the statusline on a mode change, so entering Visual Line or Visual
 -- Block mode kept showing NORMAL until something else redrew it (lualine did this itself).
+-- Scheduled: a redraw inside ModeChanged moved the cursor one column left in Snacks picker inputs
+-- (typing "test" gave "estt").
 vim.api.nvim_create_autocmd('ModeChanged', {
   group = group,
-  callback = function()
+  callback = vim.schedule_wrap(function()
     vim.cmd.redrawstatus()
-  end,
+  end),
 })
 
 vim.api.nvim_create_autocmd({ 'RecordingEnter', 'RecordingLeave' }, {
