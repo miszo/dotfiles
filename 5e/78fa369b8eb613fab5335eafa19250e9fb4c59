@@ -1,0 +1,21 @@
+home/dot_config/zsh/dot_zsh_functions.zsh.tmpl
+  s_1cc4cf9510d688::t_37b9faeda9c7a6 467-468
+  s_1cc4cf9510d688::t_863c2fd1918170 458-466,469-471,478-482,546-549
+  s_1cc4cf9510d688::t_1fabe8b9349ccd 550
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5e78fa369b8eb613fab5335eafa19250e9fb4c59",
+  "prompts": {},
+  "sessions": {
+    "s_1cc4cf9510d688": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7417e722-cac6-4ad2-8e9b-9d2212ed8221",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+home/dot_config/exact_ghostty/config-tmux.ghostty
+  s_1cc4cf9510d688::t_c9994f0a058075 26
+  s_1cc4cf9510d688::t_e701a001c21fe6 25
+  s_1cc4cf9510d688::t_2ee77365723661 20-21
+  s_1cc4cf9510d688::t_a47f3dca55e4ff 22-24
+home/dot_config/exact_ghostty/config.ghostty
+  s_1cc4cf9510d688::t_7493f946ecf429 34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b70e75afcd5833c4a12df4bba2cd42b09d3df0ec",
+  "prompts": {},
+  "sessions": {
+    "s_1cc4cf9510d688": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7417e722-cac6-4ad2-8e9b-9d2212ed8221",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
