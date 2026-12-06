@@ -438,6 +438,10 @@ local zen = {
   },
 }
 
+if vim.env.TERM_PROGRAM == 'rex' then
+  vim.env.SNACKS_GHOSTTY = '1'
+end
+
 require('snacks').setup({
   bigfile = bigfile,
   dashboard = dashboard,
