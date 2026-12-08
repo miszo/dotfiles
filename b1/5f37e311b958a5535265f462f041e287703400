@@ -1,0 +1,14 @@
+home/dot_config/zsh/dot_zhsenv
+  h_88c8f29a7bb397 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b15f37e311b958a5535265f462f041e287703400",
+  "prompts": {},
+  "humans": {
+    "h_88c8f29a7bb397": {
+      "author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
