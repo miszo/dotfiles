@@ -3,7 +3,8 @@
 
 [tools]
 chezmoi = "latest"
-just = "1.51.0"
-gitleaks = "8.30.1"
-node = "26.13.0"
+just = "latest"
+gitleaks = "latest"
+pre-commit = "latest"
+node = "lts"
 pnpm = "latest"
