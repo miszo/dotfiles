@@ -1,0 +1,19 @@
+home/.chezmoiignore
+  s_04577f3b492bc4::t_a62d8991b2b4a7 119-121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fbae77824c5f8bcc195a72d740a7c8a4e038fe05",
+  "prompts": {},
+  "sessions": {
+    "s_04577f3b492bc4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cae76ae7-d48c-430d-969c-662083749764",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
