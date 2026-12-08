@@ -116,9 +116,8 @@ Support
 {{ end -}}
 
 # Files that apps create at runtime
-# glab writes its own hosts and token here
-.config/glab-cli/config.yml
-.config/glab-cli/config.lock
-.config/glab-cli/recover
+# glab writes its hosts, token and runtime state here; only the aliases are managed
+.config/glab-cli/*
+!.config/glab-cli/aliases.yml
 .config/zed/settings_backup.json
 .config/zed/themes
