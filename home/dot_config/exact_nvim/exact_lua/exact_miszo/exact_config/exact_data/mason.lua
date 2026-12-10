@@ -43,10 +43,12 @@ local linters_ensure_installed = {
 
 ---@type string[]
 local formatters_ensure_installed = {
+  'black',
   'blade-formatter',
   'erb-formatter',
   'gofumpt',
   'goimports',
+  'isort',
   'markdown-toc',
   'php-cs-fixer',
   'prettierd',
@@ -54,11 +56,26 @@ local formatters_ensure_installed = {
   'shfmt',
   'stylua',
 }
+-- Mason installs pint with Composer, which only the non-work machine has (PHP comes from mise there).
+if vim.fn.executable('composer') == 1 then
+  formatters_ensure_installed[#formatters_ensure_installed + 1] = 'pint'
+end
+
+-- Tools gopher.nvim runs (:GoTagAdd, :GoImpl, :GoIfErr, :GoTestAdd). json2go (:GoJson) is not in the
+-- Mason registry; mise installs it (go:olexsmir.xyz/json2go/cmd/json2go).
+---@type string[]
+local go_tools_ensure_installed = {
+  'gomodifytags',
+  'gotests',
+  'iferr',
+  'impl',
+}
 
 ---@type string[]
 local ensure_installed = vim.list_extend({}, lsp_ensure_installed)
 vim.list_extend(ensure_installed, linters_ensure_installed)
 vim.list_extend(ensure_installed, formatters_ensure_installed)
+vim.list_extend(ensure_installed, go_tools_ensure_installed)
 -- Debug adapters (configured by hand in plugins/debug.lua)
 vim.list_extend(ensure_installed, require('miszo.config.data.dap').ensure_installed)
 

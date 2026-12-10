@@ -1,3 +1,8 @@
+-- Remote-plugin providers: no plugin in use needs them; skips their probing and :checkhealth warnings.
+for _, provider in ipairs({ 'node', 'perl', 'python3', 'ruby' }) do
+  vim.g['loaded_' .. provider .. '_provider'] = 0
+end
+
 -- Built-in runtime plugins that are not used.
 for _, plugin in ipairs({
   'netrw',
