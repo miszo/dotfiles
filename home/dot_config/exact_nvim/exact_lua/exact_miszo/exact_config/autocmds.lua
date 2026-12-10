@@ -6,16 +6,6 @@ local function augroup(name, opts)
   return vim.api.nvim_create_augroup('miszo/' .. name, opts)
 end
 
--- Check if we need to reload the file when it changed
-vim.api.nvim_create_autocmd({ 'FocusGained', 'TermClose', 'TermLeave' }, {
-  group = augroup('checktime'),
-  callback = function()
-    if vim.o.buftype ~= 'nofile' then
-      vim.cmd('checktime')
-    end
-  end,
-})
-
 -- restore cursor to file position in previous editing session
 vim.api.nvim_create_autocmd('BufReadPost', {
   group = augroup('restore_cursor_position'),
@@ -90,11 +80,7 @@ vim.api.nvim_create_autocmd('FileType', {
 vim.api.nvim_create_autocmd('TextYankPost', {
   group = augroup('highlight_yank'),
   callback = function()
-    if vim.fn.has('nvim-0.13') == 1 then
-      vim.hl.hl_op()
-    else
-      vim.hl.on_yank()
-    end
+    vim.hl.hl_op()
   end,
 })
 

@@ -30,7 +30,7 @@ local function detect_lsp(buf)
   for _, client in pairs(vim.lsp.get_clients({ bufnr = buf })) do
     local workspace = client.config.workspace_folders
     for _, ws in pairs(workspace or {}) do
-      local p = realpath(vim.uri_to_fname(ws.uri))
+      local p = realpath(vim.uri.to_fname(ws.uri))
       if p and bp:find(p, 1, true) == 1 then
         roots[#roots + 1] = p
       end

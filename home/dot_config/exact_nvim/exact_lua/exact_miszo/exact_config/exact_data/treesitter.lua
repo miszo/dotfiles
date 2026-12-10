@@ -14,7 +14,6 @@ local ensure_installed = {
   'css',
   'dap_repl',
   'dart',
-  'diff',
   'dockerfile',
   'dtd',
   'ecma',

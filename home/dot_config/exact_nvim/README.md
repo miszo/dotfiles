@@ -8,7 +8,7 @@ Personal Neovim configuration built on Neovim's built-in `vim.pack`, native `vim
 
 ## Requirements
 
-+ Neovim 0.12+
++ Neovim 0.13+
 + Git
 + npm and Go for some build steps (tree-sitter CLI, mermaid-cli, quicktype, Go tools)
 + A working shell environment with language runtimes needed by Mason packages
