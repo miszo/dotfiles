@@ -1,0 +1,19 @@
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_config/options.lua
+  s_560feb9c7dad2b::t_2182f518f9d496 136
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b5f3eef30ceaa3efe97633fb082aa8aa7088dbf0",
+  "prompts": {},
+  "sessions": {
+    "s_560feb9c7dad2b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b0419db-28a3-4a3a-a19b-57c9edbff2b6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
