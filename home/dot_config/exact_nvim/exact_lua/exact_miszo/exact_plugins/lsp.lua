@@ -46,6 +46,21 @@ vim.diagnostic.config({
     },
     numhl = { [vim.diagnostic.severity.ERROR] = 'ErrorMsg', [vim.diagnostic.severity.WARN] = 'WarningMsg' },
   },
+  -- vim.diagnostic.status() (statusline): the sign icon and count per severity, most severe first.
+  -- %$Group$ takes only the group's colours, so the statusline background stays.
+  status = {
+    format = function(counts)
+      local icons = vim.diagnostic.config().signs.text
+      local parts = {}
+      for _, name in ipairs({ 'Error', 'Warn', 'Info', 'Hint' }) do
+        local severity = vim.diagnostic.severity[name:upper()]
+        if counts[severity] then
+          parts[#parts + 1] = ('%%$DiagnosticSign%s$%s%d'):format(name, icons[severity], counts[severity])
+        end
+      end
+      return table.concat(parts, ' ')
+    end,
+  },
 })
 
 require('tiny-inline-diagnostic').setup({

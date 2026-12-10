@@ -6,11 +6,8 @@ local M = {}
 local icons = Miszo.config.icons
 
 -- Coloured items: group suffix -> highlight group the foreground comes from
+-- (Diagnostics come from vim.diagnostic.status(), configured in plugins/lsp.lua.)
 local colors = {
-  Error = 'DiagnosticError',
-  Warn = 'DiagnosticWarn',
-  Info = 'DiagnosticInfo',
-  Hint = 'DiagnosticHint',
   Added = 'GitSignsAdd',
   Changed = 'GitSignsChange',
   Removed = 'GitSignsDelete',
@@ -84,20 +81,6 @@ vim.api.nvim_create_autocmd({ 'RecordingEnter', 'RecordingLeave' }, {
 function M.macro_recording()
   local register = vim.fn.reg_recording()
   return register ~= '' and colored(('recording @%s'):format(register), 'Macro') or ''
-end
-
---- Diagnostic counts for the current buffer, coloured by severity.
----@return string
-function M.diagnostics()
-  local counts = vim.diagnostic.count(0)
-  local parts = {}
-  for _, s in ipairs({ { 'ERROR', 'Error' }, { 'WARN', 'Warn' }, { 'INFO', 'Info' }, { 'HINT', 'Hint' } }) do
-    local n = counts[vim.diagnostic.severity[s[1]]]
-    if n and n > 0 then
-      parts[#parts + 1] = colored(icons.diagnostics[s[2]] .. n, s[2])
-    end
-  end
-  return table.concat(parts, ' ')
 end
 
 --- Git diff counts from gitsigns, coloured.

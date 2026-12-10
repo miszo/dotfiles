@@ -680,7 +680,7 @@ MiniStatusline.setup({
         { hl = mode_hl, strings = { mode:upper() } },
         { hl = statusline.sub_hl(mode_hl), strings = { MiniStatusline.section_git({ trunc_width = 40 }) } },
         '%<',
-        { hl = 'MiniStatuslineFilename', strings = { statusline.diagnostics(), statusline.pretty_path() } },
+        { hl = 'MiniStatuslineFilename', strings = { vim.diagnostic.status(), statusline.pretty_path() } },
         '%=',
         {
           hl = 'MiniStatuslineFilename',
