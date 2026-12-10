@@ -12,7 +12,6 @@ local ensure_installed = {
   'cmake',
   'cpp',
   'css',
-  'dap_repl',
   'dart',
   'dockerfile',
   'dtd',

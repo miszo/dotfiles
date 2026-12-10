@@ -18,7 +18,6 @@ vim.pack.add({
   gh('nvim-treesitter/nvim-treesitter-context'),
   gh('windwp/nvim-ts-autotag'),
   gh('RRethy/nvim-treesitter-endwise'),
-  gh('LiadOz/nvim-dap-repl-highlights'),
   gh('Wansmer/treesj'),
   gh('alker0/chezmoi.vim'),
   -- LSP

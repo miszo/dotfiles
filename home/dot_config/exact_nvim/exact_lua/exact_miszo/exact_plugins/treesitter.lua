@@ -46,9 +46,6 @@ vim.api.nvim_create_autocmd('User', {
   end,
 })
 
--- Registers the dap_repl parser; has to run before nvim-treesitter setup.
-require('nvim-dap-repl-highlights').setup()
-
 local TS = require('nvim-treesitter')
 TS.setup({})
 Miszo.util.treesitter.get_installed(true)
