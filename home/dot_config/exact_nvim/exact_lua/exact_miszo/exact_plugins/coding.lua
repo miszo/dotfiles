@@ -62,7 +62,8 @@ Miszo.util.mini.ai_whichkey(ai_opts)
 
 -- yanky: yank history and better put
 require('yanky').setup({
-  highlight = { timer = 150 },
+  -- Yanks are highlighted by the TextYankPost autocmd (config/autocmds.lua)
+  highlight = { on_yank = false, timer = 150 },
 })
 --stylua: ignore start
 set_keys({
