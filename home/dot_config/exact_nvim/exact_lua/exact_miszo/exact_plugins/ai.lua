@@ -11,6 +11,9 @@ end
 
 -- Inline suggestions: Neovim's native LSP inline completion with the Copilot language server
 -- (lsp/copilot.lua, installed by Mason). sidekick reads the same client for NES and status.
+-- Register the config by name: sidekick's health check looks for it in vim.lsp.config._configs,
+-- which holds only configs passed to vim.lsp.config(), not ones read from lsp/*.lua.
+vim.lsp.config('copilot', {})
 vim.lsp.inline_completion.enable()
 vim.keymap.set('i', '<M-]>', function()
   vim.lsp.inline_completion.select({ count = 1 })
