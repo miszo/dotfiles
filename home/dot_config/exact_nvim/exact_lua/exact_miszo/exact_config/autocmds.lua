@@ -111,6 +111,19 @@ vim.api.nvim_create_autocmd('BufRead', {
   end,
 })
 
+-- 'scrolloffpad' only in file buffers. In 0.13.0 it resets the view's topfill to 0, which hides
+-- virtual lines above the first line (grug-far's input labels restore topfill with winrestview).
+vim.api.nvim_create_autocmd({ 'FileType', 'BufWinEnter' }, {
+  group = augroup('scrolloffpad_files_only'),
+  callback = function(args)
+    if vim.bo[args.buf].buftype ~= '' then
+      for _, win in ipairs(vim.fn.win_findbuf(args.buf)) do
+        vim.wo[win][0].scrolloffpad = 0
+      end
+    end
+  end,
+})
+
 -- Pin panel windows, so :only (<C-w>o) and :fclose leave them open. Set on BufWinEnter too:
 -- some plugins set the filetype before the buffer is shown in its window.
 vim.api.nvim_create_autocmd({ 'FileType', 'BufWinEnter' }, {
