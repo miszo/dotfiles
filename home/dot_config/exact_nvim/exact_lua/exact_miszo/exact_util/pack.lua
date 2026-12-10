@@ -3,6 +3,8 @@
 -- States:
 --   active    declared in vim.pack.add and loaded in this session
 --   orphaned  installed, but no longer declared (safe to delete)
+-- Pending updates are shown after M.check() fetches them; listing them on every open would cost
+-- about 2 s (vim.pack.get with info = true).
 -- vim.pack tracks every directory in its pack dir itself: an unknown git checkout shows up as
 -- orphaned, and a directory that is not a git repository makes vim.pack.add fail at startup.
 local M = {}
@@ -12,9 +14,14 @@ local M = {}
 ---@field state 'active'|'orphaned'
 ---@field path string
 ---@field rev? string
+---@field rev_to? string revision of a pending update, after M.check()
 ---@field version? string
 ---@field src? string
 ---@field spec vim.pack.Spec
+
+-- Plugin name -> revision of its pending update. Filled by M.check().
+---@type table<string, string>
+local pending = {}
 
 local state_icons = {
   active = { '●', 'DiagnosticOk' },
@@ -45,7 +52,7 @@ local function names_of(items, state)
   return names
 end
 
---- Orphaned plugins first, then by name.
+--- Orphaned plugins first, then plugins with a pending update, then by name.
 ---@return miszo.pack.Item[]
 function M.items()
   local items = {} ---@type miszo.pack.Item[]
@@ -59,6 +66,7 @@ function M.items()
       state = plugin.active and 'active' or 'orphaned',
       path = plugin.path,
       rev = plugin.rev,
+      rev_to = plugin.active and pending[name] or nil,
       version = version and tostring(version) or nil,
       src = plugin.spec.src,
       spec = plugin.spec,
@@ -68,6 +76,9 @@ function M.items()
   table.sort(items, function(a, b)
     if a.state ~= b.state then
       return a.state == 'orphaned'
+    end
+    if (a.rev_to == nil) ~= (b.rev_to == nil) then
+      return a.rev_to ~= nil
     end
     return a.name < b.name
   end)
@@ -92,6 +103,21 @@ local function confirm(prompt)
   return vim.fn.confirm(prompt, '&Yes\n&No', 2) == 1
 end
 
+--- Fetch updates for all plugins and remember which declared plugins have one. Blocks while git
+--- fetches.
+---@return integer count plugins with a pending update
+function M.check()
+  pending = {}
+  local count = 0
+  for _, plugin in ipairs(vim.pack.get(nil, { info = true, offline = false })) do
+    if plugin.active and plugin.rev_to and plugin.rev_to ~= plugin.rev then
+      pending[plugin.spec.name] = plugin.rev_to
+      count = count + 1
+    end
+  end
+  return count
+end
+
 --- Update plugins (all when `names` is nil). vim.pack shows a confirmation tab: :w applies, q cancels.
 ---@param names? string[]
 function M.update(names)
@@ -99,6 +125,8 @@ function M.update(names)
     vim.notify('No declared plugins selected; orphaned plugins are not updated.', vim.log.levels.WARN)
     return
   end
+  -- The confirmation tab may apply any of them; check again for an accurate list.
+  pending = {}
   vim.pack.update(names)
 end
 
@@ -189,6 +217,9 @@ local function info_lines(item)
   if item.rev then
     lines[#lines + 1] = '- Revision: `' .. item.rev .. '`'
   end
+  if item.rev_to then
+    lines[#lines + 1] = '- Pending update: `' .. item.rev_to .. '`'
+  end
   return lines
 end
 
@@ -208,12 +239,16 @@ function M.picker()
     format = function(item)
       local icon = state_icons[item.state]
       local detail = item.state == 'orphaned' and item.state or item.version or ''
-      return {
+      local ret = {
         { icon[1] .. ' ', icon[2] },
         { ('%-36s'):format(item.name), 'SnacksPickerFile' },
         { ('%-10s'):format(detail), item.state == 'active' and 'Comment' or icon[2] },
         { (item.rev or ''):sub(1, 7), 'Comment' },
       }
+      if item.rev_to then
+        ret[#ret + 1] = { ' → ' .. item.rev_to:sub(1, 7), 'DiagnosticInfo' }
+      end
+      return ret
     end,
     preview = function(ctx)
       if ctx.item.file then
@@ -234,6 +269,13 @@ function M.picker()
         local names = names_of(selected(picker), 'active')
         picker:close()
         M.update(names)
+      end,
+      pack_check = function(picker)
+        vim.notify('Checking for plugin updates…')
+        vim.cmd.redraw()
+        local count = M.check()
+        vim.notify(count == 0 and 'All plugins are up to date.' or ('%d plugin(s) have updates.'):format(count))
+        picker:refresh()
       end,
       pack_update_all = function(picker)
         picker:close()
@@ -264,6 +306,7 @@ function M.picker()
         keys = {
           ['<a-u>'] = { 'pack_update', mode = { 'n', 'i' }, desc = 'Update selected' },
           ['<a-U>'] = { 'pack_update_all', mode = { 'n', 'i' }, desc = 'Update all' },
+          ['<a-n>'] = { 'pack_check', mode = { 'n', 'i' }, desc = 'Check for updates' },
           ['<a-x>'] = { 'pack_delete', mode = { 'n', 'i' }, desc = 'Remove selected' },
           ['<a-c>'] = { 'pack_clean', mode = { 'n', 'i' }, desc = 'Remove orphaned' },
           ['<a-R>'] = { 'pack_reinstall', mode = { 'n', 'i' }, desc = 'Reinstall selected' },

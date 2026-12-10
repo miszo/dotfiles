@@ -133,6 +133,7 @@ vim.o.mouse = 'a' -- Enable mouse support in all modes
 vim.o.pumblend = 10 -- Make popup menu slightly transparent
 vim.o.pumheight = 10 -- Limit popup menu height
 vim.o.scrolloff = 20 -- Keep 20 lines visible above/below cursor-
+vim.o.scrolloffpad = 1 -- Keep the scrolloff margin at the end of the file too
 vim.opt.sessionoptions = { 'buffers', 'curdir', 'tabpages', 'winsize', 'help', 'globals', 'skiprtp', 'folds' } -- Options to save in session files
 vim.o.shiftround = true -- Round indent to multiple of 'shiftwidth'
 vim.o.shiftwidth = 2 -- Number of spaces for each indentation level
