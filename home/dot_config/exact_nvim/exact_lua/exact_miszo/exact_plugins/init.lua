@@ -85,7 +85,6 @@ vim.pack.add({
   gh('kristijanhusak/vim-dadbod-completion'),
   gh('kristijanhusak/vim-dadbod-ui'),
   gh('miszo/package-info.nvim'),
-  gh('mrjones2014/op.nvim'),
   -- Libraries
   gh('nvim-lua/plenary.nvim'),
   gh('MunifTanjim/nui.nvim'),

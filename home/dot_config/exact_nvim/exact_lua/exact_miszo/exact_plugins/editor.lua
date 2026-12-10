@@ -531,6 +531,3 @@ local ghostty_vimfiles = '/Applications/Ghostty.app/Contents/Resources/vim/vimfi
 if vim.uv.fs_stat(ghostty_vimfiles) then
   vim.opt.rtp:append(ghostty_vimfiles)
 end
-
--- 1Password (op.nvim). Its build hook runs `make install`.
-require('op').setup()

@@ -58,9 +58,6 @@ local hooks = {
       run({ 'go', 'install', 'github.com/lotusirous/gostdsym/stdsym@latest' }, data.spec.name)
     end
   end,
-  ['op.nvim'] = function(data)
-    run({ 'make', '-C', data.path, 'install' }, data.spec.name)
-  end,
   ['nvim-quicktype'] = function(data)
     if vim.fn.executable('npm') == 1 then
       run({ 'npm', 'install', '-g', 'quicktype' }, data.spec.name)
