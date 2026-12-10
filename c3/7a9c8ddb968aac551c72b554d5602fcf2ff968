@@ -1,0 +1,23 @@
+home/dot_config/exact_nvim/exact_lsp/docker_compose_language_service.lua
+  s_560feb9c7dad2b::t_5d9444e5c64e41 4-12
+home/dot_config/exact_nvim/exact_lsp/yamlls.lua
+  s_560feb9c7dad2b::t_5d9444e5c64e41 13
+home/dot_config/exact_nvim/exact_lsp/marksman.lua
+  s_560feb9c7dad2b::t_5d9444e5c64e41 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c37a9c8ddb968aac551c72b554d5602fcf2ff968",
+  "prompts": {},
+  "sessions": {
+    "s_560feb9c7dad2b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b0419db-28a3-4a3a-a19b-57c9edbff2b6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
