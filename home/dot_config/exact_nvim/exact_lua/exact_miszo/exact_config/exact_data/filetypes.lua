@@ -25,6 +25,18 @@ local filetypes_to_close_with_q = {
   'snacks_dashboard',
 }
 
+-- Panel windows that :only (<C-w>o) and :fclose leave open ('winpinned').
+local filetypes_to_pin = {
+  'dap-repl',
+  'dapui_breakpoints',
+  'dapui_console',
+  'dapui_scopes',
+  'dapui_stacks',
+  'dapui_watches',
+  'neotest-summary',
+  'sidekick_terminal',
+}
+
 local filetypes_to_skip_line_numbering = {
   'mason',
   'snacks_picker_input',
@@ -50,6 +62,7 @@ local buftypes_excluded_from_line_numbering = {
 local M = {
   filetypes = {
     to_close_with_q = filetypes_to_close_with_q,
+    to_pin = filetypes_to_pin,
     excluded_from_cursorline = filetypes_excluded_from_cursorline,
     excluded_from_line_numbering = filetypes_excluded_from_line_numbering,
     excluded_from_smartcolumn = filetypes_excluded_from_smartcolumn,

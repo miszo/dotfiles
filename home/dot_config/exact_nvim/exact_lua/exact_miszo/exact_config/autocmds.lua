@@ -111,6 +111,19 @@ vim.api.nvim_create_autocmd('BufRead', {
   end,
 })
 
+-- Pin panel windows, so :only (<C-w>o) and :fclose leave them open. Set on BufWinEnter too:
+-- some plugins set the filetype before the buffer is shown in its window.
+vim.api.nvim_create_autocmd({ 'FileType', 'BufWinEnter' }, {
+  group = augroup('pin_panels'),
+  callback = function(args)
+    if vim.tbl_contains(Miszo.config.filetypes.to_pin, vim.bo[args.buf].filetype) then
+      for _, win in ipairs(vim.fn.win_findbuf(args.buf)) do
+        vim.wo[win].winpinned = true
+      end
+    end
+  end,
+})
+
 -- close some filetypes with <q>
 vim.api.nvim_create_autocmd('FileType', {
   group = augroup('close_with_q'),
