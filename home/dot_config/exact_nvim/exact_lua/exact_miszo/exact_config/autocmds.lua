@@ -429,6 +429,8 @@ vim.api.nvim_create_autocmd('LspAttach', {
       if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_foldingRange) then
         local win = vim.api.nvim_get_current_win()
         vim.wo[win][0].foldexpr = 'v:lua.vim.lsp.foldexpr()'
+        -- The server's collapsedText (or the first line), highlighted by treesitter
+        vim.wo[win][0].foldtext = 'v:lua.vim.lsp.foldtext()'
       end
 
       -- workaround for gopls not supporting semanticTokensProvider
