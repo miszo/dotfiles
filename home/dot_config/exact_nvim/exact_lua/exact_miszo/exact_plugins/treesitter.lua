@@ -66,7 +66,10 @@ if vim.fn.executable('tree-sitter') == 1 then
     end)
   end
 else
-  vim.notify('tree-sitter CLI not found; skipping parser installation', vim.log.levels.WARN)
+  vim.notify(
+    'tree-sitter CLI not found; skipping parser installation, please run the `brew install tree-sitter-cli` to install it.',
+    vim.log.levels.WARN
+  )
 end
 
 -- Highlighting, indents and folds for every filetype with an installed parser.
