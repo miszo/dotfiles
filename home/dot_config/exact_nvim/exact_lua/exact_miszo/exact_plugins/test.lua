@@ -5,6 +5,9 @@
 --   node:test: *.test/*.spec file (also .mjs, .cjs, .mts, .cts) that imports node:test
 --   bun:       a bun lockfile or bunfig.toml above the file
 --   golang:    inside a go.mod or go.work (skips neotest-golang's recursive go.mod scan)
+--   busted:    *_spec.lua under a .busted file or a project-local lua_modules (luarocks) tree
+--   mini.test: test_*.lua or *_spec.lua in tests/, next to a tests/minimal_init.lua that sets up
+--              mini.test or a lazy.nvim tests/minit.lua (local adapter, lua/local_plugins)
 --   rspec, zig: their own file and root detection
 -- This works for any project in the session. neotest is set up on the first <leader>t* keypress.
 
@@ -122,6 +125,25 @@ local function setup_bun_adapter(adapter)
   return adapter
 end
 
+-- neotest-busted's root markers include .git and stylua.toml, and its file check is name-based,
+-- so on its own it would claim every *_spec.lua, including mini.test specs. Require a busted
+-- project marker instead. local_luarocks_only = false also finds busted in ~/.luarocks.
+local busted_markers = { '.busted', 'lua_modules' }
+
+local function setup_busted_adapter(adapter)
+  adapter = adapter({ local_luarocks_only = false })
+  local matches_test_file_name = adapter.is_test_file
+
+  adapter.root = function(dir)
+    return Miszo.util.root.find_path(dir, busted_markers)
+  end
+  adapter.is_test_file = function(file_path)
+    return matches_test_file_name(file_path) and Miszo.util.root.find_path(file_path, busted_markers) ~= nil
+  end
+
+  return adapter
+end
+
 local function parse_tsx_positions_in_main_process()
   local treesitter = require('neotest.lib').treesitter
   local original_parse_positions = treesitter.parse_positions
@@ -150,6 +172,8 @@ local function setup_neotest()
     adapters = {
       ['neotest-rspec'] = {},
       ['neotest-zig'] = {},
+      ['neotest-busted'] = setup_busted_adapter,
+      ['local_plugins.neotest-mini-test'] = {},
       ['neotest-golang'] = setup_golang_adapter,
       ['neotest-vitest'] = { vitestConfigFile = find_vitest_config },
       ['neotest-bun'] = setup_bun_adapter,

@@ -35,7 +35,7 @@ On the first start, `vim.pack` installs every plugin declared in `lua/miszo/plug
 + `lua/miszo/plugins/build.lua` runs build steps from a `PackChanged` autocmd.
 + `lua/miszo/util/` contains shared helpers exposed through `Miszo.util`.
 + `lsp/` contains native Neovim LSP server configs.
-+ `lua/local_plugins/` contains local plugins (`yank-filepath`).
++ `lua/local_plugins/` contains local plugins (`yank-filepath`, and `neotest-mini-test`, a neotest adapter for mini.test projects).
 + `scripts/` contains maintenance scripts.
 
 ## Plugin Management

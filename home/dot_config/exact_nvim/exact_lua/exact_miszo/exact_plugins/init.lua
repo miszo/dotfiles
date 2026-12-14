@@ -69,6 +69,7 @@ vim.pack.add({
   gh('fredrikaverpil/neotest-golang'),
   gh('olimorris/neotest-rspec'),
   gh('lawrence-laz/neotest-zig'),
+  gh('MisanthropicBit/neotest-busted'),
   -- Languages and tools
   gh('olexsmir/gopher.nvim'),
   { src = gh('fredrikaverpil/godoc.nvim'), version = vim.version.range('*') },
