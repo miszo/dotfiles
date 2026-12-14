@@ -1,0 +1,31 @@
+home/dot_config/exact_nvim/exact_lua/exact_local_plugins/exact_neotest-mini-test/runner.lua
+  s_92e65b4c0ff434::t_6ba2a7c71bd097 1-94
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/init.lua
+  s_92e65b4c0ff434::t_1f40f9484fa004 72
+home/dot_config/exact_nvim/exact_lua/exact_local_plugins/exact_neotest-mini-test/init.lua
+  s_92e65b4c0ff434::t_d9defa608dbc52 41-42,45
+  s_92e65b4c0ff434::t_9bdc68bdd4f581 1-40,43-44,46-230,232-390
+  s_92e65b4c0ff434::t_be05e11ca863db 231
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/test.lua
+  s_92e65b4c0ff434::t_53f5d096e3f7d8 128-146
+  s_92e65b4c0ff434::t_5a6269da774173 175-176
+  s_92e65b4c0ff434::t_0cab5f7e168099 8-10
+home/dot_config/exact_nvim/README.md
+  s_92e65b4c0ff434::t_12dae55ca0d096 38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2d0c2ae07329a4ec06c87ba645153f2a14392631",
+  "prompts": {},
+  "sessions": {
+    "s_92e65b4c0ff434": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e6f37d87-9601-43cb-b349-6587296b72ff",
+        "model": "unknown"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
