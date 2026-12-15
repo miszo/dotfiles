@@ -553,6 +553,7 @@ local snacks_keys = {
         notify = false,
         what = 'permalink',
         open = function(url)
+          url = Miszo.util['local'].normalize_git_url(url)
           vim.fn.setreg('+', url)
           vim.notify(url, vim.log.levels.INFO, { title = 'Git URL copied' })
         end,
