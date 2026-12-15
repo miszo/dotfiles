@@ -46,6 +46,7 @@ README.md
 .zsh_sessions
 
 # Neovim lock files
+.config/nvim/lua/miszo/plugins/local.lua
 .config/nvim/nvim-pack-lock.json
 
 # Yazi plugins

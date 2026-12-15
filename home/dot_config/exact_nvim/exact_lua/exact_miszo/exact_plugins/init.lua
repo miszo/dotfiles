@@ -91,6 +91,10 @@ vim.pack.add({
   gh('MunifTanjim/nui.nvim'),
 }, { confirm = false })
 
+if #vim.api.nvim_get_runtime_file('lua/miszo/plugins/local.lua', false) > 0 then
+  require('miszo.plugins.local')
+end
+
 require('miszo.plugins.ui')
 require('miszo.plugins.treesitter')
 require('miszo.plugins.lsp')
