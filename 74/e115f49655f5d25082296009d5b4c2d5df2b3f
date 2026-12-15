@@ -1,0 +1,16 @@
+home/.chezmoiignore
+  h_88c8f29a7bb397 49
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/init.lua
+  h_88c8f29a7bb397 94-97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "74e115f49655f5d25082296009d5b4c2d5df2b3f",
+  "prompts": {},
+  "humans": {
+    "h_88c8f29a7bb397": {
+      "author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
