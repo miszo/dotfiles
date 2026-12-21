@@ -7,6 +7,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/Seb-GRAF/StableBar/v0.23.0/stablebar.schema.json",
   "theme": { "id": "catppuccin" },
+  "includes": ["catppuccin.json"],
   "bar": {
     "hideMenuBar": true, "keepWindowsClear": true, "popupTransition": "zoom",
     "motion": "snappy", "offset": 0, "keepNotificationsClear": true
@@ -50,15 +51,48 @@
     {
       "id": "calendar", "type": "script", "position": "right",
       "command": "node \"$CONFIG_DIR/scripts/calendar.mjs\"",
+      "popup": {
+        "style": { "width": 410 },
+        "layout": { "type": "column", "children": [
+          { "type": "field", "field": "empty", "hideWhenEmpty": "empty" },
+          { "type": "list", "source": "events", "row": {
+            "type": "column", "children": [
+              { "type": "divider", "showWhen": { "field": "divider", "equals": "yes" } },
+              { "type": "field", "field": "heading", "hideWhenEmpty": "heading", "style": { "fontWeight": "semibold" } },
+              { "type": "row", "children": [
+                { "type": "column", "style": { "width": 50, "spacing": 2 }, "children": [
+                  { "type": "field", "field": "from" },
+                  { "type": "field", "field": "until", "hideWhenEmpty": "until", "role": "secondary", "style": { "fontSize": 11 } }
+                ] },
+                { "type": "image", "source": "dot", "style": { "width": 8, "height": 8 } },
+                { "type": "field", "field": "name", "alignment": "leading", "wrap": true, "hideWhen": { "field": "status", "equals": "live" }, "style": { "fontSize": 13 } },
+                { "type": "field", "field": "name", "alignment": "leading", "wrap": true, "showWhen": { "field": "status", "equals": "live" }, "style": { "fontSize": 13, "fontWeight": "bold", "foreground": "@token.green" } },
+                { "type": "text", "text": "Join", "alignment": "center", "hideWhenEmpty": "video", "openField": "video", "showWhen": { "field": "status", "equals": "past" }, "style": { "width": 48, "background": "@token.surface", "foreground": "@token.textMuted", "cornerRadius": 8, "paddingHorizontal": 6, "paddingVertical": 2 } },
+                { "type": "text", "text": "Join", "alignment": "center", "hideWhenEmpty": "video", "openField": "video", "showWhen": { "field": "status", "equals": "future" }, "style": { "width": 48, "background": "@token.accent", "foreground": "@token.surface", "cornerRadius": 8, "paddingHorizontal": 6, "paddingVertical": 2 } },
+                { "type": "text", "text": "Join", "alignment": "center", "hideWhenEmpty": "video", "openField": "video", "showWhen": { "field": "status", "equals": "live" }, "style": { "width": 48, "background": "@token.green", "foreground": "@token.base", "cornerRadius": 8, "paddingHorizontal": 6, "paddingVertical": 2 } }
+              ] }
+            ]
+          } },
+          { "type": "divider" },
+          { "type": "list", "source": "clocks", "orientation": "horizontal", "style": { "spacing": 6 }, "row": {
+            "type": "column", "alignment": "center",
+            "style": { "width": 70, "background": "@token.surface", "cornerRadius": 12, "paddingVertical": 7, "spacing": 5 },
+            "children": [
+              { "type": "field", "field": "city", "alignment": "center", "style": { "fontSize": 10, "fontWeight": "semibold" } },
+              { "type": "field", "field": "time", "alignment": "center", "style": { "fontSize": 19, "fontWeight": "bold" } },
+              { "type": "field", "field": "date", "alignment": "center", "style": { "fontSize": 9, "foreground": "@token.textMuted" } }
+            ]
+          } }
+        ] }
+      },
       "interval": 60, "events": ["wake"],
       "layout": {
         "type": "row", "style": { "spacing": 6 },
-        "hideWhen": { "field": "phase", "equals": "none" },
         "children": [
           { "type": "symbol", "name": "calendar", "hideWhen": { "field": "phase", "equals": "live" } },
           {
             "type": "symbol", "name": "circle.fill", "showWhen": { "field": "phase", "equals": "live" },
-            "style": { "foreground": { "dark": "#30d158", "light": "#28a745" }, "iconSize": 7 }
+            "style": { "foreground": "@token.green", "iconSize": 7 }
           },
           { "type": "field", "field": "title", "hideWhenEmpty": "title", "style": { "maxWidth": 170 } },
           { "type": "field", "field": "start", "role": "secondary", "showWhen": { "field": "phase", "equals": "later" } },
@@ -78,9 +112,17 @@
           },
           {
             "type": "text", "text": "Join", "hideWhenEmpty": "link", "openField": "link",
-            "hideWhen": { "field": "phase", "equals": "later" },
+            "showWhen": [{ "field": "phase", "equals": "soon" }, { "field": "phase", "equals": "now" }],
             "style": {
-              "background": { "dark": "#30d15847", "light": "#34c75938" },
+              "background": "@token.accent", "foreground": "@token.surface",
+              "cornerRadius": 8, "fontWeight": "semibold", "paddingHorizontal": 8, "paddingVertical": 2
+            }
+          },
+          {
+            "type": "text", "text": "Join", "hideWhenEmpty": "link", "openField": "link",
+            "showWhen": { "field": "phase", "equals": "live" },
+            "style": {
+              "background": "@token.green", "foreground": "@token.base",
               "cornerRadius": 8, "fontWeight": "semibold", "paddingHorizontal": 8, "paddingVertical": 2
             }
           }

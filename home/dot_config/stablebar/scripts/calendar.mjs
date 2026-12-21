@@ -56,37 +56,91 @@ export function deduplicateEvents(events) {
   })
 }
 
+function time(timestamp) {
+  return new Date(timestamp).toTimeString().slice(0, 5)
+}
+
+function barEvent(events, now, profile) {
+  if (profile === 'private') {
+    return events.find((item) => !item.allDay) ?? events[0]
+  }
+  return events.find((item) => !item.allDay && (item.start <= now || videoLink(item)))
+}
+
+function worldClocks(now) {
+  const cities = [
+    ['Los Angeles', 'America/Los_Angeles'],
+    ['Denver', 'America/Denver'],
+    ['São Paulo', 'America/Sao_Paulo'],
+    ['London', 'Europe/London'],
+    ['Warsaw', 'Europe/Warsaw'],
+  ]
+  const instant = new Date(now)
+  return cities.map(([city, timeZone]) => {
+    const weekday = instant.toLocaleDateString('en-US', { timeZone, weekday: 'short' })
+    const date = instant.toLocaleDateString('en-US', {
+      timeZone,
+      month: '2-digit',
+      day: '2-digit',
+      year: '2-digit',
+    })
+    return {
+      city,
+      time: instant.toLocaleTimeString('en-GB', { timeZone, hour: '2-digit', minute: '2-digit' }),
+      date: `${weekday} ${date}`,
+    }
+  })
+}
+
 export function meeting(events, now = Date.now(), profile = 'work') {
+  const today = new Date(now).setHours(0, 0, 0, 0)
   const midnight = new Date(now).setHours(24, 0, 0, 0)
-  let allDay
-  for (const event of deduplicateEvents(events).sort((a, b) => a.start - b.start)) {
-    if (event.end <= now || event.start >= midnight) {
-      continue
-    }
-    if (event.allDay) {
-      allDay ??= event
-      continue
-    }
-    const link = videoLink(event)
-    if (!link && profile !== 'private') {
-      continue
-    }
+  const tomorrowEnd = new Date(now).setHours(48, 0, 0, 0)
+  const schedule = deduplicateEvents(events ?? [])
+    .filter((event) => event.end > today && event.start < tomorrowEnd)
+    .sort((a, b) => a.start - b.start)
+  const agenda = schedule.filter((event) => event.start < midnight)
+  const tomorrow = barEvent(
+    schedule.filter((item) => item.start >= midnight),
+    now,
+    profile,
+  )
+  const heading = new Date(now).toLocaleDateString('en-GB', {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+  })
+  const popup = tomorrow ? [...agenda, tomorrow] : agenda
+  const rows = popup.map((event, index) => ({
+    divider: event === tomorrow && index > 0 ? 'yes' : '',
+    heading: event === tomorrow ? 'Tomorrow' : index === 0 ? heading : '',
+    name: event.title,
+    from: event.allDay ? 'All day' : time(event.start),
+    until: event.allDay ? '' : time(event.end),
+    dot: event.dot,
+    status: event.end <= now ? 'past' : !event.allDay && event.start <= now ? 'live' : 'future',
+    video: videoLink(event) ?? '',
+  }))
+  const remaining = agenda.filter((item) => item.end > now)
+  const event = barEvent(remaining, now, profile) ?? tomorrow
+  const empty = events === null ? 'Calendar access required' : 'No more events'
+  const title = event?.title ?? empty
+  const fields = {
+    title,
+    phase: events === null ? 'permission' : 'later',
+    start: event ? (event.allDay ? 'All day' : time(event.start)) : '',
+    empty: rows.length ? '' : empty,
+  }
+  if (event && event.start >= midnight) {
+    fields.start = `Tomorrow ${fields.start}`
+  } else if (event && !event.allDay && event.start <= now + 600000) {
     const live = event.start <= now
     const minutes = Math.ceil(((live ? event.end : event.start) - now) / 60000)
-    const phase = live ? 'live' : minutes <= 1 ? 'now' : minutes <= 10 ? 'soon' : 'later'
-    const start = new Date(event.start).toTimeString().slice(0, 5)
-    return {
-      text: event.title,
-      fields: { title: event.title, start, phase, minutes: String(minutes), link },
-    }
+    fields.phase = live ? 'live' : minutes <= 1 ? 'now' : 'soon'
+    fields.minutes = String(minutes)
+    fields.link = videoLink(event)
   }
-  if (profile === 'private' && allDay) {
-    return {
-      text: allDay.title,
-      fields: { title: allDay.title, phase: 'later', start: 'All day' },
-    }
-  }
-  return { text: '', fields: { phase: 'none' } }
+  return { text: title, fields, lists: { events: rows, clocks: worldClocks(now) } }
 }
 
 if (import.meta.main) {
@@ -97,14 +151,5 @@ if (import.meta.main) {
       { encoding: 'utf8', timeout: 8000 },
     ),
   )
-  console.log(
-    JSON.stringify(
-      events === null
-        ? {
-            text: 'Calendar access required',
-            fields: { phase: 'permission', title: 'Calendar access required' },
-          }
-        : meeting(events, Date.now(), process.env.STABLEBAR_CALENDAR_PROFILE),
-    ),
-  )
+  console.log(JSON.stringify(meeting(events, Date.now(), process.env.STABLEBAR_CALENDAR_PROFILE)))
 }
