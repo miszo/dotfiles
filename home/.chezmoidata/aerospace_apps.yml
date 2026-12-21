@@ -32,7 +32,7 @@ aerospace_apps:
     - 'com.apple.Music'
     - 'com.apple.podcasts'
     - 'com.apple.reminders'
-    - 'com.stonerl.Thaw'
+    - 'org.stablebar.app'
     - 'com.1password.1password'
     - 'dev.kdrag0n.MacVirt'
     - 'org.languagetool.desktop'

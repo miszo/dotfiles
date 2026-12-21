@@ -5,3 +5,11 @@ repos:
       - id: gitleaks-system
         entry: mise exec -- gitleaks git --pre-commit --redact --staged --verbose
         pass_filenames: false
+  - repo: local
+    hooks:
+      - id: stablebar-fix
+        name: Fix StableBar lint and formatting
+        entry: mise exec -- just stablebar-fix
+        language: system
+        files: '^(home/dot_config/stablebar/scripts/.*\.m?js|tests/stablebar\.test\.mjs|\.ox(lint|fmt)rc\.json)$'
+        pass_filenames: false

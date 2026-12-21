@@ -2,6 +2,17 @@
 default:
     @just --list
 
+stablebar_files := "home/dot_config/stablebar/scripts tests/stablebar.test.mjs"
+
+stablebar-check:
+    oxlint {{stablebar_files}}
+    oxfmt --check {{stablebar_files}}
+    node --test tests/stablebar.test.mjs
+
+stablebar-fix:
+    oxlint --fix {{stablebar_files}}
+    oxfmt --write {{stablebar_files}}
+
 # Bootstrap dependencies
 bootstrap:
     @printf "Bootstrapping dependencies...\n"

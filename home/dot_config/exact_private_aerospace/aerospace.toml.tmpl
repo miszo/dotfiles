@@ -70,7 +70,8 @@ inner.horizontal = 8
 inner.vertical = 8
 outer.left = 8
 outer.bottom = 8
-outer.top = 8
+# Built-in monitor has a notch and have the 32px "safe area" at the top, so we need to add extra 16px gap for it
+outer.top = [{ monitor.'Built-in Retina Display' = 16 }, 48]
 outer.right = 8
 
 [workspace-to-monitor-force-assignment]
@@ -208,80 +209,83 @@ alt-shift-j = ['join-with down', 'mode main']
 alt-shift-k = ['join-with up', 'mode main']
 alt-shift-l = ['join-with right', 'mode main']
 
+{{- $apps := deepCopy .aerospace_apps }}
+{{- if .computer.isWork }}
+  {{- $work := onepasswordRead "op://Employee/work_apps/notesPlain" .op.work.accountCode | fromYaml }}
+  {{- $extra := set $work.aerospace.workspaces "floating" $work.aerospace.floating }}
+  {{- range $key, $ids := $extra }}
+    {{- if not (hasKey $apps $key) }}{{ fail (printf "Unknown AeroSpace app group: %s" $key) }}{{ end }}
+    {{- range $ids }}
+      {{- if not (regexMatch `^[A-Za-z0-9._-]+$` .) }}{{ fail "Invalid work app bundle ID" }}{{ end }}
+    {{- end }}
+    {{- $_ := set $apps $key (concat (index $apps $key) $ids | uniq) }}
+  {{- end }}
+{{- end }}
 # floating windows for apps
-{{ range .aerospace_apps.floating }}
+{{ range $apps.floating }}
 [[on-window-detected]]
 if = {{ printf "test %%{app-bundle-id} = %s" . | squote }}
 run = 'layout floating'
 {{ end }}
-{{- if .computer.isWork }}
-[[on-window-detected]]
-if = {{ printf "test %%{app-bundle-id} = %s" .selfService.appId | squote }}
-run = 'layout floating'
-
-[[on-window-detected]]
-if = {{ printf "test %%{app-bundle-id} = %s" .authService.appId | squote }}
-run = 'layout floating'
-{{- end }}
 
 # assign apps to workspace_1
-{{ range .aerospace_apps.workspace_1 }}
+{{ range $apps.workspace_1 }}
 [[on-window-detected]]
 if = {{ printf "test %%{app-bundle-id} = %s" . | squote }}
 run = 'move-node-to-workspace 1️⃣'
 {{- end }}
 
 # assign apps to workspace_b
-{{ range .aerospace_apps.workspace_b }}
+{{ range $apps.workspace_b }}
 [[on-window-detected]]
 if = {{ printf "test %%{app-bundle-id} = %s" . | squote }}
 run = 'move-node-to-workspace 🌐'
 {{- end }}
 
 # assign apps to workspace_d
-{{ range .aerospace_apps.workspace_d }}
+{{ range $apps.workspace_d }}
 [[on-window-detected]]
 if = {{ printf "test %%{app-bundle-id} = %s" . | squote }}
 run = 'move-node-to-workspace 🎨'
 {{- end }}
 
 # assign apps to workspace_m
-{{ range .aerospace_apps.workspace_m }}
+{{ range $apps.workspace_m }}
 [[on-window-detected]]
 if = {{ printf "test %%{app-bundle-id} = %s" . | squote }}
 run = 'move-node-to-workspace 📧'
 {{- end }}
 
 # assign apps to workspace_k
-{{ range .aerospace_apps.workspace_k }}
+{{ range $apps.workspace_k }}
 [[on-window-detected]]
 if = {{ printf "test %%{app-bundle-id} = %s" . | squote }}
 run = 'move-node-to-workspace 📅'
 {{- end }}
 
 # assign apps to workspace_t
-{{ range .aerospace_apps.workspace_t }}
+{{ range $apps.workspace_t }}
 [[on-window-detected]]
 if = {{ printf "test %%{app-bundle-id} = %s" . | squote }}
 run = 'move-node-to-workspace 📟'
 {{- end }}
 
 # assign apps to workspace_v
-{{ range .aerospace_apps.workspace_v }}
+{{ range $apps.workspace_v }}
 [[on-window-detected]]
 if = {{ printf "test %%{app-bundle-id} = %s" . | squote }}
 run = 'move-node-to-workspace 🖥️'
 {{- end }}
 
 # assign apps to workspace_w
-{{ range .aerospace_apps.workspace_w }}
+{{ range $apps.workspace_w }}
 [[on-window-detected]]
 if = {{ printf "test %%{app-bundle-id} = %s" . | squote }}
 run =  'move-node-to-workspace ⚒️'
 {{- end }}
 
 # assign apps to workspace_y
-{{ range .aerospace_apps.workspace_y }}
+{{ range $apps.workspace_y }}
 [[on-window-detected]]
 if = {{ printf "test %%{app-bundle-id} = %s" . | squote }}
 run = 'move-node-to-workspace 💬'

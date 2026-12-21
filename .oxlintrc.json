@@ -1,0 +1,13 @@
+{
+  "rules": {
+    "curly": ["error", "all"]
+  },
+  "overrides": [
+    {
+      "files": ["home/dot_config/stablebar/scripts/eventkit.js"],
+      "rules": {
+        "no-unused-vars": ["error", { "varsIgnorePattern": "^run$" }]
+      }
+    }
+  ]
+}

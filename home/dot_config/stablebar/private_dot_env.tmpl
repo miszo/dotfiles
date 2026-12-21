@@ -1,0 +1,8 @@
+{{- $calendars := list -}}
+{{- if .computer.isWork -}}
+{{- $calendars = list .user.work.email .user.work.team -}}
+{{- else -}}
+{{- $private := onepasswordRead "op://dev/private_calendars/notesPlain" .op.personal.accountCode | fromYaml -}}
+{{- $calendars = concat (list .user.personal.email) $private | uniq -}}
+{{- end -}}
+STABLEBAR_CALENDARS={{ join ";" $calendars | quote }}

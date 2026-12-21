@@ -1,0 +1,97 @@
+{{- $apps := dict -}}
+{{- if .computer.isWork -}}
+  {{- $apps = onepasswordRead "op://Employee/work_apps/notesPlain" .op.work.accountCode | fromYaml -}}
+{{- else -}}
+  {{- $apps = onepasswordRead "op://dev/private_apps/notesPlain" .op.personal.accountCode | fromYaml -}}
+{{- end -}}
+{
+  "$schema": "https://raw.githubusercontent.com/Seb-GRAF/StableBar/v0.23.0/stablebar.schema.json",
+  "theme": { "id": "catppuccin" },
+  "bar": {
+    "hideMenuBar": true, "keepWindowsClear": true, "popupTransition": "zoom",
+    "motion": "snappy", "offset": 0, "keepNotificationsClear": true
+  },
+  "workspaceSource": "aerospace",
+  "widgets": [
+    { "id": "apple", "type": "appleMenu", "position": "left" },
+    { "id": "spaces", "type": "aerospace", "position": "left", "workspace": { "showEmpty": null, "windows": true, "focusedWindowStyle": {}, "magnification": null } },
+    {
+      "id": "mode", "type": "script", "position": "left",
+      "events": ["aerospaceMode"], "interval": null,
+      "command": "node \"$CONFIG_DIR/scripts/mode.mjs\"",
+      "layout": { "type": "field", "field": "text", "hideWhenEmpty": "text" }
+    },
+    { "id": "menus", "type": "appMenu", "position": "left", "expandOnHover": true },
+    {
+      "id": "items", "type": "menuBarItems", "position": "right",
+      "shown": [
+        "symbol",
+{{- range $apps.stablebar.shown }}
+        {{ . | toJson }},
+{{- end }}
+        { "app": "pro.betterdisplay.BetterDisplay" },
+        { "app": "com.sindresorhus.Velja" },
+        { "app": "cc.ffitch.shottr" }
+      ],
+      "hidden": [
+{{- range $apps.stablebar.hidden }}
+        {{ . | toJson }},
+{{- end }}
+        { "app": "python" },
+        { "app": "com.apple.controlcenter", "item": "com.apple.menuextra.clock" },
+        { "app": "com.apple.controlcenter", "item": "com.apple.menuextra.controlcenter" },
+        { "app": "com.apple.controlcenter", "item": "com.apple.menuextra.battery" },
+        { "app": "com.apple.controlcenter", "item": "com.apple.menuextra.bluetooth" },
+        { "app": "com.tinyspeck.slackmacgap" },
+        { "app": "bobko.aerospace" }
+      ],
+      "rightClickInMenuBar": false, "openOnHover": false
+    },
+    {
+      "id": "calendar", "type": "script", "position": "right",
+      "command": "node \"$CONFIG_DIR/scripts/calendar.mjs\"",
+      "interval": 60, "events": ["wake"],
+      "layout": {
+        "type": "row", "style": { "spacing": 6 },
+        "hideWhen": { "field": "phase", "equals": "none" },
+        "children": [
+          { "type": "symbol", "name": "calendar", "hideWhen": { "field": "phase", "equals": "live" } },
+          {
+            "type": "symbol", "name": "circle.fill", "showWhen": { "field": "phase", "equals": "live" },
+            "style": { "foreground": { "dark": "#30d158", "light": "#28a745" }, "iconSize": 7 }
+          },
+          { "type": "field", "field": "title", "hideWhenEmpty": "title", "style": { "maxWidth": 170 } },
+          { "type": "field", "field": "start", "role": "secondary", "showWhen": { "field": "phase", "equals": "later" } },
+          {
+            "type": "row", "style": { "foreground": "@token.warning", "spacing": 3 },
+            "showWhen": [{ "field": "phase", "equals": "soon" }, { "field": "phase", "equals": "now" }],
+            "children": [
+              { "type": "text", "text": "in" },
+              { "type": "field", "field": "minutes" },
+              { "type": "text", "text": "min" }
+            ]
+          },
+          {
+            "type": "row", "role": "secondary", "style": { "spacing": 3 },
+            "showWhen": { "field": "phase", "equals": "live" },
+            "children": [{ "type": "field", "field": "minutes" }, { "type": "text", "text": "min left" }]
+          },
+          {
+            "type": "text", "text": "Join", "hideWhenEmpty": "link", "openField": "link",
+            "hideWhen": { "field": "phase", "equals": "later" },
+            "style": {
+              "background": { "dark": "#30d15847", "light": "#34c75938" },
+              "cornerRadius": 8, "fontWeight": "semibold", "paddingHorizontal": 8, "paddingVertical": 2
+            }
+          }
+        ]
+      }
+    },
+    { "id": "controls", "type": "controlCenter", "position": "right" },
+    {
+      "id": "battery", "type": "battery", "position": "right",
+      "layout": { "type": "row", "children": [{ "type": "battery" }, { "type": "field", "field": "text" }] }
+    },
+    { "id": "clock", "type": "clock", "position": "right", "format": "EEEE dd MMMM  HH:mm", "weekNumbers": true, "details": true }
+  ]
+}
