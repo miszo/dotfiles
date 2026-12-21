@@ -32,8 +32,9 @@ function run(args) {
   )
   return JSON.stringify(
     ObjC.unwrap(store.eventsMatchingPredicate(predicate))
-      .filter((e) => !e.isAllDay && Number(e.status) !== 3)
+      .filter((e) => Number(e.status) !== 3)
       .map((e) => ({
+        allDay: Boolean(e.isAllDay),
         title: ObjC.unwrap(e.title) || 'Meeting',
         start: e.startDate.timeIntervalSince1970 * 1000,
         end: e.endDate.timeIntervalSince1970 * 1000,

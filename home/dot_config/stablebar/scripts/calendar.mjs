@@ -56,14 +56,19 @@ export function deduplicateEvents(events) {
   })
 }
 
-export function meeting(events, now = Date.now()) {
+export function meeting(events, now = Date.now(), profile = 'work') {
   const midnight = new Date(now).setHours(24, 0, 0, 0)
+  let allDay
   for (const event of deduplicateEvents(events).sort((a, b) => a.start - b.start)) {
     if (event.end <= now || event.start >= midnight) {
       continue
     }
+    if (event.allDay) {
+      allDay ??= event
+      continue
+    }
     const link = videoLink(event)
-    if (!link) {
+    if (!link && profile !== 'private') {
       continue
     }
     const live = event.start <= now
@@ -73,6 +78,12 @@ export function meeting(events, now = Date.now()) {
     return {
       text: event.title,
       fields: { title: event.title, start, phase, minutes: String(minutes), link },
+    }
+  }
+  if (profile === 'private' && allDay) {
+    return {
+      text: allDay.title,
+      fields: { title: allDay.title, phase: 'later', start: 'All day' },
     }
   }
   return { text: '', fields: { phase: 'none' } }
@@ -93,7 +104,7 @@ if (import.meta.main) {
             text: 'Calendar access required',
             fields: { phase: 'permission', title: 'Calendar access required' },
           }
-        : meeting(events),
+        : meeting(events, Date.now(), process.env.STABLEBAR_CALENDAR_PROFILE),
     ),
   )
 }

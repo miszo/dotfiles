@@ -21,6 +21,17 @@ test('calendar selection keeps names intact and defaults to all calendars', () =
 const link = 'https://meet.google.com/abc-defg-hij'
 const call = { title: 'Call', start: now + 600000, end: now + 1800000, notes: link }
 
+test('private calendars prioritize timed events without links over all-day events', () => {
+  const day = { title: 'Birthday', allDay: true, start: now - 36000000, end: now + 50400000 }
+  const visit = { ...call, title: 'Visit', notes: '' }
+  const events = [day, visit]
+  const next = meeting(events, now, 'private')
+  assert.equal(next.text, 'Visit')
+  assert.equal(next.fields.link, undefined)
+  assert.equal(meeting(events, visit.end, 'private').fields.start, 'All day')
+  assert.equal(meeting(events, now).fields.phase, 'none')
+})
+
 test('calendar copies collapse to one row with a join link in either order', () => {
   const offline = { ...call, title: ' Call ', notes: '', calendar: 'Team' }
   for (const events of [

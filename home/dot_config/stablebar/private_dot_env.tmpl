@@ -1,8 +1,12 @@
+{{- $profile := "" -}}
 {{- $calendars := list -}}
 {{- if .computer.isWork -}}
 {{- $calendars = list .user.work.email .user.work.team -}}
+{{- $profile = "work" -}}
 {{- else -}}
 {{- $private := onepasswordRead "op://dev/private_calendars/notesPlain" .op.personal.accountCode | fromYaml -}}
 {{- $calendars = concat (list .user.personal.email) $private | uniq -}}
+{{- $profile = "private" -}}
 {{- end -}}
 STABLEBAR_CALENDARS={{ join ";" $calendars | quote }}
+STABLEBAR_CALENDAR_PROFILE={{ $profile | quote }}
