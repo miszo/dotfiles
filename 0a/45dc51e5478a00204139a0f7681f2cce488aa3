@@ -1,0 +1,25 @@
+home/dot_config/stablebar/private_dot_env.tmpl
+  s_4f05594c71476f::t_7cd003323374f6 1,5,9
+home/dot_config/stablebar/scripts/eventkit.js
+  s_4f05594c71476f::t_5a020a4656b9f0 35,37
+tests/stablebar.test.mjs
+  s_4f05594c71476f::t_6d79f3b588bebe 24-34
+home/dot_config/stablebar/scripts/calendar.mjs
+  s_4f05594c71476f::t_5a020a4656b9f0 59,61,66-69,71,83-88,107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0a45dc51e5478a00204139a0f7681f2cce488aa3",
+  "prompts": {},
+  "sessions": {
+    "s_4f05594c71476f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d715d74beffe9IA912feLJuSKV",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
