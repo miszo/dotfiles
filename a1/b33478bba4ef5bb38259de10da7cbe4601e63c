@@ -1,0 +1,22 @@
+home/.chezmoidata/aerospace_apps.yml
+  s_4f05594c71476f::t_105cb179849934 46
+  s_4f05594c71476f::t_609d09810536c1 47
+home/dot_config/private_op/private_plugins/private_glab.json.tmpl
+  s_4f05594c71476f::t_577bdc6a901b5d 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a1b33478bba4ef5bb38259de10da7cbe4601e63c",
+  "prompts": {},
+  "sessions": {
+    "s_4f05594c71476f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d715d74beffe9IA912feLJuSKV",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
