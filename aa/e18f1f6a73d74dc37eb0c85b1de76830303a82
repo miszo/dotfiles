@@ -1,0 +1,19 @@
+home/dot_config/zsh/dot_zprofile
+  s_65d332d255bcd3::t_41720f39164547 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aae18f1f6a73d74dc37eb0c85b1de76830303a82",
+  "prompts": {},
+  "sessions": {
+    "s_65d332d255bcd3": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d6c8e87ceffeA2fyNYkdFPycP2",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
