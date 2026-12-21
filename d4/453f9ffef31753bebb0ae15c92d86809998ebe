@@ -1,0 +1,14 @@
+home/dot_config/exact_mise/config.toml.tmpl
+  h_88c8f29a7bb397 6,12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d4453f9ffef31753bebb0ae15c92d86809998ebe",
+  "prompts": {},
+  "humans": {
+    "h_88c8f29a7bb397": {
+      "author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
