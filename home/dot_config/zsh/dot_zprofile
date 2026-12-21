@@ -1,0 +1,4 @@
+if [[ -d /opt/homebrew/bin ]]; then
+  typeset -U path
+  path=(/opt/homebrew/bin $path)
+fi
