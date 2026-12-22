@@ -70,8 +70,8 @@ inner.horizontal = 8
 inner.vertical = 8
 outer.left = 8
 outer.bottom = 8
-# Built-in monitor has a notch and have the 32px "safe area" at the top, so we need to add extra 16px gap for it
-outer.top = [{ monitor.'Built-in Retina Display' = 16 }, 48]
+# macOS reserves 32 points on the built-in display and 30 on the external display.
+outer.top = [{ monitor.'Built-in Retina Display' = 16 }, 18]
 outer.right = 8
 
 [workspace-to-monitor-force-assignment]
