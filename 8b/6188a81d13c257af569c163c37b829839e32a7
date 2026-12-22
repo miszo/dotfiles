@@ -1,0 +1,19 @@
+home/dot_config/exact_private_aerospace/aerospace.toml.tmpl
+  s_4f05594c71476f::t_b972de3e2ad0b8 73-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8b6188a81d13c257af569c163c37b829839e32a7",
+  "prompts": {},
+  "sessions": {
+    "s_4f05594c71476f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d715d74beffe9IA912feLJuSKV",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
