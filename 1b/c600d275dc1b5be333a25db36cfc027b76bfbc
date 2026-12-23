@@ -1,0 +1,20 @@
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/ui.lua
+  s_a740c947a04b6a::t_937e98210b7de7 441
+  s_a740c947a04b6a::t_fd9bbcadc06ea0 442-445,465
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1bc600d275dc1b5be333a25db36cfc027b76bfbc",
+  "prompts": {},
+  "sessions": {
+    "s_a740c947a04b6a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d61789670ffejOsxk50qqj6x3z",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
