@@ -9,6 +9,17 @@
 -- orphaned, and a directory that is not a git repository makes vim.pack.add fail at startup.
 local M = {}
 
+---@param repo string
+---@return string
+function M.gh(repo)
+  return 'ssh://git@github.com/' .. repo .. '.git'
+end
+
+---@param plugin { spec: vim.pack.Spec, path: string }
+function M.load_local(plugin)
+  vim.opt.runtimepath:prepend(vim.fs.joinpath(vim.fn.expand('~/dev/miszo'), plugin.spec.name))
+end
+
 ---@class miszo.pack.Item: snacks.picker.Item
 ---@field name string
 ---@field state 'active'|'orphaned'

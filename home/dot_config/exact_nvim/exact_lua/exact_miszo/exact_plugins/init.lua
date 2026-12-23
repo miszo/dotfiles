@@ -1,7 +1,4 @@
----@param repo string
-local function gh(repo)
-  return 'https://github.com/' .. repo
-end
+local gh = Miszo.util.pack.gh
 
 require('miszo.plugins.build')
 
