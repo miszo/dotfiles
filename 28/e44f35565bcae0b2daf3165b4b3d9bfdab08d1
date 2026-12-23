@@ -1,0 +1,16 @@
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_plugins/init.lua
+  h_88c8f29a7bb397 1
+home/dot_config/exact_nvim/exact_lua/exact_miszo/exact_util/pack.lua
+  h_88c8f29a7bb397 12-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "28e44f35565bcae0b2daf3165b4b3d9bfdab08d1",
+  "prompts": {},
+  "humans": {
+    "h_88c8f29a7bb397": {
+      "author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
