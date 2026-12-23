@@ -438,6 +438,11 @@ local zen = {
   },
 }
 
+---@type table<string, snacks.win.Config>
+local styles = {
+  notification = { wo = { winblend = 0 } },
+}
+
 if vim.env.TERM_PROGRAM == 'rex' then
   vim.env.SNACKS_GHOSTTY = '1'
 end
@@ -457,6 +462,7 @@ require('snacks').setup({
   statuscolumn = statuscolumn,
   words = words,
   notifier = notifier,
+  styles = styles,
   zen = zen,
 })
 
