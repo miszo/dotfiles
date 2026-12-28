@@ -10,16 +10,11 @@ function install_homebrew() {
 function install_dependencies() {
   echo "Run brew bundle..."
   BREWFILE_PATH="$(pwd)/scripts/Brewfile_bootstrap"
-  TOOLVERSIONS_PATH="$(pwd)/.tool-versions"
   brew bundle --file="$BREWFILE_PATH"
 
-  echo "Installing software dependency versions via asdf..."
-  while IFS= read -r plugin; do
-    asdf plugin add "${plugin}" || true # ignore fail
-    asdf install "${plugin}" || true    # ignore fail
-  done < <(cut -d ' ' -f1 <"$TOOLVERSIONS_PATH")
-
-  asdf reshim
+  echo "Installing software dependency versions via mise..."
+  mise install
+  mise reshim
 }
 
 function setup_pre-commit() {
