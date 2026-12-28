@@ -143,7 +143,21 @@ test('counts down to start and then to end', () => {
   assert.equal(meeting([call], call.start - 1).fields.phase, 'now')
   const live = meeting([call], call.start).fields
   assert.equal(live.phase, 'live')
-  assert.equal(live.minutes, '20')
+  assert.equal(live.remaining, '20 min')
+})
+
+test('live countdown switches units and omits zero remainders', () => {
+  for (const [minutes, expected] of [
+    [59, '59 min'],
+    [60, '1h'],
+    [135, '2h 15m'],
+    [1440, '1d'],
+    [1500, '1d 1h'],
+    [4358, '3d'],
+  ]) {
+    const event = { ...call, start: now, end: now + minutes * 60000 }
+    assert.equal(meeting([event], now).fields.remaining, expected)
+  }
 })
 
 test('accepts meeting links only on supported hosts', () => {

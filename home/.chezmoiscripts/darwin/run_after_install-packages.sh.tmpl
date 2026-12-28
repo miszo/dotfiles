@@ -8,6 +8,20 @@ function brew_bundle() {
   brew bundle --file={{ .brew.brewfilePath }}
 }
 
+function install_stablebar_theme() {
+  local source=/Applications/StableBar.app/Contents/Resources/store-themes/catppuccin
+  local target="$HOME/.config/stablebar/packages/catppuccin/1.1.0"
+  if [[ -d "$target" ]]; then
+    return
+  fi
+  if [[ ! -f "$source/package.json" ]] || [[ "$(plutil -extract version raw "$source/package.json")" != 1.1.0 ]]; then
+    echo "StableBar needs Catppuccin 1.1.0. Check the installed app and its bundled themes." >&2
+    return
+  fi
+  mkdir -p "$(dirname "$target")"
+  cp -R "$source" "$target"
+}
+
 function mise_install() {
   echo "Installing software dependency versions via mise..."
   mise install
@@ -53,6 +67,7 @@ function install_yazi_plugins() {
 
 function main() {
   brew_bundle
+  install_stablebar_theme
   mise_install
   install_yazi_plugins
   install_gh_extensions

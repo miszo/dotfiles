@@ -5,8 +5,8 @@
   {{- $apps = onepasswordRead "op://dev/private_apps/notesPlain" .op.personal.accountCode | fromYaml -}}
 {{- end -}}
 {
-  "$schema": "https://raw.githubusercontent.com/Seb-GRAF/StableBar/v0.23.0/stablebar.schema.json",
-  "theme": { "id": "catppuccin" },
+  "$schema": "https://raw.githubusercontent.com/Seb-GRAF/StableBar/v0.25.0/stablebar.schema.json",
+  "theme": { "id": "catppuccin", "version": "1.1.0" },
   "includes": ["catppuccin.json"],
   "bar": {
     "hideMenuBar": true, "keepWindowsClear": true, "popupTransition": "zoom",
@@ -15,7 +15,7 @@
   "workspaceSource": "aerospace",
   "widgets": [
     { "id": "apple", "type": "appleMenu", "position": "left" },
-    { "id": "spaces", "type": "aerospace", "position": "left", "workspace": { "showEmpty": null, "windows": true, "focusedWindowStyle": {}, "magnification": null } },
+    { "id": "spaces", "type": "aerospace", "position": "left", "workspace": { "showEmpty": null, "windows": true, "previews": true, "focusedWindowStyle": {}, "magnification": null } },
     {
       "id": "mode", "type": "script", "position": "left",
       "events": ["aerospaceMode"], "interval": null,
@@ -25,6 +25,7 @@
     { "id": "menus", "type": "appMenu", "position": "left", "expandOnHover": true },
     {
       "id": "items", "type": "menuBarItems", "position": "right",
+      "itemDisplay": "live",
       "shown": [
         "symbol",
 {{- range $apps.stablebar.shown }}
@@ -46,7 +47,7 @@
         { "app": "com.tinyspeck.slackmacgap" },
         { "app": "bobko.aerospace" }
       ],
-      "rightClickInMenuBar": false, "openOnHover": false
+      "rightClickInMenuBar": true, "openOnHover": false
     },
     {
       "id": "calendar", "type": "script", "position": "right",
@@ -108,7 +109,7 @@
           {
             "type": "row", "role": "secondary", "style": { "spacing": 3 },
             "showWhen": { "field": "phase", "equals": "live" },
-            "children": [{ "type": "field", "field": "minutes" }, { "type": "text", "text": "min left" }]
+            "children": [{ "type": "field", "field": "remaining" }, { "type": "text", "text": "left" }]
           },
           {
             "type": "text", "text": "Join", "hideWhenEmpty": "link", "openField": "link",

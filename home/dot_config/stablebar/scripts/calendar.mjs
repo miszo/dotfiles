@@ -92,6 +92,18 @@ function worldClocks(now) {
   })
 }
 
+function remainingTime(minutes) {
+  if (minutes < 60) {
+    return `${minutes} min`
+  }
+  const hours = Math.floor(minutes / 60)
+  if (hours < 24) {
+    return minutes % 60 ? `${hours}h ${minutes % 60}m` : `${hours}h`
+  }
+  const days = Math.floor(hours / 24)
+  return hours % 24 ? `${days}d ${hours % 24}h` : `${days}d`
+}
+
 export function meeting(events, now = Date.now(), profile = 'work') {
   const today = new Date(now).setHours(0, 0, 0, 0)
   const midnight = new Date(now).setHours(24, 0, 0, 0)
@@ -137,7 +149,11 @@ export function meeting(events, now = Date.now(), profile = 'work') {
     const live = event.start <= now
     const minutes = Math.ceil(((live ? event.end : event.start) - now) / 60000)
     fields.phase = live ? 'live' : minutes <= 1 ? 'now' : 'soon'
-    fields.minutes = String(minutes)
+    if (live) {
+      fields.remaining = remainingTime(minutes)
+    } else {
+      fields.minutes = String(minutes)
+    }
     fields.link = videoLink(event)
   }
   return { text: title, fields, lists: { events: rows, clocks: worldClocks(now) } }
