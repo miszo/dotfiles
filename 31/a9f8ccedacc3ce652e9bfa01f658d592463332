@@ -1,0 +1,28 @@
+home/dot_config/stablebar/scripts/calendar.mjs
+  s_4f05594c71476f::t_3f17443c16cb00 95-106,152-156
+tests/stablebar.test.mjs
+  s_4f05594c71476f::t_5890da0bda48c6 146-160
+home/.chezmoiscripts/darwin/run_after_install-packages.sh.tmpl
+  s_4f05594c71476f::t_ef106dd3f33189 11-24,70
+home/dot_config/stablebar/config.json.tmpl
+  s_4f05594c71476f::t_ef106dd3f33189 8-9
+  s_4f05594c71476f::t_1e20426f7cd9b7 18,28
+  s_4f05594c71476f::t_d28352ba13fc94 50
+  s_4f05594c71476f::t_3f17443c16cb00 112
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "31a9f8ccedacc3ce652e9bfa01f658d592463332",
+  "prompts": {},
+  "sessions": {
+    "s_4f05594c71476f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d715d74beffe9IA912feLJuSKV",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
