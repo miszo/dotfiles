@@ -1,3 +1,30 @@
+common_apps:
+  hammerspoon:
+    apps:
+      "1": com.1password.1password
+      b: com.apple.Safari
+      d: com.figma.Desktop
+      e: com.apple.mail
+      k: com.apple.iCal
+      n: info.pkpk.inkdrop
+      t: com.superlogical.rex
+      u: com.apple.universalcontrol
+      w: com.google.Chrome
+      y: com.tinyspeck.slackmacgap
+  stablebar:
+    shown:
+      - { app: pro.betterdisplay.BetterDisplay }
+      - { app: com.sindresorhus.Velja }
+      - { app: cc.ffitch.shottr }
+    hidden:
+      - { app: python }
+      - { app: com.apple.controlcenter, item: com.apple.menuextra.clock }
+      - { app: com.apple.controlcenter, item: com.apple.menuextra.controlcenter }
+      - { app: com.apple.controlcenter, item: com.apple.menuextra.battery }
+      - { app: com.apple.controlcenter, item: com.apple.menuextra.bluetooth }
+      - { app: com.tinyspeck.slackmacgap }
+      - { app: bobko.aerospace }
+
 aerospace_apps:
   workspace_1:
     - 'us.zoom.xos'

@@ -1,4 +1,6 @@
 {
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "ignorePatterns": ["home/dot_config/hammerspoon/compiled/**"],
   "rules": {
     "curly": ["error", "all"]
   },

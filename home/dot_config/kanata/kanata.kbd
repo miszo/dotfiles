@@ -1,0 +1,44 @@
+;; Kanata 1.13+. Keep external keyboards on their own firmware layouts.
+(defcfg
+  macos-dev-names-include ("Apple Internal Keyboard / Trackpad")
+  process-unmapped-keys yes
+  tap-hold-require-prior-idle 150
+)
+
+(defsrc
+  caps a s d f h j k l ; m
+)
+
+;; Go60 &ht: prefer taps, repeat on a quick second press, hold at 200 ms.
+(defalias
+  esc (tap-hold 175 200 esc caps)
+  a   (tap-hold 175 200 a lmet)
+  s   (tap-hold 175 200 s lalt)
+  d   (tap-hold 175 200 d lsft)
+  f   (tap-hold 175 200 f lctl)
+  j   (tap-hold 175 200 j rctl)
+  k   (tap-hold 175 200 k rsft)
+  l   (tap-hold 175 200 l ralt)
+  sc  (tap-hold 175 200 ; rmet)
+
+  ;; Only the physical right Command key selects arrows. Remove it from output.
+  nav-j (switch ((input real rmet)) (unmod (rmet) down) break () @j break)
+  nav-k (switch
+    ;; Pass the launcher chord through to Hammerspoon.
+    ((and (input real rmet) (input real ralt))) k break
+    ((input real rmet)) (unmod (rmet) up) break
+    () @k break)
+  nav-l (switch ((input real rmet)) (unmod (rmet) rght) break () @l break)
+  nav-h (switch
+    ((input real rmet)) (unmod (rmet) left) break
+    ((and (or lmet rmet) (or lalt ralt))) XX break
+    ((and (or lmet rmet) (not lsft rsft lctl rctl))) XX break
+    () h break)
+  m (switch
+    ((and (or lmet rmet) (or lalt ralt))) XX break
+    () m break)
+)
+
+(deflayer base
+  @esc @a @s @d @f @nav-h @nav-j @nav-k @nav-l @sc @m
+)

@@ -2,16 +2,36 @@
 default:
     @just --list
 
-stablebar_files := "home/dot_config/stablebar/scripts tests/stablebar.test.mjs"
+kanata-install:
+    scripts/kanata.sh install
 
-stablebar-check:
-    oxlint {{stablebar_files}}
-    oxfmt --check {{stablebar_files}}
-    node --test tests/stablebar.test.mjs
+kanata-status:
+    scripts/kanata.sh status
 
-stablebar-fix:
-    oxlint --fix {{stablebar_files}}
-    oxfmt --write {{stablebar_files}}
+kanata-restart:
+    scripts/kanata.sh restart
+
+kanata-uninstall:
+    scripts/kanata.sh uninstall
+
+hammerspoon-check: scripts-check
+    ./node_modules/.bin/tsc --noEmit --project home/dot_config/hammerspoon
+    chezmoi cat ~/.config/hammerspoon/init.js | node --check
+
+scripts_glob := "**/*.{js,ts,mjs,cjs,mts,cts,jsx,tsx}"
+
+scripts-check:
+    ./node_modules/.bin/oxlint --deny-warnings .
+    ./node_modules/.bin/oxfmt --check '{{scripts_glob}}'
+
+stablebar-check: scripts-check
+    ./node_modules/.bin/tsc --noEmit
+    node --test tests/stablebar.test.ts
+
+[positional-arguments]
+scripts-fix *files:
+    ./node_modules/.bin/oxlint --fix --deny-warnings "${@:-.}"
+    glob='{{scripts_glob}}'; ./node_modules/.bin/oxfmt --write "${@:-$glob}"
 
 # Bootstrap dependencies
 bootstrap:
@@ -24,7 +44,7 @@ bootstrap:
 # Signin to 1Password CLI
 op:
     @printf "Bootstrapping dependencies...\n"
-    @scripts/op_signin.sh
+    @scripts/op.sh signin
 
 # Detect GitLeaks
 gitleaks:

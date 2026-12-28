@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "types": [],
+    "module": "commonjs",
+    "rootDir": "./src",
+    "outDir": "./compiled",
+    "strict": true,
+    "noEmitOnError": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true
+  },
+  "files": ["/Applications/Hammerspoon 2.app/Contents/Resources/hammerspoon.d.ts"],
+  "include": ["src/**/*.ts", "Spoons/*/init.d.ts"]
+}

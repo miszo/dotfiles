@@ -209,18 +209,7 @@ alt-shift-j = ['join-with down', 'mode main']
 alt-shift-k = ['join-with up', 'mode main']
 alt-shift-l = ['join-with right', 'mode main']
 
-{{- $apps := deepCopy .aerospace_apps }}
-{{- if .computer.isWork }}
-  {{- $work := onepasswordRead "op://Employee/work_apps/notesPlain" .op.work.accountCode | fromYaml }}
-  {{- $extra := set $work.aerospace.workspaces "floating" $work.aerospace.floating }}
-  {{- range $key, $ids := $extra }}
-    {{- if not (hasKey $apps $key) }}{{ fail (printf "Unknown AeroSpace app group: %s" $key) }}{{ end }}
-    {{- range $ids }}
-      {{- if not (regexMatch `^[A-Za-z0-9._-]+$` .) }}{{ fail "Invalid work app bundle ID" }}{{ end }}
-    {{- end }}
-    {{- $_ := set $apps $key (concat (index $apps $key) $ids | uniq) }}
-  {{- end }}
-{{- end }}
+{{- $apps := (includeTemplate "apps" . | fromJson).aerospace }}
 # floating windows for apps
 {{ range $apps.floating }}
 [[on-window-detected]]

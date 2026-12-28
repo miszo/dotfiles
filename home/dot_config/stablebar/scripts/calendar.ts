@@ -1,7 +1,34 @@
 import { execFileSync } from 'node:child_process'
 import { join } from 'node:path'
 
-export function calendarNames(env) {
+type Profile = 'work' | 'private'
+
+interface LinkSources {
+  url?: string
+  location?: string | null
+  notes?: string | null
+}
+
+interface CalendarEvent extends LinkSources {
+  title: string
+  start: number
+  end: number
+  allDay?: boolean
+  dot?: string
+  calendar?: string
+}
+
+interface CalendarFields {
+  title: string
+  phase: 'permission' | 'later' | 'live' | 'now' | 'soon'
+  start: string
+  empty: string
+  remaining?: string
+  minutes?: string
+  link?: string
+}
+
+export function calendarNames(env: NodeJS.ProcessEnv) {
   return (env.STABLEBAR_CALENDARS ?? '')
     .split(';')
     .map((name) => name.trim())
@@ -13,7 +40,7 @@ export function loadCalendars() {
   return JSON.stringify(calendarNames(process.env))
 }
 
-export function videoLink(event) {
+export function videoLink(event: LinkSources) {
   for (const source of [event.url, event.location, event.notes]) {
     for (const match of source?.matchAll(/https:\/\/[\w.~%/?=&+#:@-]+/gi) ?? []) {
       const url = URL.parse(match[0].replace(/[.]+$/, ''))
@@ -40,12 +67,12 @@ export function videoLink(event) {
   }
 }
 
-export function deduplicateEvents(events) {
+export function deduplicateEvents(events: CalendarEvent[]) {
   const groups = Map.groupBy(events, ({ title, start, end, allDay }) =>
     JSON.stringify([title.trim(), start, end, Boolean(allDay)]),
   )
   return Array.from(groups.values()).flatMap((copies) => {
-    const calls = new Map()
+    const calls = new Map<string, CalendarEvent>()
     for (const event of copies) {
       const link = videoLink(event)
       if (link && !calls.has(link)) {
@@ -56,18 +83,18 @@ export function deduplicateEvents(events) {
   })
 }
 
-function time(timestamp) {
+function time(timestamp: number) {
   return new Date(timestamp).toTimeString().slice(0, 5)
 }
 
-function barEvent(events, now, profile) {
+function barEvent(events: CalendarEvent[], now: number, profile: Profile) {
   if (profile === 'private') {
     return events.find((item) => !item.allDay) ?? events[0]
   }
   return events.find((item) => !item.allDay && (item.start <= now || videoLink(item)))
 }
 
-function worldClocks(now) {
+function worldClocks(now: number) {
   const cities = [
     ['Los Angeles', 'America/Los_Angeles'],
     ['Denver', 'America/Denver'],
@@ -92,7 +119,7 @@ function worldClocks(now) {
   })
 }
 
-function remainingTime(minutes) {
+function remainingTime(minutes: number) {
   if (minutes < 60) {
     return `${minutes} min`
   }
@@ -104,7 +131,11 @@ function remainingTime(minutes) {
   return hours % 24 ? `${days}d ${hours % 24}h` : `${days}d`
 }
 
-export function meeting(events, now = Date.now(), profile = 'work') {
+export function meeting(
+  events: CalendarEvent[] | null,
+  now = Date.now(),
+  profile: Profile = 'work',
+) {
   const today = new Date(now).setHours(0, 0, 0, 0)
   const midnight = new Date(now).setHours(24, 0, 0, 0)
   const tomorrowEnd = new Date(now).setHours(48, 0, 0, 0)
@@ -137,7 +168,7 @@ export function meeting(events, now = Date.now(), profile = 'work') {
   const event = barEvent(remaining, now, profile) ?? tomorrow
   const empty = events === null ? 'Calendar access required' : 'No more events'
   const title = event?.title ?? empty
-  const fields = {
+  const fields: CalendarFields = {
     title,
     phase: events === null ? 'permission' : 'later',
     start: event ? (event.allDay ? 'All day' : time(event.start)) : '',
@@ -160,12 +191,13 @@ export function meeting(events, now = Date.now(), profile = 'work') {
 }
 
 if (import.meta.main) {
-  const events = JSON.parse(
+  const events: CalendarEvent[] | null = JSON.parse(
     execFileSync(
       '/usr/bin/osascript',
       ['-l', 'JavaScript', join(import.meta.dirname, 'eventkit.js'), loadCalendars()],
       { encoding: 'utf8', timeout: 8000 },
     ),
   )
-  console.log(JSON.stringify(meeting(events, Date.now(), process.env.STABLEBAR_CALENDAR_PROFILE)))
+  const profile = process.env.STABLEBAR_CALENDAR_PROFILE === 'private' ? 'private' : 'work'
+  console.log(JSON.stringify(meeting(events, Date.now(), profile)))
 }

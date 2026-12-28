@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Seb-GRAF/StableBar/v0.25.0/stablebar.schema.json",
+  "theme": { "id": "catppuccin", "version": "1.1.0" },
+  "includes": [
+    "catppuccin.json",
+    "widgets/aerospace.json",
+    "widgets/menus.json",
+    "widgets/calendar.json",
+    "widgets/system.json"
+  ],
+  "modeAliases": { "resize": "resize", "service": "command" },
+  "bar": {
+    "height": 40,
+    "style": {
+      "states": {
+        "mode.resize": { "borderEdges": "bottom", "borderColor": "@token.blue", "borderWidth": 2 },
+        "mode.command": { "borderEdges": "bottom", "borderColor": "@token.red", "borderWidth": 2 }
+      }
+    },
+    "hideMenuBar": true, "keepWindowsClear": true, "popupTransition": "zoom",
+    "motion": "snappy", "offset": 0, "keepNotificationsClear": true
+  },
+  "workspaceSource": "aerospace"
+}

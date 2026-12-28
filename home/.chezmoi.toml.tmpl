@@ -2,10 +2,11 @@
 {{- $opPersonalAccountCode := promptStringOnce . "opPersonalAccountCode" "What is your 1Password personal account" -}}
 {{- $workComputerPrefix := promptStringOnce . "workComputerPrefix" "What is your work computer name prefix" -}}
 
-{{- $opPersonalAccountName := output (joinPath .chezmoi.workingTree "./scripts/get_op_account.sh") $opPersonalAccountCode ".name" | trim -}}
-{{- $opPersonalAccountId := output (joinPath .chezmoi.workingTree "./scripts/get_op_account.sh") $opPersonalAccountCode | trim -}}
+{{- $op := joinPath .chezmoi.workingTree "scripts/op.sh" -}}
+{{- $opPersonalAccountName := output $op "account" $opPersonalAccountCode ".name" | trim -}}
+{{- $opPersonalAccountId := output $op "account" $opPersonalAccountCode | trim -}}
 {{- $opPersonalVaultName := "dev" -}}
-{{- $opPersonalVaultId := output (joinPath .chezmoi.workingTree "./scripts/get_op_vault.sh") $opPersonalVaultName $opPersonalAccountCode | trim -}}
+{{- $opPersonalVaultId := output $op "vault" $opPersonalVaultName $opPersonalAccountCode | trim -}}
 {{- $name := "Miszo Radomski" -}}
 {{- $team := "" -}}
 
@@ -29,10 +30,10 @@
 {{- $opWorkAccountCode = promptStringOnce . "opWorkAccountCode" "What is your 1Password work account" -}}
 {{- $workEmail = onepasswordRead "op://Employee/email/personal" $opWorkAccountCode | trim -}}
 {{- $team = onepasswordRead "op://Employee/email/team" $opWorkAccountCode | trim -}}
-{{- $opWorkAccountName = output (joinPath .chezmoi.workingTree "./scripts/get_op_account.sh") $opWorkAccountCode ".name" | trim -}}
-{{- $opWorkAccountId = output (joinPath .chezmoi.workingTree "./scripts/get_op_account.sh") $opWorkAccountCode | trim -}}
+{{- $opWorkAccountName = output $op "account" $opWorkAccountCode ".name" | trim -}}
+{{- $opWorkAccountId = output $op "account" $opWorkAccountCode | trim -}}
 {{- $opWorkVaultName = "Employee" -}}
-{{- $opWorkVaultId = output (joinPath .chezmoi.workingTree "./scripts/get_op_vault.sh") $opWorkVaultName $opWorkAccountCode | trim -}}
+{{- $opWorkVaultId = output $op "vault" $opWorkVaultName $opWorkAccountCode | trim -}}
 {{- end }}
 
 encryption = "gpg"

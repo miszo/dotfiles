@@ -1,0 +1,10 @@
+{
+  "widgets": [
+    { "id": "controls", "type": "controlCenter", "position": "right" },
+    {
+      "id": "battery", "type": "battery", "position": "right",
+      "layout": { "type": "row", "children": [{ "type": "battery" }, { "type": "field", "field": "text" }] }
+    },
+    { "id": "clock", "type": "clock", "position": "right", "format": "EEEE dd MMMM  HH:mm", "weekNumbers": true, "details": true }
+  ]
+}

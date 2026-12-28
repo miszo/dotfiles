@@ -1,0 +1,13 @@
+{{- $apps := includeTemplate "apps" . | fromJson -}}
+{
+  "widgets": [
+    { "id": "menus", "type": "appMenu", "position": "left", "expandOnHover": true },
+    {
+      "id": "items", "type": "menuBarItems", "position": "right",
+      "itemDisplay": "live",
+      "shown": {{ prepend $apps.stablebar.shown "symbol" | toJson }},
+      "hidden": {{ $apps.stablebar.hidden | toJson }},
+      "rightClickInMenuBar": true, "openOnHover": false
+    }
+  ]
+}

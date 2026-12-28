@@ -1,57 +1,8 @@
-{{- $apps := dict -}}
-{{- if .computer.isWork -}}
-  {{- $apps = onepasswordRead "op://Employee/work_apps/notesPlain" .op.work.accountCode | fromYaml -}}
-{{- else -}}
-  {{- $apps = onepasswordRead "op://dev/private_apps/notesPlain" .op.personal.accountCode | fromYaml -}}
-{{- end -}}
 {
-  "$schema": "https://raw.githubusercontent.com/Seb-GRAF/StableBar/v0.25.0/stablebar.schema.json",
-  "theme": { "id": "catppuccin", "version": "1.1.0" },
-  "includes": ["catppuccin.json"],
-  "bar": {
-    "hideMenuBar": true, "keepWindowsClear": true, "popupTransition": "zoom",
-    "motion": "snappy", "offset": 0, "keepNotificationsClear": true
-  },
-  "workspaceSource": "aerospace",
   "widgets": [
-    { "id": "apple", "type": "appleMenu", "position": "left" },
-    { "id": "spaces", "type": "aerospace", "position": "left", "workspace": { "showEmpty": null, "windows": true, "previews": true, "focusedWindowStyle": {}, "magnification": null } },
-    {
-      "id": "mode", "type": "script", "position": "left",
-      "events": ["aerospaceMode"], "interval": null,
-      "command": "node \"$CONFIG_DIR/scripts/mode.mjs\"",
-      "layout": { "type": "field", "field": "text", "hideWhenEmpty": "text" }
-    },
-    { "id": "menus", "type": "appMenu", "position": "left", "expandOnHover": true },
-    {
-      "id": "items", "type": "menuBarItems", "position": "right",
-      "itemDisplay": "live",
-      "shown": [
-        "symbol",
-{{- range $apps.stablebar.shown }}
-        {{ . | toJson }},
-{{- end }}
-        { "app": "pro.betterdisplay.BetterDisplay" },
-        { "app": "com.sindresorhus.Velja" },
-        { "app": "cc.ffitch.shottr" }
-      ],
-      "hidden": [
-{{- range $apps.stablebar.hidden }}
-        {{ . | toJson }},
-{{- end }}
-        { "app": "python" },
-        { "app": "com.apple.controlcenter", "item": "com.apple.menuextra.clock" },
-        { "app": "com.apple.controlcenter", "item": "com.apple.menuextra.controlcenter" },
-        { "app": "com.apple.controlcenter", "item": "com.apple.menuextra.battery" },
-        { "app": "com.apple.controlcenter", "item": "com.apple.menuextra.bluetooth" },
-        { "app": "com.tinyspeck.slackmacgap" },
-        { "app": "bobko.aerospace" }
-      ],
-      "rightClickInMenuBar": true, "openOnHover": false
-    },
     {
       "id": "calendar", "type": "script", "position": "right",
-      "command": "node \"$CONFIG_DIR/scripts/calendar.mjs\"",
+      "command": "node \"$CONFIG_DIR/scripts/calendar.ts\"",
       "popup": {
         "style": { "width": 410 },
         "layout": { "type": "column", "children": [
@@ -129,12 +80,6 @@
           }
         ]
       }
-    },
-    { "id": "controls", "type": "controlCenter", "position": "right" },
-    {
-      "id": "battery", "type": "battery", "position": "right",
-      "layout": { "type": "row", "children": [{ "type": "battery" }, { "type": "field", "field": "text" }] }
-    },
-    { "id": "clock", "type": "clock", "position": "right", "format": "EEEE dd MMMM  HH:mm", "weekNumbers": true, "details": true }
+    }
   ]
 }

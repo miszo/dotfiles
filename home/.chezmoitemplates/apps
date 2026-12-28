@@ -1,0 +1,43 @@
+{{- $local := dict -}}
+{{- if .computer.isWork -}}
+  {{- $local = onepasswordRead "op://Employee/work_apps/notesPlain" .op.work.accountCode | fromYaml -}}
+{{- else -}}
+  {{- $local = onepasswordRead "op://dev/private_apps/notesPlain" .op.personal.accountCode | fromYaml -}}
+{{- end -}}
+{{- $apps := deepCopy .common_apps -}}
+{{- $excluded := dig "exclude" (list) $local -}}
+
+{{- $keys := $apps.hammerspoon.apps -}}
+{{- range $key, $id := $keys -}}
+  {{- if has $id $excluded }}{{ $_ := unset $keys $key }}{{ end -}}
+{{- end -}}
+{{- range $key, $id := dig "hammerspoon" "apps" (dict) $local -}}
+  {{- if $id }}{{ $_ := set $keys $key $id }}{{ else }}{{ $_ := unset $keys $key }}{{ end -}}
+{{- end -}}
+
+{{- range $group, $defaults := $apps.stablebar -}}
+  {{- $items := dig "stablebar" $group (list) $local -}}
+  {{- range $defaults -}}
+    {{- if not (has .app $excluded) }}{{ $items = append $items . }}{{ end -}}
+  {{- end -}}
+  {{- $_ := set $apps.stablebar $group (uniq $items) -}}
+{{- end -}}
+
+{{- $groups := deepCopy .aerospace_apps -}}
+{{- $extra := dig "aerospace" "workspaces" (dict) $local -}}
+{{- $_ := set $extra "floating" (dig "aerospace" "floating" (list) $local) -}}
+{{- range $group, $ids := $extra -}}
+  {{- if not (hasKey $groups $group) }}{{ fail (printf "Unknown AeroSpace app group: %s" $group) }}{{ end -}}
+  {{- range $ids -}}
+    {{- if not (regexMatch `^[A-Za-z0-9._-]+$` .) }}{{ fail "Invalid AeroSpace app bundle ID" }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- range $group, $defaults := $groups -}}
+  {{- $ids := list -}}
+  {{- range $defaults -}}
+    {{- if not (has . $excluded) }}{{ $ids = append $ids . }}{{ end -}}
+  {{- end -}}
+  {{- $_ := set $groups $group (concat $ids (index $extra $group | default list) | uniq) -}}
+{{- end -}}
+{{- $_ := set $apps "aerospace" $groups -}}
+{{- $apps | toJson -}}

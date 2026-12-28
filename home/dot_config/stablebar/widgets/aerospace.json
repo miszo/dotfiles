@@ -1,0 +1,6 @@
+{
+  "widgets": [
+    { "id": "apple", "type": "appleMenu", "position": "left" },
+    { "id": "spaces", "type": "aerospace", "position": "left", "workspace": { "showEmpty": null, "windows": true, "previews": true, "focusedWindowStyle": {}, "magnification": null } }
+  ]
+}

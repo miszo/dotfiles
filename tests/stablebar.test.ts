@@ -5,8 +5,7 @@ import {
   deduplicateEvents,
   meeting,
   videoLink,
-} from '../home/dot_config/stablebar/scripts/calendar.mjs'
-import { modeText } from '../home/dot_config/stablebar/scripts/mode.mjs'
+} from '../home/dot_config/stablebar/scripts/calendar.ts'
 
 const now = new Date(2026, 11, 20, 10).getTime()
 
@@ -154,7 +153,7 @@ test('live countdown switches units and omits zero remainders', () => {
     [1440, '1d'],
     [1500, '1d 1h'],
     [4358, '3d'],
-  ]) {
+  ] as const) {
     const event = { ...call, start: now, end: now + minutes * 60000 }
     assert.equal(meeting([event], now).fields.remaining, expected)
   }
@@ -176,11 +175,4 @@ test('accepts meeting links only on supported hosts', () => {
   ]) {
     assert.equal(videoLink({ url }), undefined)
   }
-})
-
-test('shows only non-default AeroSpace modes', () => {
-  for (const mode of [undefined, '', 'main', 'normal']) {
-    assert.equal(modeText(mode), '')
-  }
-  assert.equal(modeText('service'), 'service')
 })

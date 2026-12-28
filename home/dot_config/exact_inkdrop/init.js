@@ -11,8 +11,8 @@ inkdrop.menu.add([
     submenu: [
       {
         label: 'Paste as Link',
-        command: 'editor:paste-as-link'
-      }
-    ]
-  }
+        command: 'editor:paste-as-link',
+      },
+    ],
+  },
 ])

@@ -1,0 +1,3 @@
+{{- $apps := includeTemplate "apps" . | fromJson -}}
+const { bindLaunchers } = require('./compiled/launcher.js')
+bindLaunchers({{ $apps.hammerspoon.apps | toJson }})
