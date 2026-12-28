@@ -1,0 +1,44 @@
+home/dot_config/hammerspoon/keyboard.sh
+  s_55817ba9d34f0d::t_8c66716f9c5c59 4,6-9
+  s_55817ba9d34f0d::t_de633966222e72 1-3,5,10-19
+home/dot_config/kanata/kanata.kbd
+  s_55817ba9d34f0d::t_de633966222e72 45-48
+home/dot_config/hammerspoon/src/watch-keyboards.swift
+  s_55817ba9d34f0d::t_1cc10bee22ef5c 1-7,29-30,35,39-46
+  s_55817ba9d34f0d::t_c5ae32b1883de4 8,10,12-16,21-22,31-34,36-38
+  s_55817ba9d34f0d::t_8c66716f9c5c59 9,11,19-20,23-28
+  s_55817ba9d34f0d::t_c7105e82184fbc 17-18
+home/dot_config/hammerspoon/run_after_zz-compile.sh.tmpl
+  s_55817ba9d34f0d::t_7248ec68230572 9-11
+home/dot_config/hammerspoon/private_init.js.tmpl
+  s_55817ba9d34f0d::t_7248ec68230572 6
+  s_55817ba9d34f0d::t_de633966222e72 4-5
+home/.chezmoidata/apps.yml
+  s_55817ba9d34f0d::t_de633966222e72 3-4
+scripts/kanata.sh
+  s_55817ba9d34f0d::t_de633966222e72 94
+home/dot_config/hammerspoon/src/keyboard.ts
+  s_55817ba9d34f0d::t_ba339267c1af6b 34-36
+  s_55817ba9d34f0d::t_de633966222e72 1-2,4-5,7,17-19,21-27,29-33,37-44,46-47,84-86
+  s_55817ba9d34f0d::t_c5ae32b1883de4 48,62-64,77
+  s_55817ba9d34f0d::t_c7105e82184fbc 75-76
+  s_55817ba9d34f0d::t_06635d8a53092e 49-51,53-61,78-83
+  s_55817ba9d34f0d::t_7248ec68230572 3,6,28,45
+  s_55817ba9d34f0d::t_fc73d8ad6647c6 8-16,20,52,65-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "553c886d962d97456c94ebc334332204ba899029",
+  "prompts": {},
+  "sessions": {
+    "s_55817ba9d34f0d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d4420a97fffeaf1t9auCfwfG14",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
