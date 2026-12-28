@@ -1,0 +1,44 @@
+justfile
+  s_55817ba9d34f0d::t_9e74e947e42932 19
+home/dot_config/hammerspoon/src/gaming.ts
+  s_55817ba9d34f0d::t_a097f07ae76c70 74-79,95-96
+  s_55817ba9d34f0d::t_59311a72d98e13 1-73,80-94,97-100
+home/.chezmoidata/audio.yml
+  s_55817ba9d34f0d::t_a86c0a09780913 1-8
+home/dot_config/stablebar/widgets/system.json
+  s_55817ba9d34f0d::t_77d0c65df94b7b 7
+tests/audio.test.ts
+  s_55817ba9d34f0d::t_6a2f96e896dfb0 5,8,39-54,57,74-75,77-81,113-118,120-125
+  s_55817ba9d34f0d::t_9a73c07ae398f5 12,16,20,24,28
+  s_55817ba9d34f0d::t_5cb07495565a6a 94,102
+  s_55817ba9d34f0d::t_c9f62c6cead162 1-4,6-7,9-11,13-15,17-19,21-23,25-27,29-38,55-56,58-73,76,82-93,95-101,103-112,119,126
+home/dot_config/hammerspoon/private_init.js.tmpl
+  s_55817ba9d34f0d::t_59311a72d98e13 6-7
+  s_55817ba9d34f0d::t_a86c0a09780913 5,8
+home/dot_config/hammerspoon/src/audio.ts
+  s_55817ba9d34f0d::t_a86c0a09780913 1-6,37-40,42-47,49-53,55,57-59,63-68,72-91,109,126-132,135,139-140,163
+  s_55817ba9d34f0d::t_5cb07495565a6a 7-35,41,48,54,56,60-62,93-94,105,110-125,133,136,138
+  s_55817ba9d34f0d::t_59311a72d98e13 36,69,92,95-104,106-108,134,137,141-162
+  s_55817ba9d34f0d::t_a097f07ae76c70 70-71
+home/.chezmoidata/apps.yml
+  s_55817ba9d34f0d::t_8333f52111ee52 65
+tests/gaming.test.ts
+  s_55817ba9d34f0d::t_a097f07ae76c70 17-22,57-62
+  s_55817ba9d34f0d::t_9e74e947e42932 1-16,23-56,63-75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "71140f834ccd9e1dc0040affd0748ea6a550238b",
+  "prompts": {},
+  "sessions": {
+    "s_55817ba9d34f0d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d4420a97fffeaf1t9auCfwfG14",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
