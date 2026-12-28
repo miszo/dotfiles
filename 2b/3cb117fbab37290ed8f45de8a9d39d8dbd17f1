@@ -1,0 +1,35 @@
+home/dot_config/stablebar/widgets/calendar.json
+  s_803f48dc72d047::t_d87470b58a21a9 4
+  s_803f48dc72d047::t_6b60645088b9ff 5
+home/dot_config/stablebar/widgets/menus.json.tmpl
+  s_803f48dc72d047::t_d498fa18037455 15,17-18,26,28-29
+  s_803f48dc72d047::t_c62dc889b3bb3b 14,20-25,31-32
+  s_803f48dc72d047::t_e4a952ba87325f 3-6,8-10
+  s_803f48dc72d047::t_6b60645088b9ff 7
+  s_803f48dc72d047::t_da7a0503b3f6e4 16,27
+  s_55817ba9d34f0d::t_e7c6636248b5c0 19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2b3cb117fbab37290ed8f45de8a9d39d8dbd17f1",
+  "prompts": {},
+  "sessions": {
+    "s_55817ba9d34f0d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d4420a97fffeaf1t9auCfwfG14",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    },
+    "s_803f48dc72d047": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d436c7cecffeCGFTlZzqAxrSWJ",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
