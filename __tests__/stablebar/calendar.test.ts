@@ -1,11 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {
-  calendarNames,
-  deduplicateEvents,
-  meeting,
-  videoLink,
-} from '../home/dot_config/stablebar/scripts/calendar.ts'
+import { calendarNames, deduplicateEvents, meeting, videoLink } from '#stablebar/calendar'
 
 const now = new Date(2026, 11, 20, 10).getTime()
 

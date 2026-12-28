@@ -16,7 +16,7 @@ kanata-uninstall:
 
 hammerspoon-check: scripts-check
     ./node_modules/.bin/tsc --noEmit --project home/dot_config/hammerspoon
-    node --test tests/audio.test.ts tests/gaming.test.ts
+    node --test '__tests__/hammerspoon/*.test.ts'
     chezmoi cat ~/.config/hammerspoon/init.js | node --check
 
 scripts_glob := "**/*.{js,ts,mjs,cjs,mts,cts,jsx,tsx}"
@@ -27,7 +27,7 @@ scripts-check:
 
 stablebar-check: scripts-check
     ./node_modules/.bin/tsc --noEmit
-    node --test tests/stablebar.test.ts
+    node --test '__tests__/stablebar/*.test.ts'
 
 [positional-arguments]
 scripts-fix *files:

@@ -1,5 +1,9 @@
 {
   "private": true,
+  "imports": {
+    "#hammerspoon/*": "./home/dot_config/hammerspoon/src/*.ts",
+    "#stablebar/*": "./home/dot_config/stablebar/scripts/*.ts"
+  },
   "devDependencies": {
     "@types/node": "26.0.0",
     "oxfmt": "0.80.0",

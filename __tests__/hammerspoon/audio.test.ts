@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { configureAudio } from '../home/dot_config/hammerspoon/src/audio.ts'
+import { configureAudio } from '#hammerspoon/audio'
 
 test('route audio independently and preserve manual output on wake', async () => {
   const events = new Map<string, () => void>()

@@ -2,6 +2,7 @@
   "compilerOptions": {
     "target": "ES2024",
     "module": "preserve",
+    "resolvePackageJsonImports": true,
     "lib": ["ES2024"],
     "types": ["node"],
     "strict": true,
@@ -9,5 +10,5 @@
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true
   },
-  "include": ["home/dot_config/stablebar/scripts/*.ts", "tests/stablebar.test.ts"]
+  "include": ["home/dot_config/stablebar/scripts/*.ts", "__tests__/stablebar/*.test.ts"]
 }

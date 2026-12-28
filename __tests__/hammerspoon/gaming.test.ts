@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { bindGaming } from '../home/dot_config/hammerspoon/src/gaming.ts'
+import { bindGaming } from '#hammerspoon/gaming'
 
 test('switches display and audio together and recovers from failed disconnect', async () => {
   let connected = 'on'
