@@ -1,0 +1,30 @@
+__tests__/stablebar/calendar.test.ts
+  s_b95287405f2a8b::t_eb69260fb85d18 3
+__tests__/hammerspoon/audio.test.ts
+  s_b95287405f2a8b::t_eb69260fb85d18 3
+package.json
+  s_b95287405f2a8b::t_a31a11aad16665 3-6
+tsconfig.json
+  s_b95287405f2a8b::t_eb69260fb85d18 13
+  s_b95287405f2a8b::t_a31a11aad16665 5
+justfile
+  s_b95287405f2a8b::t_eb69260fb85d18 19,30
+__tests__/hammerspoon/gaming.test.ts
+  s_b95287405f2a8b::t_eb69260fb85d18 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "30289e5f07a2e0fcea921d0878384348ed0aeea3",
+  "prompts": {},
+  "sessions": {
+    "s_b95287405f2a8b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d43522979ffeeEOwEnrlltYoCN",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
