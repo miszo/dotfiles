@@ -62,6 +62,7 @@ aerospace_apps:
     - 'com.apple.podcasts'
     - 'com.apple.reminders'
     - 'org.stablebar.app'
+    - 'net.tenshu.Hammerspoon-2'
     - 'com.1password.1password'
     - 'dev.kdrag0n.MacVirt'
     - 'org.languagetool.desktop'

@@ -1,0 +1,8 @@
+audio:
+  output:
+    - WH-1000XM6
+    - Pebble V3
+    - MacBook Pro Speakers
+  input:
+    - Shure MV7+
+    - MacBook Pro Microphone

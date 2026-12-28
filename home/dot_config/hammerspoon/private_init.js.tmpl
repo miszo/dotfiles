@@ -2,5 +2,9 @@
 const { bindLaunchers } = require('./compiled/launcher.js')
 bindLaunchers({{ $apps.hammerspoon.apps | toJson }})
 
+const { configureAudio } = require('./compiled/audio.js')
+const { bindGaming, gamingActive } = require('./compiled/gaming.js')
+bindGaming(configureAudio({{ .audio | toJson }}, gamingActive()))
+
 const { watchKeyboards } = require('./compiled/keyboard.js')
 watchKeyboards({{ $apps.hammerspoon.keyboards | toJson }}, {{ joinPath .chezmoi.homeDir ".config/hammerspoon" | toJson }})
