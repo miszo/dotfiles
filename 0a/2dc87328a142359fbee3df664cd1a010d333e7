@@ -1,0 +1,19 @@
+home/dot_config/stablebar/widgets/menus.json.tmpl
+  s_803f48dc72d047::t_e9e6a71b78c2b7 15,23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0a2dc87328a142359fbee3df664cd1a010d333e7",
+  "prompts": {},
+  "sessions": {
+    "s_803f48dc72d047": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d436c7cecffeCGFTlZzqAxrSWJ",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
