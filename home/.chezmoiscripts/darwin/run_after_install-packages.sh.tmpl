@@ -27,6 +27,22 @@ function mise_install() {
   mise install
   mise reshim
 }
+
+function install_npm_packages() (
+  cd {{ .chezmoi.workingTree | quote }}
+  local stamp=node_modules/.chezmoi-npm
+  local checksum
+  checksum=$(shasum -a 256 package.json package-lock.json .npmrc)
+  if [[ -f "$stamp" && "$(<"$stamp")" == "$checksum" &&
+        -x node_modules/.bin/tsc && -x node_modules/.bin/oxlint && -x node_modules/.bin/oxfmt ]]; then
+    return
+  fi
+
+  echo "Installing npm dependencies..."
+  mise exec -- npm ci --include=dev
+  printf '%s\n' "$checksum" > "$stamp"
+)
+
 function update_theme() {
   echo "You can update syntax highliting theme by running:"
   echo "fast-theme XDG:catppuccin-mocha"
@@ -69,6 +85,7 @@ function main() {
   brew_bundle
   install_stablebar_theme
   mise_install
+  install_npm_packages
   install_yazi_plugins
   install_gh_extensions
   update_gh_extensions
