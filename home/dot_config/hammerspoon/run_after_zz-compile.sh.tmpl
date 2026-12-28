@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+cd {{ .chezmoi.workingTree | quote }}
+if [ ! -x node_modules/.bin/tsc ]; then
+  echo "Missing TypeScript compiler. Run mise exec -- npm ci --include=dev in $PWD." >&2
+  exit 1
+fi
+echo "Compiling Hammerspoon launcher..."
+exec mise exec -- ./node_modules/.bin/tsc --project "$HOME/.config/hammerspoon" --listEmittedFiles
