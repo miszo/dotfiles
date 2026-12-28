@@ -1,0 +1,19 @@
+home/.chezmoiscripts/darwin/run_after_install-packages.sh.tmpl
+  s_55817ba9d34f0d::t_b0c5f4765c1f99 30-45,88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "10179b6e56c13ad12f3fca3464e5eecdaae15e77",
+  "prompts": {},
+  "sessions": {
+    "s_55817ba9d34f0d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d4420a97fffeaf1t9auCfwfG14",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
