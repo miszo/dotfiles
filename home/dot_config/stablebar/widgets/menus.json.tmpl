@@ -12,10 +12,7 @@
     { "id": "menus", "type": "appMenu", "position": "left", "expandOnHover": true },
     {
       "id": "items", "type": "menuBarItems", "position": "right", "group": "menu-items",
-      "style": {
-        "paddingTrailing": 5, "background": "#00000000",
-        "hoverBackground": { "light": "#00000020", "dark": "#ffffff24" }
-      },
+      "style": { "paddingTrailing": 5 },
       "itemDisplay": "live",
       "shown": ["symbol"],
       "hidden": {{ concat $apps.stablebar.shown $apps.stablebar.hidden | toJson }},
@@ -23,10 +20,7 @@
     },
     {
       "id": "pinned-items", "type": "menuBarItems", "position": "right", "group": "menu-items",
-      "style": {
-        "paddingLeading": 2, "background": "#00000000",
-        "hoverBackground": { "light": "#00000020", "dark": "#ffffff24" }
-      },
+      "style": { "paddingLeading": 2 },
       "itemDisplay": "live",
       "shown": {{ $apps.stablebar.shown | toJson }},
       "hidden": ["symbol"],
