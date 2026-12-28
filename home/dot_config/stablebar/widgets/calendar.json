@@ -1,7 +1,8 @@
 {
   "widgets": [
     {
-      "id": "calendar", "type": "script", "position": "right",
+      "id": "calendar", "type": "script", "position": "right", "priority": 10,
+      "style": { "height": 28 },
       "command": "node \"$CONFIG_DIR/scripts/calendar.ts\"",
       "popup": {
         "style": { "width": 410 },
