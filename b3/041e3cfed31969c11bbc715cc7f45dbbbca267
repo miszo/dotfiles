@@ -1,0 +1,19 @@
+scripts/bootstrap.sh
+  s_e4947ce3182338::t_26c1c9f42cdfec 15-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b3041e3cfed31969c11bbc715cc7f45dbbbca267",
+  "prompts": {},
+  "sessions": {
+    "s_e4947ce3182338": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d436bda91ffeBAO0yH3Bt1IgS0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Miszo Radomski <hello@miszo.dev>"
+    }
+  }
+}
