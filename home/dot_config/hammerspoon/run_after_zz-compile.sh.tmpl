@@ -6,4 +6,6 @@ if [ ! -x node_modules/.bin/tsc ]; then
   exit 1
 fi
 echo "Compiling Hammerspoon launcher..."
-exec mise exec -- ./node_modules/.bin/tsc --project "$HOME/.config/hammerspoon" --listEmittedFiles
+config="$HOME/.config/hammerspoon"
+mise exec -- ./node_modules/.bin/tsc --project "$config" --listEmittedFiles
+swiftc "$config/src/watch-keyboards.swift" -o "$config/compiled/watch-keyboards"

@@ -1,5 +1,7 @@
 common_apps:
   hammerspoon:
+    keyboards:
+      - { productName: Go60, vendorID: 5824, productID: 10203 }
     apps:
       "1": com.1password.1password
       b: com.apple.Safari

@@ -1,3 +1,6 @@
 {{- $apps := includeTemplate "apps" . | fromJson -}}
 const { bindLaunchers } = require('./compiled/launcher.js')
 bindLaunchers({{ $apps.hammerspoon.apps | toJson }})
+
+const { watchKeyboards } = require('./compiled/keyboard.js')
+watchKeyboards({{ $apps.hammerspoon.keyboards | toJson }}, {{ joinPath .chezmoi.homeDir ".config/hammerspoon" | toJson }})

@@ -91,7 +91,7 @@ deploy_services() {
   fi
   [[ -x $daemon ]] || fail 'VirtualHID daemon missing'
   write_job "$driver" "$daemon" '' karabiner-vhid-daemon
-  write_job "$keyboard" "$base/kanata" "<string>--no-wait</string><string>--cfg</string><string>$base/kanata.kbd</string>" kanata
+  write_job "$keyboard" "$base/kanata" "<string>--no-wait</string><string>--port</string><string>127.0.0.1:5829</string><string>--cfg</string><string>$base/kanata.kbd</string>" kanata
 
   if launchctl print "gui/$(id -u)/sh.brew.kanata" >/dev/null 2>&1; then
     brew services stop kanata

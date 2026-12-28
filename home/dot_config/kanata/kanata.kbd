@@ -42,3 +42,7 @@
 (deflayer base
   @esc @a @s @d @f @nav-h @nav-j @nav-k @nav-l @sc @m
 )
+
+(deflayermap (blocked)
+  ___ XX
+)
